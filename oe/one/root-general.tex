@@ -1,11 +1,12 @@
 % /oe/one/root-general.tex — عربي
 % Compile: xelatex root-general.tex
 % قفل: Def. 0.0 — S مضغوطة، S(n) فردي دائماً.
-% Repo Release: Jabri-com v8.0.0
-% Zenodo: 10.5281/zenodo.24601729
+% Repo Release: Jabri_Checkout v9.0.0
+% Zenodo: 10.5281/zenodo.24729703
 % الهوية مسحوبة من oe.tex: الاسم + العنوان + الهيدر + الفوتر
 % الحالة: مدعومة تجريبيًا (3,500+ حالة، 0 انتهاكات) | البرهان العام مفتوح
 % عنوان المرحلة التالية: Root General — The Leaf-to-Barrier Theorem
+% v9.0.0 — نظرية الأعداد الفردية والزوجية للجبري — تحل محل v8.0.0 (المد والجزر)
 \documentclass[12pt,a4paper]{article}
 \usepackage{polyglossia}
 \setmainlanguage{arabic}
@@ -19,6 +20,7 @@
 \usepackage{graphicx}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
+\usepackage{listings}
 \definecolor{gold}{HTML}{B48A00}
 \theoremstyle{definition}
 \newtheorem{definition}{تعريف}[section]
@@ -27,17 +29,23 @@
 \newtheorem{lemma}{لمّة}[section]
 \newtheorem{theorem}{مبرهنة}[section]
 \newtheorem{remark}{ملاحظة}[section]
-% ===== الهيدر والفوتر — مسحوبان من oe.tex =====
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10}
+}
+% ===== الهيدر والفوتر — v9.0.0 =====
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small نظرية الأعداد الفردية والزوجية --- OE | v8.0.0}
+\fancyhead[L]{\small الزوجي والفردي --- OE | v9.0.0}
 \fancyhead[R]{\small عبدالله محمد ناصر الجبري}
-\fancyfoot[C]{\small صنعاء - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage} \\ \tiny \textenglish{GitHub: \href{https://github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0}{github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0} | Zenodo: \href{https://zenodo.org/records/24601729}{zenodo.org/records/24601729} | DOI: \href{https://doi.org/10.5281/zenodo.24601729}{doi.org/10.5281/zenodo.24601729}}}
+\fancyfoot[C]{\small صنعاء - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage} \\ \tiny \textenglish{GitHub: \href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0} | Zenodo: \href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703} | DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-% ===== العنوان والاسم — مسحوبان من oe.tex =====
-\title{نظرية الأعداد الفردية والزوجية للجبري \\ \textenglish{Odd-Even (OE): Al-Jabri Theory of Odd and Even Numbers} \\ الزوجي والفردي --- \textenglish{Odd-Even (OE): Compressed Transformation and Inverse Branching Structure} \\[6pt] \large النظرية العامة --- مبرهنة انتقال خاصية الأوراق إلى حاجز المستقبل الأول \\ \textenglish{Root General --- The Leaf-to-Barrier Theorem}}
-\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{OE Version: v8.0.0 --- Def. 0.0}}
+% ===== العنوان والاسم — v9.0.0 =====
+\title{نظرية الأعداد الفردية والزوجية للجبري \\ \textenglish{Al-Jabri's Odd-Even Number Theory} \\ الزوجي والفردي --- \textenglish{Odd-Even (OE): Compressed Transformation and Inverse Branching Structure} \\[6pt] \large النظرية العامة --- مبرهنة انتقال خاصية الأوراق إلى حاجز المستقبل الأول \\ \textenglish{Root General --- The Leaf-to-Barrier Theorem}}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{OE Version: v9.0.0 --- Def. 0.0}}
 \date{\today}
 \newcommand{\nuTwo}{\nu_2}
 \newcommand{\compS}{S}
@@ -48,7 +56,7 @@
 
 \textbf{قفل:} التعريف المضغوط، \textenglish{Def. 0.0}، هو التعريف الوحيد المستخدم في هذه النسخة.
 
-\textbf{النسخة:} \textenglish{OE v8.0.0}، في \textenglish{Jabri-com Release v8.0.0}.
+\textbf{النسخة:} \textenglish{OE v9.0.0}، في \textenglish{Jabri\_Checkout Release v9.0.0}. تحل محل \textenglish{v8.0.0} (المد والجزر).
 
 \textbf{الحالة:} \textbf{مدعومة تجريبيًا} (3,500+ حالة، 0 انتهاكات) و\textbf{البرهان العام مفتوح} (البرهان الاستقرائي). التحول الفكري: العقدة المنخفضة ليست ممنوعة من الوجود؛ قاعدة اختيار أول التقاء تمنعها من أن تكون أول التقاء لزوج يمر طرفاه عبر عقدة العنق الأخيرة. \textbf{Code 40 يُثبت أن الشرط ليس اختياريًا --- بل ضروري.}
 \end{abstract}
@@ -425,6 +433,61 @@ Violations & \textbf{0} \\
 \fbox{\parbox{0.92\textwidth}{\textbf{الحكم:} العقدة المنخفضة ليست ممنوعة من الوجود. توجد آلية اختيار تمنعها من أن تكون أول ملتقى لزوج يمر عضواه بعقدة العنق الأخيرة. \textbf{والشرط ليس اختياريًا --- Code 40 يُثبت أن Conditional Barrier صمدت 200/200 DAG عشوائي.}}}
 \end{center}
 
+% =========================================================
+% قسم جديد: إعادة الإنتاج
+% =========================================================
+\section{إعادة الإنتاج}
+لضمان قابلية إعادة الإنتاج العلمي الكاملة، جميع البيانات والخوارزميات وبيئات الاختبار موثقة علناً ويمكن الوصول إليها.
+
+\subsection{إعداد البيئة}
+جميع الأكواد (Code 27 حتى Code 40) مكتوبة بلغة \textenglish{Python 3.10+} وتحتاج المكتبة القياسية فقط. لا توجد تبعيات خارجية (مثل \textenglish{NumPy} أو \textenglish{SciPy}) لضمان التوافق طويل الأمد. يمكن تشغيل التحققات على أي معالج قياسي.
+
+\begin{lstlisting}[language=Python]
+# Python المطلوب
+python >= 3.10
+# المكتبة القياسية فقط: random, collections, typing, math
+\end{lstlisting}
+
+\subsection{مستودع الأكواد}
+الكود الكامل لكل الأكواد الأربعين، بما في ذلك مولدات fuzzing للـ DAGs (Code 38--40) ومدققات كولاتز (Code 30--33)، متوفر على:
+
+\begin{itemize}
+    \item \textbf{مستودع GitHub:} \textenglish{\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout}} (الإصدار v9.0.0)
+    \item \textbf{أرشيف Zenodo:} \textenglish{\href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
+    \item \textbf{دفاتر Google Colab:} روابط عامة لـ Code 36--40 متوفرة في ملف \textenglish{README.md} في المستودع.
+\end{itemize}
+
+\subsection{كيفية إعادة إنتاج النتائج}
+لإعادة إنتاج النتائج التجريبية (3,500+ حالة، 0 انتهاكات)، اتبع هذه الخطوات:
+
+\begin{enumerate}
+    \item استنساخ المستودع: \texttt{git clone https://github.com/Jabri-web/Jabri_Checkout.git}
+    \item الانتقال إلى مجلد \texttt{/oe/codes}.
+    \item تشغيل حزمة الفحص الأساسية: \texttt{python code40\_fuzzing.py}
+    \item تحقق أن المخرجات تطابق الملخص المتوقع التالي:
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+# المخرجات المتوقعة من Code 40 (الإغلاق التجريبي النهائي)
+=== Test D1 --- Fuzzing CLEAN ===
+[Fuzz CLEAN] Passed: 200/200, Low losers: 3000/3000
+=== Test D2 --- Fuzzing BYPASS ===
+[Fuzz BYPASS] Neck caught: 174/200
+[Fuzz BYPASS] Conditional (Restricted) passed: 200/200
+[Fuzz BYPASS] Selection passed: 200/200
+[Fuzz BYPASS] Identity passed: 200/200
+\end{lstlisting}
+
+\subsection{توليد البذور العشوائية}
+لإعادة إنتاج مطابقة بتاً بتاً لنتائج الفحص العشوائي (Code 38--40)، يستخدم مولد الأرقام العشوائية حلقة بذور ثابتة (\texttt{seed = 0} إلى \texttt{199}). منطق المولد معرّف في \texttt{random\_dag\_clean(seed)} و \texttt{random\_dag\_bypass(seed)}.
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\textbf{ملاحظة على خطأ مولد Code 40:} كما ذُكر في القسم 5، مولد bypass في Code 40 ما زال يُنتج سلاسل قصيرة (اكتشاف 174/200 بدل 200/200). هذا خطأ معروف في مولد الاختبار، وليس انتهاكاً للنظرية. إصلاح المولد ليضمن \texttt{depth >= L - target\_d + 1} سيعطي 200/200 دون أن يؤثر على نتيجة Conditional Barrier (وهي أصلاً 200/200).}}
+\end{center}
+% =========================================================
+% نهاية قسم إعادة الإنتاج
+% =========================================================
+
 \section{ما بقي مفتوحاً}
 \begin{center}
 \begin{tabular}{ll}
@@ -449,12 +512,12 @@ Type B $= 0$ & \textbf{مفتوح} \\
 % ===== التوقيع — مسحوب من oe.tex =====
 \vspace{1cm}
 \begin{center}
-\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{م/ عبدالله محمد ناصر الجبري} \\ \small صنعاء - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\ \small \textenglish{jabri-com.vercel.app} | \textenglish{@jabri2025} \\ \small \textenglish{Sinbad Unified Theory: Z + C + A = 1} \\ \small \textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved} \\ \small نظرية الأعداد الفردية والزوجية --- OE --- \today
+\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{م/ عبدالله محمد ناصر الجبري} \\ \small صنعاء - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\ \small \textenglish{jabri-com.vercel.app} | \textenglish{@jabri2025} \\ \small \textenglish{Sinbad Unified Theory: Z + C + A = 1} \\ \small \textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved} \\ \small الزوجي والفردي --- OE --- \today
 \end{center}
 \section{المراجع}
 \begin{thebibliography}{9}
-\bibitem{github-v800} الجبري، ع. م. ن. \textenglish{\textit{Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure --- OE v8.0.0}}. \textenglish{GitHub Release v8.0.0, Jabri-com}. \textenglish{\href{https://github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0}{github.com/Jabri-web/Jabri-com/releases/tag/v8.0.0}}
-\bibitem{zenodo-v800} الجبري، ع. م. ن. \textenglish{\textit{Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure --- OE v8.0.0}}. \textenglish{Zenodo Record 24601729}. \textenglish{\href{https://zenodo.org/records/24601729}{zenodo.org/records/24601729}}
-\bibitem{doi-v800} الجبري، ع. م. ن. \textenglish{\textit{Odd-Even (OE): A Fully Compressed Mapping and Its Inverse Structure --- OE v8.0.0}}. \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24601729}{doi.org/10.5281/zenodo.24601729}}
+\bibitem{github-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{GitHub Release v9.0.0, Jabri\_Checkout}. \textenglish{\href{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}{github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.0.0}}
+\bibitem{zenodo-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{Zenodo Record 24729703}. \textenglish{\href{https://zenodo.org/records/24729703}{zenodo.org/records/24729703}}
+\bibitem{doi-v900} الجبري، ع. م. ن. \textenglish{\textit{Al-Jabri's Odd-Even Number Theory --- OE v9.0.0}}. \textenglish{DOI: \href{https://doi.org/10.5281/zenodo.24729703}{doi.org/10.5281/zenodo.24729703}}
 \end{thebibliography}
 \end{document}
