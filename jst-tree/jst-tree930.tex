@@ -1,0 +1,560 @@
+% ============================================================
+% Jabri Structural Tree of OE (odd-eve)
+% v9.3.0 — From computational record to derived mathematics
+% Author: Eng. Abdulla Mohammed Nasser Al-Jabri
+% Sana'a - Republic of Yemen | ORCID: 0009-0003-3319-3822
+% Email: jabri62018@gmail.com | Website: jabri-com.vercel.app
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{geometry}
+\usepackage{graphicx}
+\geometry{margin=2.5cm}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{v9.3.0 --- Jabri Structural Tree of OE (odd-eve)\\
+\large Structural Basin Identity and Quadratic Growth}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri\\
+Sana'a --- Republic of Yemen\\
+Email: jabri62018@gmail.com\\
+\texttt{ORCID: 0009-0003-3319-3822}}
+\date{December 4, 2026 \\ Version v9.3.0}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We study the connected inverse component rooted at $1$, denoted $\mathcal V$.
+We prove an exact basin difference identity
+$B_D(5)\setminus B_D(40)=\{5,10,20\}\dot{\cup} B_D(3)$,
+hence $s_D(5)-s_D(40)=D-3$ for all $D\ge 7$.
+We then construct four pairwise-disjoint descendant families
+with seeds $40,13,37,61$, prove injectivity of their encoding,
+and derive a quadratic lower bound $s_D(5)\ge D^2-CD$.
+As a consequence,
+$\lim_{D\to\infty} s_D(40)/s_D(5)=1$ inside $\mathcal V$.
+Computational verification (Code132-B) is kept separate from the proof.
+No claim is made that every positive integer belongs to $\mathcal V$.
+\end{abstract}
+
+% ============================================================
+\section{Structural Basin Identity and Quadratic Growth}
+% ============================================================
+
+\subsection{Definitions}
+Let the Collatz map be
+\[
+T(n)=
+\begin{cases}
+n/2, & n\equiv 0\pmod 2,\\
+3n+1, & n\equiv 1\pmod 2.
+\end{cases}
+\]
+Consider the connected inverse component rooted at $1$,
+and denote its vertex set by $\mathcal V$.
+That is, $\mathcal V$ is the smallest set containing $1$
+and closed under adding the inverse children below.
+For every $y\in\mathcal V$, define
+\[
+\operatorname{Children}(y)
+=
+\{2y\}
+\cup
+\left\{
+\frac{y-1}{3}:
+y\equiv4\pmod6,\ y>4
+\right\}.
+\]
+The vertex $1$ is excluded from the inverse children of $4$,
+to remove the classical cycle $1\to4\to2\to1$,
+and to preserve a rooted tree structure with root $1$.
+All basins in this document are subsets of $\mathcal V$,
+and these definitions do not assume that every positive integer belongs to $\mathcal V$.
+The depth function is defined recursively by
+\[
+d(1)=0,\qquad d(x)=d(y)+1
+\]
+whenever $x$ is a child of $y$.
+For a vertex $m$, define its depth-$D$ basin by
+\[
+B_D(m)= \left\{ n\in\mathcal V: d(n)\leq D,\; m\text{ is an ancestor of }n \right\},
+\]
+where ancestor is inclusive.
+Its cardinality is
+\[
+s_D(m)=|B_D(m)|.
+\]
+All basin statements below refer to this rooted inverse tree.
+See Figure 1 in Appendix B for the tree.
+For a positive integer $n$, define its odd part by
+\[
+\operatorname{oddpart}(n)=\frac{n}{2^{v_2(n)}},
+\]
+where $v_2(n)$ is the exponent of $2$ in the prime factorisation of $n$.
+
+\subsection{The Local Branching Structure}
+The relevant child relations are
+\[
+\operatorname{Children}(5)=\{10\},
+\]
+\[
+\operatorname{Children}(10)=\{20,3\},
+\]
+\[
+\operatorname{Children}(20)=\{40\}.
+\]
+Indeed,
+\[
+T(10)=5,\qquad T(20)=10,\qquad T(3)=10, \qquad T(40)=20.
+\]
+The inverse odd branch exists precisely when $y\equiv4\pmod6$ and $y>4$.
+Thus the only branching among these three successive vertices occurs at $10$.
+
+\subsection{Lemma: Basin Difference Identity}
+\begin{lemma}
+For every integer $D\geq7$,
+\[
+\boxed{ B_D(5)\setminus B_D(40) = \{5,10,20\}\,\dot{\cup}\,B_D(3) }
+\]
+where $\dot{\cup}$ denotes disjoint union.
+\end{lemma}
+\begin{proof}
+The unique path from $5$ begins as
+\[
+5\longrightarrow10.
+\]
+At $10$, there are exactly two branches:
+\[
+10\longrightarrow20\longrightarrow40
+\]
+and
+\[
+10\longrightarrow3.
+\]
+Every descendant of $5$ therefore belongs to one of the following classes:
+\begin{enumerate}
+\item The initial vertices $5,10,20$.
+\item Descendants reached through the branch rooted at $40$.
+\item Descendants reached through the branch rooted at $3$.
+\end{enumerate}
+The second class is precisely $B_D(40)$.
+The third class is precisely $B_D(3)$.
+The two branches are disjoint because their first common ancestor is $10$, and neither branch contains the other.
+Furthermore, none of $5,10,20$ is a descendant of $40$, and none belongs to $B_D(3)$.
+Consequently,
+\[
+B_D(5) = \{5,10,20\} \,\dot{\cup}\, B_D(3) \,\dot{\cup}\, B_D(40).
+\]
+Removing $B_D(40)$ proves the identity.
+\end{proof}
+
+\subsection{Lemma: Exact Structure of the Basin of 3}
+\begin{lemma}
+For every $D\geq7$,
+\[
+\boxed{ B_D(3)= \{3\cdot2^k:0\leq k\leq D-7\}. }
+\]
+\end{lemma}
+\begin{proof}
+The path from the root to $3$ is
+\[
+1\to2\to4\to8\to16\to5\to10\to3.
+\]
+Hence
+\[
+d(3)=7.
+\]
+Moreover,
+\[
+\operatorname{Children}(3)=\{6\}.
+\]
+For every $k\geq0$, the vertex $3\cdot2^k$ has exactly one child:
+\[
+\operatorname{Children}(3\cdot2^k) = \{3\cdot2^{k+1}\}.
+\]
+Indeed, $3\cdot2^k\not\equiv4\pmod6$.
+Thus no inverse odd branch is possible.
+By induction, all descendants of $3$ form the single chain
+\[
+3,\;6,\;12,\;24,\;48,\ldots
+\]
+The depth of its $k$-th vertex is $7+k$.
+The depth restriction $7+k\leq D$ gives
+\[
+0\leq k\leq D-7.
+\]
+Therefore
+\[
+B_D(3)= \{3\cdot2^k:0\leq k\leq D-7\}.
+\]
+\end{proof}
+
+\subsection{Theorem: Exact Basin Difference}
+\begin{theorem}
+For every integer $D\geq7$,
+\[
+\boxed{ s_D(5)-s_D(40)=D-3. }
+\]
+\end{theorem}
+\begin{proof}
+By Lemma 1 and disjointness,
+\[
+s_D(5)-s_D(40) = 3+|B_D(3)|.
+\]
+By Lemma 2,
+\[
+|B_D(3)|=D-6.
+\]
+Therefore
+\[
+s_D(5)-s_D(40) = 3+(D-6)=D-3.
+\]
+\end{proof}
+
+% ============================================================
+\subsection{Four Pairwise-Disjoint Descendant Families}
+% ============================================================
+For the following construction, take the four seeds
+\[
+a_1=40,\qquad a_2=13,\qquad a_3=37,\qquad a_4=61,
+\]
+with respective depths
+\[
+d(a_1)=8,\quad d(a_2)=9,\quad d(a_3)=21,\quad d(a_4)=19.
+\]
+These seeds belong to $B_D(5)$ whenever their depths do not exceed $D$.
+See Appendix A for explicit ancestor paths.
+
+\begin{lemma}[Validity of the family construction]
+For the seed $a=40$, let $t\geq0$.
+For the seeds $a\in\{13,37,61\}$, let $t\geq1$.
+In all these admissible cases,
+\[
+Q_a(t)=\frac{a4^t-1}{3}\in\mathbb Z_{>0}
+\]
+and $Q_a(t)$ is odd.
+
+Indeed, each seed satisfies $a\equiv1\pmod3$.
+For $a=40$, the numerator $40\cdot4^t-1$ is odd
+for every $t\geq0$.
+For $a\in\{13,37,61\}$, the condition $t\geq1$
+makes $a4^t$ even, so the numerator is odd.
+In each case, division by $3$ preserves oddness.
+
+Moreover,
+\[
+T(Q_a(t))=3Q_a(t)+1=a4^t.
+\]
+Applying the even branch exactly $2t$ times gives
+\[
+T^{2t+1}(Q_a(t))=a.
+\]
+Thus $Q_a(t)$ is a descendant of $a$ at forward distance
+$2t+1$.
+
+For every $s\geq0$,
+\[
+T^s(2^sQ_a(t))=Q_a(t),
+\]
+so $2^sQ_a(t)$ is a descendant of $a$ at forward distance
+$s+2t+1$.
+This proves that every element of the families below
+belongs to the basin of its seed.
+\end{lemma}
+
+Define $Q_a(t)=\frac{a4^t-1}{3}$.
+For the four families, choose $t\geq t_a$, where
+\[
+t_{40}=0,\qquad t_{13}=t_{37}=t_{61}=1.
+\]
+That is, $t\geq0$ for seed $40$, and $t\geq1$ for seeds $13,37,61$.
+The associated inverse-tree vertices are
+\[
+2^sQ_a(t), \qquad s\geq0.
+\]
+Their depths satisfy
+\[
+d\bigl(2^sQ_a(t)\bigr) = d(a)+1+2t+s.
+\]
+Hence define
+\[
+\mathcal F_a(D)= \left\{ 2^sQ_a(t): s\geq0,\; t\geq t_a,\; d(a)+1+2t+s\leq D \right\}.
+\]
+
+\begin{lemma}[Pairwise disjointness]
+The four families are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+Suppose
+\[
+2^sQ_a(t)=2^rQ_b(u).
+\]
+Since $Q_a(t)$ and $Q_b(u)$ are odd, unique factorization gives
+\[
+s=r.
+\]
+It follows that
+\[
+Q_a(t)=Q_b(u),
+\]
+and therefore
+\[
+a4^t=b4^u.
+\]
+Taking odd parts yields
+\[
+\operatorname{oddpart}(a) = \operatorname{oddpart}(b).
+\]
+However,
+\[
+\begin{aligned}
+\operatorname{oddpart}(40)&=5,\\
+\operatorname{oddpart}(13)&=13,\\
+\operatorname{oddpart}(37)&=37,\\
+\operatorname{oddpart}(61)&=61.
+\end{aligned}
+\]
+These four values are distinct. Thus $a=b$, and the families are pairwise disjoint.
+\end{proof}
+
+\begin{lemma}[Counting the four families]
+For a seed $a$ of depth $d_a$, the number of vertices in its family is
+\[
+L_a(D) = \sum_{t=t_a}^{\lfloor(D-d_a-1)/2\rfloor} (D-d_a-2t).
+\]
+Consequently,
+\[
+L_a(D)=\frac{D^2}{4}+O(D)
+\]
+for each of the four fixed seeds.
+Hence there exist constants $C_a>0$ and $D_a$ such that
+\[
+L_a(D)\geq\frac{D^2}{4}-C_aD \qquad (D\geq D_a).
+\]
+\end{lemma}
+\begin{proof}
+First, we prove injectivity inside one family.
+Suppose
+\[
+2^sQ_a(t)=2^rQ_a(u).
+\]
+Since $Q_a(t)$ and $Q_a(u)$ are odd, unique factorization gives
+\[
+s=r.
+\]
+It follows that
+\[
+Q_a(t)=Q_a(u),
+\]
+and therefore
+\[
+a4^t=a4^u \implies t=u.
+\]
+Hence the map
+\[
+(t,s) \longmapsto 2^sQ_a(t)
+\]
+is injective. Counting pairs is therefore counting vertices directly.
+
+For a fixed $t$, the admissible values of $s$ satisfy
+\[
+0\leq s\leq D-d_a-1-2t.
+\]
+Thus the number of such values is
+\[
+D-d_a-2t.
+\]
+Summing over the admissible values of $t$ gives the stated formula.
+Since the number of summands is $D/2+O(1)$, and the summands decrease by $2$,
+the arithmetic sum has leading term $D^2/4$.
+The explicit lower bound follows by bounding the $O(D)$ error term.
+\end{proof}
+
+\subsection{Theorem: Quadratic Lower Bound}
+\begin{theorem}[Quadratic Lower Bound]
+\[
+\boxed{
+\exists C>0,\ D_0:
+\quad
+s_D(5)\geq D^2-CD
+\quad\forall D\geq D_0.
+}
+\]
+\end{theorem}
+\begin{proof}
+By Lemma 3, every vertex in each $\mathcal F_a(D)$ is a descendant of its seed $a$,
+and each seed belongs to the basin of $5$.
+By Lemma 4, the four families are pairwise disjoint.
+Therefore
+\[
+s_D(5) \geq \sum_{a\in\{40,13,37,61\}}L_a(D).
+\]
+Applying Lemma 5 gives, with $C=\sum C_a$ and $D_0=\max D_a$,
+\[
+s_D(5) \geq 4\left(\frac{D^2}{4}\right)-CD = D^2-CD
+\]
+for all $D\geq D_0$.
+\end{proof}
+
+\subsection{Corollary: Asymptotic Basin Ratio}
+\begin{corollary}
+\[
+\boxed{ \lim_{D\to\infty} \frac{s_D(40)}{s_D(5)}=1. }
+\]
+\end{corollary}
+\begin{proof}
+Theorem 1 gives
+\[
+1-\frac{s_D(40)}{s_D(5)} = \frac{D-3}{s_D(5)}.
+\]
+By Theorem 2, there exist constants $C>0$ and $D_0$ such that
+\[
+s_D(5)\geq D^2-CD
+\]
+for all $D\geq D_0$. Thus
+\[
+0\leq 1-\frac{s_D(40)}{s_D(5)} \leq \frac{D-3}{D^2-CD}.
+\]
+The right-hand side tends to zero as $D\to\infty$.
+By the squeeze theorem,
+\[
+\boxed{ \lim_{D\to\infty} \frac{s_D(40)}{s_D(5)}=1. }
+\]
+\end{proof}
+
+% ============================================================
+\section{Computational Record --- Code132-B}
+% ============================================================
+Code132-B is a closed computational record. It is not rerun.
+It does not prove the theorems above. It verifies them at six depths.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$D$ & $s_5$ & $s_{40}$ & $s_3$ & $s_5-s_{40}$ & gap \\
+\hline
+18 & 106 & 91 & 12 & 15 & 0.141509 \\
+24 & 440 & 419 & 18 & 21 & 0.047727 \\
+32 & 2861 & 2832 & 26 & 29 & 0.010136 \\
+36 & 7303 & 7270 & 30 & 33 & 0.004519 \\
+50 & 193160 & 193113 & 44 & 47 & 0.000243 \\
+60 & 2007096 & 2007039 & 54 & 57 & 0.000028 \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+\texttt{CLOSING AUDIT: PASSED - COMPUTATIONAL CHECKS ONLY}\\
+\texttt{PROCESS EXIT CODE: 0}\\
+\texttt{Date: December 4, 2026}
+
+% ============================================================
+\section*{Final Mathematical Status}
+% ============================================================
+\begin{itemize}
+\item Code132-B: closed computational record. Not rerun. Not mixed with the proof.
+\item Lemma 1, Lemma 2, Theorem 1: proved for every $D\geq 7$ inside $\mathcal V$.
+\item Lemma 3, Lemma 4, Lemma 5: proved algebraically and by counting, including injectivity.
+\item Lemma 3 is the validity lemma. Lemma 4 is disjointness. Lemma 5 is counting.
+\item Theorem 2: proved from the four pairwise-disjoint descendant families.
+\item Corollary: unconditional consequence of Theorem 1 and Theorem 2 inside $\mathcal V$.
+\item Scope: results are proved inside the connected inverse component $\mathcal V$ rooted at $1$. It is not proved that every positive integer belongs to $\mathcal V$. This is not a proof of the Collatz conjecture.
+\end{itemize}
+
+The v9.3.0 transition is therefore:
+\begin{itemize}
+\item v9.2.0: tree structure and computational audits.
+\item v9.3.0: tree structure with the general basin identity, the quadratic lower bound, and the asymptotic ratio.
+\end{itemize}
+
+% ============================================================
+% Previous Reference Publication Record - v9.2.0
+% ============================================================
+\clearpage
+\section*{Previous Reference Publication Record --- v9.2.0}
+\textbf{Title:} v9.2.0 - Jabri Structural Tree of OE (odd-eve)\\
+\textbf{Author:} Eng. Abdulla Mohammed Nasser Al-Jabri\\
+\textbf{Place:} Sana'a - Republic of Yemen\\
+\textbf{ORCID:} 0009-0003-3319-3822\\
+\textbf{Email:} jabri62018@gmail.com\\
+\textbf{Published:} December 4, 2026 $|$ Version v9.2.0 $|$ Software - Open
+
+\begin{enumerate}
+\item \textbf{GitHub:} \url{https://github.com/Jabri-web/jabri62018.github.io}
+\item \textbf{Release v9.2.0:} \url{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.2.0}
+\item \textbf{Zenodo Record:} \url{https://zenodo.org/records/24833659}
+\item \textbf{DOI:} \url{https://doi.org/10.5281/zenodo.24833659}
+\item \textbf{OpenAIRE:} \url{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24833659}
+\end{enumerate}
+
+\noindent
+\textbf{Citation for v9.2.0 only:}
+\begin{quote}
+Al-Jabri, Abdulla Mohammed Nasser. (2026). \textit{v9.2.0 - Jabri Structural Tree of OE (odd-eve).} Version v9.2.0. Zenodo. \url{https://doi.org/10.5281/zenodo.24833659}
+\end{quote}
+
+\noindent
+\textbf{v9.3.0 Status:} Draft frozen December 4, 2026. Not yet published.
+This file \texttt{jabri-v930.tex} is the frozen draft for review.
+Do not cite v9.3.0 until the Zenodo DOI for v9.3.0 is issued.
+The Zenodo DOI above belongs to v9.2.0 only.
+
+% ============================================================
+\clearpage
+\appendix
+\section{Seed Ancestor Paths}
+% ============================================================
+The depths used in the Four Families section are verified by explicit ancestor paths.
+In each step, $T(\text{child})=\text{parent}$.
+
+\textbf{$d(40)=8$:}
+\[
+40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+\textbf{$d(13)=9$:}
+\[
+13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+\textbf{$d(37)=21$:}
+\[
+37\to112\to56\to28\to14\to7\to22\to11\to34\to17\to52\to26\to13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+\textbf{$d(61)=19$:}
+\[
+61\to184\to92\to46\to23\to70\to35\to106\to53\to160\to80\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+All four seeds pass through $5$, hence belong to $B_D(5)$ whenever $d(a)\le D$.
+
+% ============================================================
+\section{Jabri Tree Figure}
+% ============================================================
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{jabri-tree.png}
+  \caption{The Jabri Structural Tree of OE (odd-eve). Root $1$, inverse Collatz branching. The basin $B_D(5)$ splits at $10$ into the $40$-branch and the $3$-branch. The $3$-branch is a single chain $3 \to 6 \to 12 \to \cdots$, while the $40$-branch carries the quadratic growth.}
+  \label{fig:jabri-tree}
+\end{figure}
+
+% ============================================================
+\begin{thebibliography}{9}
+\bibitem{jabri2026v920}
+Al-Jabri, Abdulla Mohammed Nasser. (2026).
+\textit{v9.2.0 - Jabri Structural Tree of OE (odd-eve).}
+Version v9.2.0. Zenodo. DOI: \url{https://doi.org/10.5281/zenodo.24833659}.
+\end{thebibliography}
+
+\end{document}

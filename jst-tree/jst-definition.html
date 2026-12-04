@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST - Jabri Structural Theory | تعريفات الأرقام + Code131</title>
+<style>
+  body{font-family:Tahoma,Arial,sans-serif;background:#0f1a12;color:#e8f5e9;margin:0;padding:20px;line-height:1.9}
+  .wrap{max-width:900px;margin:auto}
+  h1{color:#a5d6a7;text-align:center}
+  h2{color:#fff59d;border-bottom:2px solid #2e7d32;padding-bottom:6px}
+  .card{background:#1b2e1f;border:1px solid #2e7d32;border-radius:14px;padding:16px;margin:14px 0}
+  .num{font-size:22px;font-weight:bold;color:#ffcc80;text-align:center}
+  .def{color:#c8e6c9}
+  .oe{color:#81d4fa}
+  .jst{color:#ffab91}
+  pre{background:#0a120c;color:#dcedc8;padding:14px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px}
+  code{color:#a5d6a7}
+  .badge{display:inline-block;background:#2e7d32;color:#fff;padding:4px 12px;border-radius:20px;font-size:13px}
+  .nmerge{background:#4a1a1a;border:1px solid #c62828;padding:12px;border-radius:12px;text-align:center;font-weight:bold}
+  footer{text-align:center;color:#888;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🌳 JST = Jabri Structural Theory</h1>
+<p style="text-align:center"><span class="badge">ملف مستقل - لا دمج مع OE</span></p>
+
+<div class="nmerge">⚠️ ماااابش دمج، ولن يكون هناك دمجة.<br>OE ≠ JST. نستفيد من A إلى B، ومن B إلى A. جسر، لا دمج.</div>
+
+<!-- ================= JST DEFINITIONS ================= -->
+<h2>1) تعريفات الأرقام — JST Definitions</h2>
+<p>في OE: هذه أرقام في شجرة كولاتز.<br>في JST: هذه تعريفات بنيوية لأي شجرة.</p>
+
+<div class="card">
+  <div class="num">16 + 5 = 21</div>
+  <p class="def"><b>JST:</b> اللقاء + البذرة = الانشقاق</p>
+  <p><span class="oe">OE:</span> 16 = عقدة اللقاء. 5 = حوض البذرة. 21 = أول عقدة تنشق فيها الشجرة.</p>
+  <p><span class="jst">JST:</span> أي شجرة فيها عقدة لقاء M وبذرة S، فإن أول انشقاق هو M + S.</p>
+</div>
+
+<div class="card">
+  <div class="num">360 / 22.5 = 16</div>
+  <p class="def"><b>JST:</b> الكل / الخطوة = مركز التوازن</p>
+  <p><span class="oe">OE:</span> 360 = الدائرة الكاملة. 22.5 = نصف ربعها. 16 = عقدة اللقاء.</p>
+  <p><span class="jst">JST:</span> التقسيم الكامل على خطوة ثابتة يعطي عقدة اللقاء. 16 هي مركز التقسيم، لا رقم عشوائي.</p>
+</div>
+
+<div class="card">
+  <div class="num">4 + 1 = 5</div>
+  <p class="def"><b>JST:</b> البناء + الجذر = البذرة</p>
+  <p><span class="oe">OE:</span> 4 = 2²، البناء الزوجي. 1 = الجذر. 5 = البذرة.</p>
+  <p><span class="jst">JST:</span> أي بذرة S = بناء زوجي + جذر.</p>
+</div>
+
+<h2>2) أخواتهن — Sisters</h2>
+
+<div class="card">
+  <p><b>10 = 2 × 5</b> — مضاعف البذرة.<br>
+  <b>20 = 2 × 10</b> — مضاعف المضاعف.<br>
+  <b>40 = 2 × 20</b> — نهاية السلسلة قبل الانشقاق.<br>
+  <b>32 = 2 × 16</b> — فرع اللقاء الآخر.<br>
+  <b>3 = الفرع الجانبي</b> — الاستثناء الذي يصنع القاعدة. هو الذي يجعل الفرق D-3 لا 3.<br>
+  <b>3 × 2<sup>k</sup></b> — سلسلة حوض 3، لا تنشق أبداً.</p>
+  <p class="def">في JST: كل عدد له دور بنيوي، لا قيمة عددية فقط.</p>
+</div>
+
+<h2>3) قواعد JST — JST Rules</h2>
+<div class="card">
+  <p>1) <b>OE تثبت في مثال واحد. JST تعرّف في كل الأمثلة.</b></p>
+  <p>2) <b>OE تعطي JST مثالاً مثبتاً. JST تعطي OE لغة عامة.</b></p>
+  <p>3) <b>لا دمج. جسر في الاتجاهين.</b></p>
+  <p>4) <b>الكود يتحقق من البرهان، ولا يحل محله.</b></p>
+</div>
+
+<!-- ================= CODE131 ================= -->
+<h2>4) Code131 — PRODUCTION — آخر كود في شجرة OE</h2>
+<p>نسخة الإنتاج: بلا <code>assert</code>، بلا <code>print</code>، بناء واحد إلى 60، مع <code>logging</code>.</p>
+
+<pre>
+# Code131 - PRODUCTION: Basin Reconciliation + Ratio Audit
+# No asserts. No bare prints. Logging + validation + single build.
+from __future__ import annotations
+import logging
+import sys
+from collections import deque
+from dataclasses import dataclass
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s", stream=sys.stdout)
+log = logging.getLogger("basin_audit")
+
+def T(n: int) -> int:
+    if n &lt;= 0:
+        raise ValueError(f"T undefined for n={n}")
+    return n // 2 if n % 2 == 0 else 3 * n + 1
+
+@dataclass(frozen=True)
+class BasinResult:
+    D: int
+    s5: int
+    s40: int
+    s3: int
+    gap: float
+    ok: bool
+
+def build_tree(max_depth: int):
+    if not isinstance(max_depth, int) or max_depth &lt; 7:
+        raise ValueError(f"max_depth must be int &gt;= 7, got {max_depth}")
+    depth = {1: 0}
+    children: dict[int, list[int]] = {1: []}
+    queue = deque([1])
+    while queue:
+        y = queue.popleft()
+        dy = depth[y]
+        if dy &gt;= max_depth:
+            continue
+        kids = [2 * y]
+        if y % 6 == 4:
+            p = (y - 1) // 3
+            if p &gt;= 1 and p % 2 == 1:
+                kids.append(p)
+        for child in kids:
+            if child &lt;= 1:
+                continue
+            if child not in depth:
+                if T(child) != y:
+                    raise RuntimeError(f"Parent mismatch: T({child}) != {y}")
+                depth[child] = dy + 1
+                children[y].append(child)
+                children[child] = []
+                queue.append(child)
+    return depth, children
+
+def in_basin(parent, n: int, m: int) -> bool:
+    y = n
+    seen = 0
+    while True:
+        if y == m:
+            return True
+        if y == 1:
+            return False
+        y = parent[y]
+        seen += 1
+        if seen &gt; 10000:
+            raise RuntimeError(f"Parent chain too long for n={n}")
+
+def build_parent(children):
+    parent = {1: 0}
+    for y, kids in children.items():
+        for c in kids:
+            parent[c] = y
+    return parent
+
+def audit_one_D(depth, parent, D: int) -> BasinResult:
+    if D &lt; 7:
+        raise ValueError(f"D must be &gt;= 7, got {D}")
+    nodes = [n for n, d in depth.items() if d &lt;= D]
+    B5, B40, B3 = set(), set(), set()
+    for n in nodes:
+        if in_basin(parent, n, 5): B5.add(n)
+        if in_basin(parent, n, 40): B40.add(n)
+        if in_basin(parent, n, 3): B3.add(n)
+    errors = []
+    if not B40.issubset(B5): errors.append("B40 not subset of B5")
+    if not B3.isdisjoint(B40): errors.append("B3 intersects B40")
+    if B5 - B40 != ({5, 10, 20} | B3): errors.append("Reconciliation set equality failed")
+    if B3 != {3 * (2 ** k) for k in range(0, D - 6)}: errors.append(f"B3 != chain at D={D}")
+    s5, s40, s3 = len(B5), len(B40), len(B3)
+    if s5 - s40 != D - 3: errors.append(f"s5-s40 != D-3 at D={D}")
+    if errors: raise RuntimeError(f"D={D} failed: {'; '.join(errors)}")
+    gap = (s5 - s40) / s5 if s5 else 0.0
+    return BasinResult(D=D, s5=s5, s40=s40, s3=s3, gap=gap, ok=True)
+
+def main(depths=None) -> int:
+    depths = depths or [18, 24, 32, 36, 50, 60]
+    max_d = max(depths)
+    log.info("Building tree once to D=%d", max_d)
+    depth, children = build_tree(max_d)
+    if children.get(5) != [10] or children.get(10) != [20, 3] or children.get(20) != [40]:
+        log.error("Children check failed")
+        return 1
+    log.info("Children check: PASSED")
+    parent = build_parent(children)
+    for D in depths:
+        try:
+            r = audit_one_D(depth, parent, D)
+            log.info("D=%d | s5-s40=%d | s5=%d | s3=%d | gap=%.6f | OK", r.D, r.s5-r.s40, r.s5, r.s3, r.gap)
+        except (ValueError, RuntimeError) as e:
+            log.error("D=%d FAILED: %s", D, e)
+            return 1
+    log.info("CLOSING AUDIT: PASSED - PAPER READY")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+</pre>
+
+<h2>5) سجل النشر — v9.2.0</h2>
+<div class="card">
+  <p><b>العنوان:</b> v9.2.0 - Jabri Structural Tree of OE (odd-eve)<br>
+  <b>المؤلف:</b> Eng. Abdulla Mohammed Nasser Al-Jabri — Sana'a, Republic of Yemen<br>
+  <b>DOI:</b> <a style="color:#81d4fa" href="https://doi.org/10.5281/zenodo.24833659">10.5281/zenodo.24833659</a><br>
+  <b>GitHub:</b> <a style="color:#81d4fa" href="https://github.com/Jabri-web/jabri62018.github.io">jabri62018.github.io</a></p>
+</div>
+
+<footer>🌳 JST — Jabri Structural Theory | OE ≠ JST | جسر، لا دمج | الجمعة 4 ديسمبر 2026</footer>
+
+</div>
+</body>
+</html>

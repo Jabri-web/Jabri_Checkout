@@ -1,0 +1,575 @@
+% ============================================================
+% Jabri Structural Tree of OE (odd-eve)
+% v9.3.0 - Arabic Version - From computational record to derived mathematics
+% Author: Eng. Abdulla Mohammed Nasser Al-Jabri
+% Sana'a - Republic of Yemen | ORCID: 0009-0003-3319-3822
+% Email: jabri62018@gmail.com | Website: jabri-com.vercel.app
+% Compile with XeLaTeX ONLY
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{margin=2.2cm,headheight=14pt,footskip=28pt}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{polyglossia}
+
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\definecolor{myblue}{RGB}{234,241,248}
+\definecolor{mygreen}{RGB}{238,247,240}
+\newtcolorbox{notebox}{colback=myblue,colframe=blue!40!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+\newtcolorbox{okbox}{colback=mygreen,colframe=green!50!black,boxrule=0.6pt,arc=1mm,left=2mm,right=2mm,top=2mm,bottom=2mm,breakable}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small OE v9.3.0}
+\fancyhead[R]{\small عبدالله محمد ناصر الجبري}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\title{البنية الهرمية لشجرة كولاتز العكسية\\[2mm]
+\large هوية فرق الأحواض والحد التربيعي\\[4pt]
+\normalsize \textenglish{Structural Basin Identity and Quadratic Growth - OE v9.3.0}}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] \small باحث مستقل \\[2pt] \small صنعاء - الجمهورية اليمنية \\[2pt] \small \textenglish{Email: jabri62018@gmail.com} \\[2pt] \small \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt] \small \textenglish{Website: jabri-com.vercel.app} \\[2pt] \small \textenglish{OE Version: v9.3.0}}
+\date{الإصدار 9.3.0 - 4 ديسمبر 2026 - مسودة مجمدة، غير منشورة بعد}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+المعرّف: & \textenglish{jabri-v930-ar.tex} \\
+الملف المرجعي: & \textenglish{jabri-v930.tex} \\
+الحالة: & مسودة مجمدة - \textenglish{DRAFT FROZEN} - غير منشورة بعد \\
+\textenglish{Code132-B}: & سجل حسابي مغلق - لا يعاد تشغيله \\
+\end{tabular}
+\end{center}
+
+\noindent\textbf{الكلمات المفتاحية:} كولاتز، الشجرة العكسية، حوض 5، حوض 40، حوض 3، حد تربيعي، \textenglish{Collatz, Inverse Tree, Basin, Quadratic Bound}.
+
+\begin{abstract}
+ندرس المركبة المعكوسة المتصلة بالجذر $1$، ونرمز إلى مجموعة رؤوسها بـ $\mathcal V$.
+نثبت هوية فرق أحواض دقيقة:
+$B_D(5)\setminus B_D(40)=\{5,10,20\}\dot{\cup} B_D(3)$،
+ومنها $s_D(5)-s_D(40)=D-3$ لكل $D\ge 7$.
+ثم نبني أربع عائلات أحفاد منفصلة زوجياً ببذور $40,13,37,61$،
+ونثبت حقن ترميزها، ونشتق حداً أدنى تربيعياً $s_D(5)\ge D^2-CD$.
+ونتيجة لذلك، $\lim_{D\to\infty} s_D(40)/s_D(5)=1$ داخل $\mathcal V$.
+التحقق الحسابي (\textenglish{Code132-B}) مفصول عن البرهان، ولا يحل محله.
+لا ندعي أن كل عدد طبيعي موجب ينتمي إلى $\mathcal V$.
+\end{abstract}
+
+% ============================================================
+\section{هوية فرق الأحواض والحد التربيعي}
+% ============================================================
+
+\subsection{التعريفات}
+ليكن تحويل كولاتز:
+\[
+T(n)=
+\begin{cases}
+n/2, & n\equiv 0\pmod 2,\\
+3n+1, & n\equiv 1\pmod 2.
+\end{cases}
+\]
+ننظر إلى المركبة المعكوسة المتصلة بالجذر $1$،
+ونرمز إلى مجموعة رؤوسها بـ $\mathcal V$.
+أي إن $\mathcal V$ أصغر مجموعة تحتوي $1$
+وتكون مغلقة تحت إضافة الأبناء المعكوسة التالية.
+لكل $y\in\mathcal V$، نعرّف:
+\[
+\operatorname{Children}(y)
+=
+\{2y\}
+\cup
+\left\{
+\frac{y-1}{3}:
+y\equiv4\pmod6,\ y>4
+\right\}.
+\]
+استُثني الرأس $1$ من الأبناء المعكوسة للرأس $4$
+لإزالة الدورة التقليدية $1\to4\to2\to1$،
+والحفاظ على بنية شجرية ذات جذر $1$.
+جميع الأحواض في هذه الوثيقة مجموعات جزئية من $\mathcal V$،
+ولا تفترض هذه التعريفات أن كل عدد طبيعي موجب ينتمي إلى $\mathcal V$.
+دالة العمق معرّفة بالتكرار:
+\[
+d(1)=0,\qquad d(x)=d(y)+1
+\]
+عندما يكون $x$ ابناً لـ $y$.
+ولرأس $m$، نعرّف حوضه حتى العمق $D$:
+\[
+B_D(m)=
+\{n\in\mathcal V:
+d(n)\leq D,\ m\text{ سلف لـ }n\}.
+\]
+حيث السلف شامل، أي يتضمن $m$ نفسه.
+وحجمه:
+\[
+s_D(m)=|B_D(m)|.
+\]
+كل عبارات الأحواض أدناه تشير إلى هذه الشجرة العكسية.
+انظر الشكل 1 في الملحق باء للشجرة.
+نعرّف الجزء الفردي للعدد الصحيح الموجب $n$ بالعلاقة:
+\[
+\operatorname{oddpart}(n)
+=
+\frac{n}{2^{v_2(n)}},
+\]
+حيث $v_2(n)$ هو أسّ العدد $2$ في التحليل الأولي لـ $n$.
+
+\subsection{البنية المحلية: المسار 5-10-20-40}
+علاقات الأبناء ذات الصلة هي:
+\[
+\operatorname{Children}(5)=\{10\},
+\]
+\[
+\operatorname{Children}(10)=\{20,3\},
+\]
+\[
+\operatorname{Children}(20)=\{40\}.
+\]
+فعلاً،
+\[
+T(10)=5,\qquad T(20)=10,\qquad T(3)=10, \qquad T(40)=20.
+\]
+الفرع الفردي العكسي موجود بالضبط عندما يكون $y\equiv4\pmod6$ و $y>4$.
+إذن التفرع الوحيد بين هذه الرؤوس الثلاثة المتتابعة يقع عند $10$.
+
+\subsection{لمّة 1: هوية فرق الأحواض}
+\textbf{لمّة 1.} لكل عدد صحيح $D\geq7$،
+\[
+\boxed{ B_D(5)\setminus B_D(40) = \{5,10,20\}\,\dot{\cup}\,B_D(3) }
+\]
+حيث $\dot{\cup}$ تعني اتحاداً منفصلاً.
+\begin{proof}
+المسار الوحيد من $5$ يبدأ:
+\[
+5\longrightarrow10.
+\]
+عند $10$، يوجد فرعان بالضبط:
+\[
+10\longrightarrow20\longrightarrow40
+\]
+و
+\[
+10\longrightarrow3.
+\]
+إذن كل سليل لـ $5$ ينتمي إلى أحد الأصناف التالية:
+\begin{enumerate}
+\item الرؤوس الأولية $5,10,20$.
+\item الأحفاد عبر الفرع ذي الجذر $40$.
+\item الأحفاد عبر الفرع ذي الجذر $3$.
+\end{enumerate}
+الصنف الثاني هو بالضبط $B_D(40)$.
+والصنف الثالث هو بالضبط $B_D(3)$.
+والفرعان منفصلان لأن أول سلف مشترك لهما هو $10$، ولا يحتوي أحدهما الآخر.
+وعلاوة على ذلك، لا أحد من $5,10,20$ سليل لـ $40$، ولا ينتمي إلى $B_D(3)$.
+وبالتالي،
+\[
+B_D(5) = \{5,10,20\} \,\dot{\cup}\, B_D(3) \,\dot{\cup}\, B_D(40).
+\]
+بحذف $B_D(40)$ تثبت الهوية.
+\end{proof}
+
+\subsection{لمّة 2: البنية الدقيقة لحوض 3}
+\textbf{لمّة 2.} لكل $D\geq7$،
+\[
+\boxed{ B_D(3)= \{3\cdot2^k:0\leq k\leq D-7\}. }
+\]
+\begin{proof}
+المسار من الجذر إلى $3$ هو:
+\[
+1\to2\to4\to8\to16\to5\to10\to3.
+\]
+إذن
+\[
+d(3)=7.
+\]
+وعلاوة على ذلك،
+\[
+\operatorname{Children}(3)=\{6\}.
+\]
+لكل $k\geq0$، الرأس $3\cdot2^k$ له ابن واحد فقط:
+\[
+\operatorname{Children}(3\cdot2^k) = \{3\cdot2^{k+1}\}.
+\]
+فعلاً، $3\cdot2^k\not\equiv4\pmod6$.
+إذن لا فرع فردي عكسي ممكن.
+بالاستقراء، كل أحفاد $3$ تشكل سلسلة واحدة:
+\[
+3,\;6,\;12,\;24,\;48,\ldots
+\]
+عمق رأسها $k$-th هو $7+k$.
+وقيد العمق $7+k\leq D$ يعطي:
+\[
+0\leq k\leq D-7.
+\]
+إذن
+\[
+B_D(3)= \{3\cdot2^k:0\leq k\leq D-7\}.
+\]
+\end{proof}
+
+\subsection{نظرية 1: الفرق الدقيق بين الحوضين}
+\textbf{نظرية 1.} لكل عدد صحيح $D\geq7$،
+\[
+\boxed{ s_D(5)-s_D(40)=D-3. }
+\]
+\begin{proof}
+من لمّة 1 والانفصال،
+\[
+s_D(5)-s_D(40) = 3+|B_D(3)|.
+\]
+ومن لمّة 2،
+\[
+|B_D(3)|=D-6.
+\]
+إذن
+\[
+s_D(5)-s_D(40) = 3+(D-6)=D-3.
+\]
+\end{proof}
+
+% ============================================================
+\subsection{أربع عائلات أحفاد منفصلة زوجياً}
+% ============================================================
+للبناء التالي، خذ البذور الأربع:
+\[
+a_1=40,\qquad a_2=13,\qquad a_3=37,\qquad a_4=61,
+\]
+بأعماقها:
+\[
+d(a_1)=8,\quad d(a_2)=9,\quad d(a_3)=21,\quad d(a_4)=19.
+\]
+هذه البذور تنتمي إلى $B_D(5)$ متى كانت أعماقها لا تتجاوز $D$.
+انظر الملحق ألف لمسارات الأسلاف الصريحة.
+
+\textbf{لمّة 3: صلاحية بناء العائلات.}
+للبذرة $a=40$، ليكن $t\geq0$.
+وللبذور $a\in\{13,37,61\}$، ليكن $t\geq1$.
+في كل هذه الحالات المسموحة،
+\[
+Q_a(t)=\frac{a4^t-1}{3}\in\mathbb Z_{>0}
+\]
+و $Q_a(t)$ فردي.
+
+فعلاً، كل بذرة تحقق $a\equiv 1\pmod 3$.
+للبذرة $a=40$، البسط $40\cdot4^t-1$ فردي
+لكل $t\geq0$.
+وللبذور $a\in\{13,37,61\}$، الشرط $t\geq1$
+يجعل $a4^t$ زوجياً، فيكون البسط فردياً.
+وفي كل حالة، القسمة على $3$ تحافظ على الفردية.
+
+وعلاوة على ذلك،
+\[
+T(Q_a(t))=3Q_a(t)+1=a4^t.
+\]
+وبتطبيق الفرع الزوجي بالضبط $2t$ مرة نحصل على
+\[
+T^{2t+1}(Q_a(t))=a.
+\]
+إذن $Q_a(t)$ سليل لـ $a$ بمسافة أمامية $2t+1$.
+
+ولكل $s\geq 0$،
+\[
+T^s\bigl(2^sQ_a(t)\bigr)=Q_a(t),
+\]
+إذن $2^sQ_a(t)$ سليل لـ $a$ بمسافة أمامية $s+2t+1$.
+وهذا يثبت أن كل عنصر من العائلات أدناه ينتمي إلى حوض بذرته.
+
+عرّف $Q_a(t)=\frac{a4^t-1}{3}$.
+للعائلات الأربع، اختر $t\geq t_a$، حيث:
+\[
+t_{40}=0,\qquad t_{13}=t_{37}=t_{61}=1.
+\]
+أي أن $t\geq0$ للبذرة $40$، و $t\geq1$ للبذور $13,37,61$.
+الرؤوس المرتبطة بالشجرة العكسية هي:
+\[
+2^sQ_a(t), \qquad s\geq0.
+\]
+وأعماقها تحقق:
+\[
+d\bigl(2^sQ_a(t)\bigr) = d(a)+1+2t+s.
+\]
+إذن عرّف:
+\[
+\mathcal F_a(D)= \left\{ 2^sQ_a(t): s\geq0,\; t\geq t_a,\; d(a)+1+2t+s\leq D \right\}.
+\]
+
+\textbf{لمّة 4: الانفصال الزوجي.}
+العائلات الأربع منفصلة زوجياً كمجموعات رؤوس.
+\begin{proof}
+افترض:
+\[
+2^sQ_a(t)=2^rQ_b(u).
+\]
+بما أن $Q_a(t)$ و $Q_b(u)$ فرديان، فإن فرادة التحليل تعطي:
+\[
+s=r.
+\]
+يتبع ذلك:
+\[
+Q_a(t)=Q_b(u),
+\]
+وبالتالي:
+\[
+a4^t=b4^u.
+\]
+بأخذ الأجزاء الفردية نحصل على:
+\[
+\operatorname{oddpart}(a) = \operatorname{oddpart}(b).
+\]
+لكن:
+\[
+\begin{aligned}
+\operatorname{oddpart}(40)&=5,\\
+\operatorname{oddpart}(13)&=13,\\
+\operatorname{oddpart}(37)&=37,\\
+\operatorname{oddpart}(61)&=61.
+\end{aligned}
+\]
+هذه القيم الأربع متميزة. إذن $a=b$، والعائلات منفصلة زوجياً.
+\end{proof}
+
+\textbf{لمّة 5: الحقن والعد.}
+لبذرة $a$ بعمق $d_a$، عدد رؤوس عائلتها هو:
+\[
+L_a(D) = \sum_{t=t_a}^{\lfloor(D-d_a-1)/2\rfloor} (D-d_a-2t).
+\]
+وبالتالي،
+\[
+L_a(D)=\frac{D^2}{4}+O(D)
+\]
+لكل بذرة من البذور الأربع الثابتة.
+وبالتالي توجد ثوابت $C_a>0$ و$D_a$ بحيث:
+\[
+L_a(D)\geq\frac{D^2}{4}-C_aD
+\qquad(D\geq D_a).
+\]
+\begin{proof}
+أولاً، نثبت الحقن داخل عائلة واحدة.
+افترض:
+\[
+2^sQ_a(t)=2^rQ_a(u).
+\]
+بما أن $Q_a(t)$ و $Q_a(u)$ فرديان، فإن فرادة التحليل تعطي $s=r$.
+يتبع ذلك $Q_a(t)=Q_a(u)$، وبالتالي:
+\[
+a4^t=a4^u \implies t=u.
+\]
+إذن التطبيق:
+\[
+(t,s) \longmapsto 2^sQ_a(t)
+\]
+حقن. فعدّ الأزواج هو عدّ الرؤوس مباشرة.
+
+لـ $t$ ثابت، قيم $s$ المسموحة تحقق:
+\[
+0\leq s\leq D-d_a-1-2t.
+\]
+إذن عدد هذه القيم هو:
+\[
+D-d_a-2t.
+\]
+بجمعها على قيم $t$ المسموحة نحصل على الصيغة المذكورة.
+وبما أن عدد الحدود $D/2+O(1)$، والحدود تتناقص بمقدار $2$،
+فإن المجموع الحسابي حده الرئيسي $D^2/4$.
+والحد الأدنى الصريح يتبع بتقييد حد الخطأ $O(D)$.
+\end{proof}
+
+\subsection{نظرية 2: الحد التربيعي الأدنى}
+\textbf{نظرية 2.}
+\[
+\boxed{
+\exists C>0,\ D_0:
+\quad
+s_D(5)\geq D^2-CD
+\quad\forall D\geq D_0.
+}
+\]
+\begin{proof}
+من لمّة 3، كل رأس في كل $\mathcal F_a(D)$ سليل لبذرته $a$،
+وكل بذرة تنتمي إلى حوض $5$.
+ومن لمّة 4، العائلات الأربع منفصلة زوجياً.
+إذن:
+\[
+s_D(5) \geq \sum_{a\in\{40,13,37,61\}}L_a(D).
+\]
+بتطبيق لمّة 5، مع $C=\sum C_a$ و $D_0=\max D_a$، نحصل على:
+\[
+s_D(5) \geq 4\left(\frac{D^2}{4}\right)-CD = D^2-CD
+\]
+لكل $D\geq D_0$.
+\end{proof}
+
+\subsection{نتيجة: نهاية نسبة الحوضين}
+\textbf{نتيجة.} نتيجة غير مشروطة داخل $\mathcal V$، مشتقة من نظرية 1 ونظرية 2:
+\[
+\boxed{ \lim_{D\to\infty} \frac{s_D(40)}{s_D(5)}=1. }
+\]
+\begin{proof}
+نظرية 1 تعطي:
+\[
+1-\frac{s_D(40)}{s_D(5)} = \frac{D-3}{s_D(5)}.
+\]
+ومن نظرية 2، توجد ثوابت $C>0$ و $D_0$ بحيث:
+\[
+s_D(5)\geq D^2-CD
+\]
+لكل $D\geq D_0$. إذن:
+\[
+0\leq 1-\frac{s_D(40)}{s_D(5)} \leq \frac{D-3}{D^2-CD}.
+\]
+الطرف الأيمن يميل إلى صفر عندما $D\to\infty$.
+بنظرية المقارنة، النهاية تساوي $1$.
+\end{proof}
+
+% ============================================================
+\section{السجل الحسابي --- Code132-B}
+% ============================================================
+\textenglish{Code132-B} سجل حسابي مغلق. لا يعاد تشغيله.
+هو لا يثبت النظريات أعلاه. هو يتحقق منها عند ستة أعماق فقط.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$D$ & $s_5$ & $s_{40}$ & $s_3$ & $s_5-s_{40}$ & \textenglish{gap} \\
+\hline
+18 & 106 & 91 & 12 & 15 & 0.141509 \\
+24 & 440 & 419 & 18 & 21 & 0.047727 \\
+32 & 2861 & 2832 & 26 & 29 & 0.010136 \\
+36 & 7303 & 7270 & 30 & 33 & 0.004519 \\
+50 & 193160 & 193113 & 44 & 47 & 0.000243 \\
+60 & 2007096 & 2007039 & 54 & 57 & 0.000028 \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+\texttt{CLOSING AUDIT: PASSED - COMPUTATIONAL CHECKS ONLY}\\
+\texttt{PROCESS EXIT CODE: 0}\\
+\texttt{Date: December 4, 2026}
+
+% ============================================================
+\section*{الحالة الرياضية النهائية}
+% ============================================================
+\begin{itemize}
+\item \textenglish{Code132-B}: سجل حسابي مغلق. لا يعاد تشغيله. لا يخلط مع البرهان.
+\item لمّة 1، لمّة 2، نظرية 1: مبرهنة لكل $D\geq 7$ داخل $\mathcal V$.
+\item لمّة 3، لمّة 4، لمّة 5: مبرهنة جبرياً وبالعد، بما في ذلك الحقن.
+\item لمّة 3 هي لمّة الصلاحية. لمّة 4 هي الانفصال. لمّة 5 هي الحقن والعد.
+\item نظرية 2: مبرهنة من العائلات الأربع المنفصلة زوجياً.
+\item النتيجة: نتيجة غير مشروطة من نظرية 1 ونظرية 2 داخل $\mathcal V$.
+\item النطاق: النتائج مبرهنة داخل المركبة المعكوسة المتصلة $\mathcal V$ ذات الجذر $1$. لم يثبت أن كل عدد طبيعي موجب ينتمي إلى $\mathcal V$. وهذا ليس برهاناً على حدسية كولاتز.
+\end{itemize}
+
+انتقال \textenglish{v9.3.0} إذن هو:
+\begin{itemize}
+\item \textenglish{v9.2.0}: البنية الشجرية والتدقيقات الحسابية.
+\item \textenglish{v9.3.0}: البنية الشجرية مع الهوية العامة والحد التربيعي والنتيجة التقاربية.
+\end{itemize}
+
+% ============================================================
+% Previous Reference Publication Record - v9.2.0
+% ============================================================
+\clearpage
+\section*{سجل الإصدار السابق المرجعي --- v9.2.0}
+
+\textbf{العنوان:} \textenglish{v9.2.0 - Jabri Structural Tree of OE (odd-eve)}\\
+\textbf{المؤلف:} م/ عبدالله محمد ناصر الجبري\\
+\textbf{المكان:} صنعاء - الجمهورية اليمنية\\
+\textbf{ORCID:} \textenglish{0009-0003-3319-3822}\\
+\textbf{البريد:} \textenglish{jabri62018@gmail.com}\\
+\textbf{النشر:} 4 ديسمبر 2026 $|$ \textenglish{Version v9.2.0} $|$ \textenglish{Software - Open}
+
+\begin{enumerate}
+\item \textbf{مستودع GitHub:}
+\url{https://github.com/Jabri-web/jabri62018.github.io}
+\item \textbf{رابط الإصدار v9.2.0:}
+\url{https://github.com/Jabri-web/jabri62018.github.io/releases/tag/v9.2.0}
+\item \textbf{سجل Zenodo:}
+\url{https://zenodo.org/records/24833659}
+\item \textbf{معرف DOI:}
+\url{https://doi.org/10.5281/zenodo.24833659}
+\item \textbf{سجل OpenAIRE:}
+\url{https://explore.openaire.eu/search/result?pid=10.5281\%2Fzenodo.24833659}
+\end{enumerate}
+
+\noindent
+\textbf{للاستشهاد بـ v9.2.0 فقط:}
+\begin{quote}
+Al-Jabri, Abdulla Mohammed Nasser. (2026). \textit{v9.2.0 - Jabri Structural Tree of OE (odd-eve).} Version v9.2.0. Zenodo. \url{https://doi.org/10.5281/zenodo.24833659}
+\end{quote}
+
+\noindent
+\textbf{حالة v9.3.0:} مسودة مجمدة 4 ديسمبر 2026. غير منشورة بعد.
+هذا الملف \texttt{jabri-v930-ar.tex} هو المسودة العربية المجمدة للمراجعة.
+لا تستشهد بـ v9.3.0 حتى يصدر DOI الخاص بها على Zenodo.
+معرف DOI أعلاه يخص v9.2.0 فقط.
+
+% ============================================================
+\clearpage
+\appendix
+\section{مسارات أسلاف البذور}
+% ============================================================
+الأعماق المستخدمة في قسم العائلات الأربع موثقة بمسارات أسلاف صريحة.
+في كل خطوة، $T(\text{child})=\text{parent}$.
+
+\textbf{$d(40)=8$:}
+\[
+40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+\textbf{$d(13)=9$:}
+\[
+13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+\textbf{$d(37)=21$:}
+\[
+37\to112\to56\to28\to14\to7\to22\to11\to34\to17\to52\to26\to13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+\textbf{$d(61)=19$:}
+\[
+61\to184\to92\to46\to23\to70\to35\to106\to53\to160\to80\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+
+البذور الأربع كلها تمر عبر $5$، إذن تنتمي إلى $B_D(5)$ متى كان $d(a)\le D$.
+
+% ============================================================
+\section{شكل شجرة الجبري}
+% ============================================================
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{jabri-tree.png}
+  \caption{شجرة الجبري العكسية --- الجذر $1$، والتفرع العكسي لكولاتز. حوض $B_D(5)$ ينقسم عند $10$ إلى فرع $40$ وفرع $3$. فرع $3$ سلسلة واحدة $3 \to 6 \to 12 \to \cdots$، بينما فرع $40$ يحمل النمو التربيعي.}
+  \label{fig:jabri-tree}
+\end{figure}
+
+% ============================================================
+\begin{thebibliography}{9}
+\bibitem{jabri2026v920}
+Al-Jabri, Abdulla Mohammed Nasser. (2026).
+\textit{v9.2.0 - Jabri Structural Tree of OE (odd-eve).}
+Version v9.2.0. Zenodo. DOI: \url{https://doi.org/10.5281/zenodo.24833659}.
+\end{thebibliography}
+
+\end{document}
