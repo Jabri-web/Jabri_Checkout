@@ -1,0 +1,742 @@
+% what-tree.tex — The Jabri Tree — Definitions, Theory, Equations & Derivation
+% ENGLISH VERSION — FULL ENGLISH
+% 16:31 – Tuesday – 8 December 2026 – Constitution of the Theory
+% Merged with Theory Summary — Sunday 6 December 2026
+% Status: Reference / Constitution — NOT final deposit
+% Compile with pdfLaTeX or XeLaTeX
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tcut}{\mathcal{T}_{\mathrm{cut}}}
+\newcommand{\Pf}{P_{\mathrm{full}}}
+\newcommand{\Pc}{P_{\mathrm{cut}}}
+
+\title{What-tree --- The Jabri Tree\\Definitions, Theory, Equations \& Derivation}
+\author{Eng. Abdulla Al-Jabri}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{16:31 --- Tuesday --- 8 December 2026 --- Constitution of the Theory}\\
+Merged with Theory Summary --- Sunday 6 December 2026
+\end{center}
+
+\begin{quote}
+\textbf{Function of this file:} one central mathematical reference. Any researcher who opens this file understands the theory without reading the whole project history, and without needing to run the codes first.
+\end{quote}
+
+\begin{quote}
+\textbf{Foundational statement:} A number is not merely a single value, but a node inside a system of relations. For every forward transition there is a conditional inverse image, and from the succession of these relations the tree structure is formed, while proving basin completeness remains an independent question.
+\end{quote}
+
+\begin{quote}
+\textbf{Golden Rule:} Computation is one thing. Interpretation is another. Proof is a third.
+\end{quote}
+
+\section*{Approved Author Data}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Item & Approved Value\\
+\midrule
+Full name & Eng. Abdulla Mohammed Nasser Al-Jabri\\
+Name in headers & Eng. Abdulla Al-Jabri\\
+Role & Independent Researcher\\
+Place & Sana'a - Republic of Yemen\\
+ORCID & 0009-0003-3319-3822\\
+Email & jabri62018@gmail.com\\
+Website & jabri-com.vercel.app\\
+Reference file & jabri-v930-ar.tex --- OE v9.3.0 --- Frozen draft, 4 December 2026\\
+v9.2.0 record & DOI 10.5281/zenodo.24833659\\
+v9.3.0 record & DOI 10.5281/zenodo.24843146\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Distribution rule:} Full name in records and documentation, short name in headers. No other name form is used in this file.
+
+\subsection*{The Four Approved Conditions for This File}
+\begin{enumerate}
+\item No definition without a symbol and a specified domain.
+\item No equation without a derivation or a reference.
+\item No numerical result automatically becomes a theorem.
+\item No general claim exceeds the scope of its proof.
+\end{enumerate}
+
+\section{Origin --- From Paper and Pen to Theory}
+The first hand drawing \texttt{jabri-tree.png} is not an illustration. It is a \textbf{record of the birth of the conception}.
+
+In it appeared for the first time:
+\begin{itemize}
+\item The chain: $1 \to 2 \to 4 \to 8 \to 16 \to 5$
+\item The branching at $5$ to $10$ and $32$
+\item The branches: $60 - 128 - 256 - 512$, and $20 - 40 - 80 - 160$
+\item The gate: $(n-1) \bmod 3 = 0$
+\item The two transformations: $n/2$ and $3n+1$
+\end{itemize}
+The original terms born from the drawing, preserved as they are: \textbf{root - stem - branch - crown (mirror)}, then inverted in reverse reading to: \textbf{mirror - branch - stem - root}.\\
+The drawing describes what we built; it does not prove what we have not proved.
+
+\subsection{The Journey --- From S to S'}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Journey & Path\\
+\midrule
+\textbf{S} & root $\leftarrow$ stem $\leftarrow$ branches $\leftarrow$ crown (mirror)\\
+\textbf{S'} & mirror (DNA) $\leftarrow$ branches $\leftarrow$ stem $\leftarrow$ root\\
+\bottomrule
+\end{tabular}
+\end{center}
+You do not travel from place to place, but from face to face:
+\begin{itemize}
+\item \textbf{Your front face:} your image \textbf{+1} --- generates the successor.
+\item \textbf{Your back face:} your shadow \textbf{$-1$} --- recovers the predecessor.
+\end{itemize}
+As if you rotate your image +1 and your shadow $-1$, searching for yourself in the mirror, and you find yourself on the other side.
+
+\subsection{Numbers of the Journey --- A Map, Not a Proof}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Number & Structural Meaning\\
+\midrule
+\textbf{360} & The total frame --- your full cycle\\
+\textbf{22.5} & The structural angle --- the tilt of the gaze\\
+\textbf{21} & The composition --- 16 + 5 --- centre + seed\\
+\textbf{16} & The centre --- $2^4$ --- stability\\
+\textbf{5} & The seed --- 4 + 1 --- the new beginning\\
+\textbf{3} & The odd relation --- 3x+1 --- the transformation\\
+\textbf{1} & The root --- the origin and reference\\
+\bottomrule
+\end{tabular}
+\end{center}
+Correct arithmetic identities:
+\begin{verbatim}
+360 / 22.5 = 16
+16 + 5 = 21
+4 + 1 = 5
+\end{verbatim}
+The arithmetic is correct --- but the structural interpretation is the theory, not the arithmetic.
+
+\section{Identity --- What Is the Tree? What Problem Does It Address?}
+\textbf{The Jabri Tree JST --- Jabri Structural Theory --- The Mirror--Tree Theory} is a structural framework that studies a number not as a value, but as a node in a system of relations.\\
+The problem it addresses: computation alone says what happened to a number. But it does not say: where does this number stand? Who is its parent? Who are its children? To which basin does it belong? When does it meet another?\\
+The tree answers these structural questions, with explicit laws and a checkable certificate.
+
+\subsection{Essential Mathematical Warning --- Tree or Directed Graph or DAG?}
+We do not call the structure a ``tree'' in the strict mathematical sense before proving its conditions. In the current work:
+\begin{itemize}
+\item The full predecessor structure $\Pf$ is a \textbf{directed graph}, because nodes may meet at one node, and because the cycle $1 \to 2 \to 4 \to 1$ exists before cutting.
+\item After applying $\Pc$ and forbidding return to the root as a branch, we obtain a \textbf{quasi-tree} structure on the cut domain, subject to proving: one parent for each node, no cycle, no two different paths to the same node from the root.
+\item Until that is proved for every $D$, we use the word ``tree'' in the sense of \textbf{the Jabri Tree} as defined here, not in the sense of the absolute mathematical tree.
+\end{itemize}
+
+\section{Definitions}
+Every definition here includes: name and symbol, mathematical definition, domain, example, and status.
+
+\subsection{Basic Elements}
+\begin{center}
+\begin{tabular}{llllll}
+\toprule
+Name & Symbol & Mathematical Definition & Domain & Example & Status\\
+\midrule
+Root & $r$ & Starting node & $r\in\N$ & $r=1$ & Proved as definition\\
+Stem & Stem(r) & Linear path to first true branching & Specified domain & $1-2-4-8-16$ & Proved as definition\\
+Branch & $B$ & Sub-path after branching & $B\subseteq\N$ & $16\to 5\to 10\to 20\to 40$ & Proved as definition\\
+Crown & Crown & Upper leaves in a cut domain & Cut domain $D$ & Leaves at depth $D$ & Proved as definition\\
+Node & $n$ & Numerical element with position and relations & $n\in\N$ & $n=5$ & Proved as definition\\
+Edge & $e=(p,n)$ & Parent-child relation, with certificate & $p\in\Pc(n)$ & $(16,5)$ & Proved as definition\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{A node = a bundle of lines, not a point. A line = a crossing position where the branching degree changes. A horizontal line = cuts lying in the same level with the same pattern of change.}
+
+\subsection{Relations --- The Six Terms}
+\begin{center}
+\begin{tabular}{llllll}
+\toprule
+Term & Symbol & Structural Definition & Domain & Example & Status\\
+\midrule
+Ancestor & $a$ & Node from which we reach another & $T^k(a)=n$ & 32 ancestor of 5 & Proved\\
+Descendant & $d$ & Node resulting from applying relation & $T^k(n)=d$ & 10 descendant of 16 & Proved\\
+Pair & $(n,T(n))$ & Two nodes linked by a relation & $n\in\N$ & $(5,16)$ & Proved\\
+Child & $c\in\Pc(n)$ & Valid inverse predecessor & $n\in\N$ & $5\in\Pc(16)$ & Proved\\
+Node & $n$ & Numerical element with position and relations & $n\in\N$ & $n=5$ & Proved\\
+Basin & Basin(r) & Nodes reaching a common root & $r\in\N$ & Basin(5) & Proved\\
+Parent & $T(n)$ & Direct parent by forward map & $n\in\N$ & $T(5)=16$ & Proved\\
+Mirror & $M$ & Reversing reading direction & On paths & S $\leftrightarrow$ S' & Conditional\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Structure}
+\begin{center}
+\begin{tabular}{llllll}
+\toprule
+Name & Symbol & Mathematical Definition & Domain & Example & Status\\
+\midrule
+Tree & $\Tcut$ & System $(V,E)$ built by $\Pc$ from root & Cut domain & $\Tcut(1,D)$ & Conditional\\
+Basin & Basin(r) & $\{n: T^k(n)=r\}$ & $r\in\N$ & Basin(5) & Proved\\
+Boundary & $\partial D$ & Nodes at depth $D$ & Depth $D$ & Leaves at $D$ & Proved\\
+Receiver & $M^*$ & First node receiving two or more paths & On paths & Meeting point & Conditional\\
+Path & Path(n) & $n, T(n), T^2(n), \dots$ & $n\in\N$ & Path(5)=5,16,8,4,2,1 & Proved\\
+Meeting & $\tau^*$ & $\min\{t_1+t_2: F^{t_1}(m_1)=F^{t_2}(m_2)\}$ & $m_1,m_2\in\N$ & Meeting of 5 and 40 & Proved\\
+CUT & CUT & Cut edge $\iff t(u)\ne t(v)$ & On edges & See 4.7 & Proved as definition\\
+Hub & $H(v)$ & $(C_{in}, C_{out}, \deg^-(v), \deg^+(v))$ & On nodes & $H(10)$, $H(21)$ & Proved as definition\\
+\bottomrule
+\end{tabular}
+\end{center}
+Where the structural type is:
+\begin{verbatim}
+t(v) = Leaf    if d(v) = 0
+t(v) = Path    if d(v) = 1
+t(v) = Branch  if d(v) >= 2
+\end{verbatim}
+The symbol $-1$ for a leaf in $d_{typed}$ is a conventional classification, not a negative branching degree.
+
+\section{Five-Line Theory}
+\subsection{1. Definition}
+A number is a node $n\in\N$, a relation is an edge $e=(p,n)$, and the tree is a system $(V,E)$ built from $T$ and $\Pc$, with a certificate for each edge.
+\subsection{2. Construction}
+Construction starts from the root $r=1$, then the stem $1-2-4-8-16$, then branching at $5$, then branches by $\Pc$, then the crown at the cut boundary $D$. Levels:
+\[ L_0=\{1\}; \quad L_{d+1} = \left(\bigcup_{u\in L_d} \Pc(u)\right) \setminus \bigcup_{j=0}^{d} L_j; \quad \Tcut = \bigcup_{d\ge 0} L_d. \]
+\subsection{3. Relation}
+Each node has one parent $T(n)$, known children $\Pc(n)$, and a mirror $M$ reversing direction: what is read upward by $\Pc$ is read downward by $T$. Every valid forward image has a unique inverse mirror (JST Lemma 1).
+\subsection{4. Structural Claim}
+In the cut domain, each node belongs to one basin, each edge carries its certificate, and any edge without a certificate is invalid. Branching is a property of the line itself --- a property of position --- not a property inherited by daughters from their mother (horizontal exploratory result, see 5.6). Everything else remains subject to the proof conditions stated in the Status section.
+\subsection{5. Scope}
+What is proved here: definitions, local construction laws, edge certificates, M1 and M2 and M4 on the basin, JST Lemma 1 on the controlled domain, JST Lemma 2, and the Separation Theorem as an equivalence. What is proved numerically: code results in their stated domains only. What remains open: M3 suspended by committee decision, the general proof for every $D$, and $\bigcup L_d = \N^+$, i.e.\ the Collatz conjecture itself.
+
+\section{Equations}
+We do not mix OE equations with JST or Prime equations without an explicit definition of the relation between them. Here: OE is the source of the transformation, and JST is the structural framework building the tree on top of it.
+
+\subsection{Forward Transformation Equations --- Compressed OE}
+The frozen definition $S(n)$:
+\[ S(n) = n / 2^{\nu_2(n)} \quad , n \equiv 0 \pmod 2; \quad S(n) = (3n+1) / 2^{\nu_2(3n+1)} \quad , n \equiv 1 \pmod 2. \]
+Where $\nu_2(m)$ is the exponent of $2$ in the factorisation of $m$.\\
+The uncompressed transformation used in tree construction:
+\[ T(n) = n/2 \quad , n \text{ even}; \quad T(n)=3n+1 \quad , n \text{ odd}. \]
+
+\subsection{Inverse Transformation Equations}
+\[ \Pf(n) = \{2n\}\cup\{(n-1)/3\} \text{ if } n\equiv 4 \pmod 6; \quad \{2n\} \text{ otherwise}. \]
+\[ \Pc(n) = \Pf(n)\setminus\{1\} \text{ if } n=4; \quad \Pf(n) \text{ if } n\ne 4. \]
+\textbf{Important distinction:} The forward function $T$ did not change. $T(1)=4$ is still true. Cutting is a modification in the structural drawing representation (deleting the inverse edge $4\to 1$ to break the cycle), and the forward path ends at 1 and never needs the step $1\to 4$.
+
+\subsection{Node Relation Equations}
+\[ p\in\Pf(n) \iff T(p)=n. \]
+\[ \text{If } y_{i+1}\in T^{-1}(y_i) \text{ then } T(y_{i+1})=y_i. \]
+Path reversal law: ascent is descent read backwards.\\
+Mod 3 gate:
+\[ \varphi(m)=m \bmod 3; \quad \text{odd predecessor exists} \iff n\equiv 4 \pmod 6. \]
+
+\subsection{Path and Meeting Equations}
+\[ \text{Path}(n) = (n, T(n), T^2(n), \dots, r); \quad \tau^*(m_1,m_2)=\min\{t_1+t_2: F^{t_1}(m_1)=F^{t_2}(m_2)\}; \quad h(n)=\min\{k\ge 0: T^k(n)=1\} \text{ on the basin}. \]
+
+\subsection{Basin and Boundary Equations}
+\[ \text{Basin}(r) = \{n: T^k(n)=r \text{ for some } k\ge 0\}. \]
+Reference examples from codes, not general theorems:
+\[ s_D(5) = s_D(40) + D - 3 \quad \text{(Code123 --- reconciliation identity in its domain)} \]
+\[ s_D(5) \ge D^2/4 + O(D) \quad \text{(Code122-B --- quadratic lower bound in its domain)} \]
+
+\subsection{Certificate Equation}
+\[ \text{Certificate} = (\text{Domain}, \text{Vertices}, \text{Edges}, \text{Roots}, \text{Parents}, \text{Children}, \text{Basins}, \text{Depth}, \text{Leaves}, \text{Cycles}, \text{Components}, \text{Pruning}, \text{Status}). \]
+
+\subsection{CUT and Hub Equations --- JST-4B to JST-7}
+\[ \text{CUT on edge } u\to v \iff t(u)\ne t(v); \quad C(v)=C_{in}(v)+C_{out}(v); \quad H(v)=(C_{in}, C_{out}, \deg^-(v), \deg^+(v)). \]
+Three definitions of degree --- difference proved, on the sample (18 edges):
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Definition & Cuts on Sample\\
+\midrule
+d\_direct --- number of direct children & 11\\
+d\_branch --- 0 if d $<$ 2 & 8\\
+d\_typed --- $-1$ leaf / 1 path / $\ge 2$ branching & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+$d_{typed}$ is more informative because it preserves the distinction between leaf, path, and branching.\\
+CUT is a property of the edge, Hub is a property of the node:
+\begin{itemize}
+\item \textbf{10 branching hub:} receives one cut ($5\to 10$), emits two cuts ($10\to 20$, $10\to 3$).
+\item \textbf{21 meeting hub:} receives two cuts ($32\to 21$, $64\to 21$), emits one cut ($21\to 42$).
+\item Both have 3 incident cuts --- but the function is exactly reversed.
+\end{itemize}
+\textbf{Equal cut count does not mean equal structural function.}\\
+\textbf{Warning:} On the raw drawing, 21 receives two edges and is classified Merge Hub. After JST-12 correction (deleting $32\to 21$), cut counts must be recomputed on the corrected drawing.\\
+Hub classification: Ordinary Path Node --- Branch Hub --- Merge Hub --- Mixed Hub --- Leaf.
+
+\section{Derivation}
+\subsection{Starting Point: The First Drawing}
+The conception started from \texttt{jabri-tree.png}: paper and pen, chain $1-2-4-8-16-5$, and branching at $5$.
+\subsection{Extracting Numerical Relations from the Drawing}
+From the drawing were extracted: division by $2$ on the stem. Relation $3n+1$ at the transition from $16$ to $5$. Relation $2n$ on ascent. Condition $n\equiv 4 \pmod 6$ for the odd predecessor.
+\subsection{Turning Relations into Definitions}
+Relations became: $T$ for descent, $\Pf$ for full ascent, $\Pc$ for ascent forbidden from the cycle, Basin for the basin, $M$ for the mirror.
+\subsection{Deriving Equations}
+$S(n)$ was derived from $T(n)$ by compressing powers of $2$, $\Pf$ was derived as the full inverse of $T$, and $\Pc$ was derived by one justified forbidding at $n=4$.
+
+\subsection{The Four Theorems M1 to M4 --- With Correct Statuses}
+\textbf{M1 --- Predecessor Characterisation --- PROVED}
+\[ |\Pf(n)|=2 \iff n\equiv 4 \pmod 6 \text{ , otherwise } 1. \]
+Proof: The even predecessor $2n$ always exists. The odd predecessor $(n-1)/3$ exists only if $n-1\equiv 0 \pmod 3$ and $(n-1)/3$ is odd, i.e.\ $n\equiv 4 \pmod 6$.
+
+\textbf{M2 --- Branching Bound --- PROVED}
+\[ |L_d|\le 2^d \quad \forall d\ge 0. \]
+Proof by induction: each node has at most two predecessors, so $|L_{d+1}|\le 2|L_d|$.
+
+\textbf{M3 --- Level Monotonicity --- Suspended by Committee Decision | SUSPENDED}
+\[ |L_{d+1}|\ge |L_d|. \]
+\textbf{Status by committee decision:} suspended until the logical dependency order is completed. Not accepted as PROVED in this version. The committee-approved order (not the previous order): (1) define $h$ as first-arrival time. (2) prove M4. (3) prove that $\varphi(u)=2u$ actually lies in $L_{d+1}$, using $h(2u)=h(u)+1$. (4) prove injectivity. (5) deduce M3. Saying $\varphi$ is injective alone is not enough --- we must prove that the image of the injection actually lies in $L_{d+1}$, not only that it satisfies $T(2u)=u$. This requires M4 first.
+
+\textbf{M4 --- Height Equals Depth --- PROVED on the Basin}
+\[ h(v)=d \quad \forall v\in L_d. \]
+Where $h$ is first-arrival time. Proof by structural induction: $v\in L_{d+1}$ has parent $u\in L_d$ by construction, and $h(u)=d$ by induction hypothesis, and if $v$ reached 1 in fewer than $d+1$ steps, $u$ would reach it in fewer than $d$ --- contradiction.\\
+\textbf{Warning:} M4 is proved on the basin $\Tcut$ only, not on all $\N^+$.
+
+\subsection{The Big Discovery --- Horizontal Comparison | EXPLORATORY by Committee Decision}
+Everything was done vertically:
+\[ 16 \to 5 \to 10 \to 20. \]
+We compare parent with child --- this shows multiplication, but it does not show why branching appears here and disappears there.\\
+\textbf{Horizontal comparison:} Compare the node with its neighbour on the same line, not with the one above it.
+\begin{itemize}
+\item \textbf{One line:} 10 daughter of 5, and 64 daughter of 32 --- parallels. 10 has two branches: 20 and 3. 64 has two branches: 128 and 21. Both branched --- but with completely different numbers.
+\item \textbf{Sisters from the same mother:} daughters of 10 are 20 and 3. 20 has one branch: 40. 3 has one branch: 6. The mother branched, the daughters did not branch.
+\end{itemize}
+\textbf{Conclusion (exploratory --- EXPLORATORY, not a proof):} Branching is not a property inherited by daughters from their mother. Branching is a property of the line itself --- a property of position. Vertical comparison says: how is the node generated? Horizontal comparison says: why did this node branch and its neighbour not branch? Together they show the law.
+
+\subsection{JST Lemma 1 --- Mirror Identity --- PROVED on Controlled Domain}
+\[ f(x)=3x+1 \text{ where } x \text{ positive odd integer}; \quad Y=\{y\in 2\N: y\equiv 1 \pmod 3,\ y\ge 4\}; \quad g(y)=(y-1)/3. \]
+Claim: $g(f(x))=x$, $f(g(y))=y$. Proof: $g(f(x))=(3x+1-1)/3=x$. $f(g(y))=3\cdot((y-1)/3)+1=y$.\\
+Why domain control matters: $f$ does not take any even number, but only $Y$, and $g$ is not defined on any number, but only on $Y$ where the result is odd. Without this control, the identity is incomplete.\\
+\textbf{Foundational statement:} Every valid forward image has a unique inverse mirror, and every correct return recovers its origin.\\
+\textbf{What the identity does not prove:} It does not prove that every number reaches the root.
+
+\subsection{JST Lemma 2 --- Exact Coverage Forward and Reverse --- PROVED}
+For every $n\in\N^+$, if $h(n)<\infty$ (i.e.\ $n$ reaches 1), then: (1) the first-arrival path $n\to T(n)\to\cdots\to 1$ exactly reverses the $\Pc$ edges. (2) $n\in L_d \iff h(n)=d$.\\
+Result:
+\[ \bigcup_{d\ge 0} L_d = \{n\in\N^+ : h(n)<\infty\}. \]
+\textbf{Important correction in the first-direction formulation:} The path cannot include the step $1\to 4$, because the path stops at first arrival at 1. (Not: it cannot pass through 4 --- the path $8\to 4\to 2\to 1$ passes through 4 and is correct.)\\
+\textbf{What the lemma does not prove:} It does not prove that every positive integer belongs to the basin.
+
+\subsection{Separation Theorem --- PROVED as Equivalence}
+\[ \Tcut = \N^+ \iff \forall n\in\N^+ \exists k\ge 0: T^k(n)=1 \iff \exists h:\N^+\to\N \text{ such that } T^{h(n)}(n)=1 \ \forall n\in\N^+. \]
+Where $h(n)$ is first-arrival time --- the smallest number of steps achieving arrival. An equivalence theorem; it does not prove either side. It proves only that the three sides are equivalent, and proving any one proves the rest.
+
+\subsection{Physical Model --- Proposal, Not Proof | THEORETICAL}
+\textbf{Classification: THEORETICAL --- testable, not tested.} Optical branching network: each node = a beam splitter with one or two outputs. The second output exists iff $n\equiv 4 \pmod 6$. Corrected equation:
+\[ Q(d) = N_0 \cdot \eta^d. \]
+A beam splitter does not multiply photon number, so the total depends only on transport efficiency, not on $|L_d|$. The old equation $Q(d)=N_0\cdot|L_d|\cdot\eta^d$ is rejected because it violates photon conservation.\\
+\textbf{What the model tests:} photon number conservation, and number of effective outputs $=|L_d|$.\\
+\textbf{What it does not test:} monotonicity, completeness, or Collatz.\\
+\textbf{What must not be claimed:} conserved energy, increasing entropy, quantum energy levels, physical proof of Collatz. Correct title: proposed model --- not ``full physical proof''.
+
+\subsection{What Needs a General Proof}
+\begin{itemize}
+\item Proving that the structure is a tree in the strict sense for every $D$.
+\item Proving path uniqueness and absence of cycles outside the stated cut.
+\item Proving any general claim about every $n$ without domain restriction.
+\end{itemize}
+\textbf{Required distinction:} Algebraic derivation: how we obtained the equation. Structural proof: why the result cannot be otherwise in its domain. Program test: what the code checked, in which domain, with which outputs. The three do not replace one another. Computation is one thing, interpretation is another, proof is a third.
+
+\section{Conclusion}
+\textbf{What does the theory offer?} It offers a structural framework that turns a number from a value into a node, a relation into a witnessed edge, a path into an arrival history, a mirror into a legal reversal of direction, and horizontal comparison into a tool for understanding why a position branches and its neighbour does not, so that the tree becomes checkable and reproducible.\\
+\textbf{What did we prove?} We proved definitions and local construction laws and edge certificates, and M1 and M2 and M4 on the basin, and JST Lemma 1 on the controlled domain, and JST Lemma 2, and the Separation Theorem as an equivalence, and we proved local results in their stated domains, such as the reconciliation identity and the quadratic bound in their domains, without generalisation beyond proof. And we kept M3 suspended by committee decision.\\
+\textbf{What have we not solved yet?} We have not yet solved the general proof for every $D$, we have not yet proved that the structure is a tree in the strict mathematical sense in every domain, we have not closed all open lemmas, and we have not proved that every number reaches the root. These are our stated limits, and they are part of the theory, not a defect in it.
+
+\section{Status --- Frozen Status}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Status & Meaning\\
+\midrule
+Proved & Complete mathematical proof in its domain\\
+Experimental & Experimental result reproducible in its domain\\
+Conditional & Correct result under specified conditions\\
+Open & Undecided question\\
+Conception & Exploratory conception or hypothesis\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Current Status Table --- Corrected with Hint}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Claim & Status\\
+\midrule
+Definition of $\Pf$ & PROVED\\
+Deleting edge $4\to 1$ & PROVED\\
+M1 --- Predecessor Characterisation & PROVED\\
+M2 --- Branching Bound & PROVED\\
+M3 --- Level Monotonicity & SUSPENDED by committee decision\\
+M4 --- $h(v)=d$ on basin & PROVED on basin\\
+JST Lemma 1 --- Mirror Identity & PROVED on controlled domain\\
+JST Lemma 2 --- Exact Coverage & PROVED\\
+Separation Theorem & PROVED as equivalence\\
+CUT and Hub (JST-4B to JST-7) & Structural audit on sample\\
+Horizontal Comparison & EXPLORATORY\\
+Physical Model & THEORETICAL\\
+$\bigcup L_d = \N^+$ & OPEN\\
+$\forall n\ \exists k: T^k(n)=1$ & OPEN --- Collatz conjecture\\
+$\exists h:\N^+\to\N$ total & OPEN\\
+Existence of root cycle $1\to 4\to 2\to 1$ & PROVED --- directly from definition of $T$\\
+That every possible cycle is this cycle alone & OPEN --- independent claim needing proof\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Function of the File Inside a Release}
+\texttt{What-tree.md} is the fixed reference. The other files serve it:
+\begin{verbatim}
+What-tree.md
+  Identity, definitions, theory
+lemma.md
+  Lemmas
+proof.md + ar
+  Proofs
+code.ipynb
+  Experiments
+Reproduction.ipynb
+  Reproduction
+paper.html / paper.tex
+  Full scientific presentation
+\end{verbatim}
+Thus \texttt{What-tree.md} becomes the constitution of the theory: where it started, what it defines, what it says, how it was derived, and what it proved.
+\begin{quote}
+You are a walking tree. Your root 1 fixes you. Your stem carries you. Your branches branch from you. Your crown is your mirror. Then you return from the mirror to the root, and you find that your image +1 and your shadow $-1$ are you. Ancestor and descendant at the same time. A node searching for its image, finding it in its shadow.
+\end{quote}
+\textbf{JST --- Jabri Structural Theory}\\
+\textbf{The Mirror--Tree Structural Framework}
+
+\section{Appendix --- Submission File for Committee | Original Versions for Publication}
+\textbf{Author:} Eng. Abdulla Mohammed Nasser Al-Jabri --- Sana'a - Republic of Yemen --- Independent Researcher --- ORCID: 0009-0003-3319-3822 --- jabri62018@gmail.com --- jabri-com.vercel.app\\
+\textbf{Date:} Sunday --- 6 December 2026 / 26 Rajab 1448H\\
+\textbf{Platform:} https://jabri-com.vercel.app/\\
+\textbf{Reference:} jabri-v930-ar.tex --- OE v9.3.0 --- Frozen draft, 4 December 2026\\
+\textbf{Records:} v9.2.0 --- DOI 10.5281/zenodo.24833659 | v9.3.0 --- DOI 10.5281/zenodo.24843146\\
+This package presents the original versions as received, without secret modification. Required corrections are stated in a separate section, and are not merged into the original except by author decision.
+
+\subsection{Package Components --- The Three Versions}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Version & File & Description\\
+\midrule
+First Version --- Paper & jst-tree-en.tex / jst-tree.tex & Checked paper --- JST v8 Final\\
+Second Version --- Unified Notebook & jst-reproduct.ipynb & Reproduction notebook --- JST-4B to JST-26\\
+Third Version --- Original Files & Colab files + HTML & Original codes as first written\\
+Theory Summary & jst-theory.md & Summary of the theory itself --- Mirror and Tree\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Index of Original Files --- As Received}
+\subsubsection{Original Codes --- Colab}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Code & Topic & Original Result\\
+\midrule
+JST-4B & CUT rule & 11 cuts / 8 cuts --- on raw drawing\\
+JST-5 & Typed branching & 11 / 8 / 11 --- 21 meeting DAG\\
+JST-6 & Incident cuts --- CUT hubs & 10 branching hub (3), 21 meeting hub (3)\\
+JST-7 to JST-20 & CUT, hubs, SC, idom, Physics v1--v4 & As in unified notebook\\
+JST-21 & Parent uniqueness & Test 3: FAIL --- Duplicates: [(1, 0, 3)] on $\Pf$\\
+JST-22 & Cycle removal certificate --- $\Pc$ & C1--C4: PASS\\
+JST-22-A & Independent duplication audit & C1--C4: PASS --- no duplication attempts\\
+JST-23 & Deeper audit D=24 + forward coverage & PASS --- 868 nodes, max\_h=350 at 77031\\
+JST-24 & Exact depth matching & T1/T2/T3: PASS\\
+JST-25 & Forward-reverse equivalence & PASS --- N=20000 no failure\\
+JST-26 & Proof closure --- M1/M2/M3 & M1/M2/M3: PASS --- see warning 9.4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsubsection{Original JST-17 Files --- HTML}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+File & Version & Note\\
+\midrule
+JST-17 & v2 & First version for audit\\
+JST-17 & v3 & Still has BigInt bug\\
+JST-17 & v4 & Final status record + two proof windows\\
+JST-17math & v7 Final & Mathematical window --- M4 upgraded to PROVED\\
+JST-17physics & v5 Final & Physical window --- THEORETICAL model\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What Is Proved in the Original --- Presented to Committee As Is}
+\textbf{PROVED --- General proofs (as in original)}
+\begin{itemize}
+\item \textbf{M1:} Predecessor characterisation --- $|\Pf(n)|=2 \iff n\equiv 4 \pmod 6$.
+\item \textbf{M2:} Branching bound --- $|L_d|\le 2^d$.
+\item \textbf{M3:} As in original: level monotonicity --- $|L_{d+1}|\ge |L_d|$ by injection $u\mapsto 2u$.
+\item \textbf{M4:} $h(v)=d$ on basin --- PROVED after defining $h$ as first-arrival time.
+\item \textbf{JST Lemma 1 --- Mirror Identity:} $g(f(x))=x$, $f(g(y))=y$ --- on controlled domain.
+\item \textbf{JST Lemma 2 --- Exact Coverage:} The cut tree covers exactly the numbers reaching 1.
+\item \textbf{Separation Theorem:} $\Tcut = \N^+ \iff$ Collatz $\iff$ existence of total $h$ --- equivalence, not proof of either side.
+\end{itemize}
+\textbf{NUMERICAL --- Run within scope}
+\begin{itemize}
+\item JST-22-A: no duplication up to D=16.
+\item JST-23: no duplication up to D=24, forward coverage up to N=100000.
+\item JST-24: depth matching T1/T2/T3 up to D=24.
+\item JST-25: forward-reverse equivalence up to N=20000.
+\end{itemize}
+\textbf{THEORETICAL --- Proposed model}
+\begin{itemize}
+\item Physical model: $Q(d)=N_0\cdot\eta^d$ --- testable, not tested.
+\item Old equation $Q(d)=N_0\cdot|L_d|\cdot\eta^d$ rejected --- violates photon conservation.
+\end{itemize}
+\textbf{OPEN --- Remains open}
+\begin{itemize}
+\item $\bigcup L_d = \N^+$ --- OPEN.
+\item Every $n$ reaches 1 --- OPEN = Collatz conjecture.
+\item Existence of total $h$ --- OPEN.
+\item Unique cycle $1\to 4\to 2\to 1$ --- OPEN.
+\end{itemize}
+
+\subsection{Documentation Warning --- Conflict to Be Settled, Not Hidden}
+\textbf{M3: Original vs Committee Decision}
+\begin{itemize}
+\item Original says: M3 PROVED by injection $u\mapsto 2u$, and JST-26 presents M1/M2/M3 as PASS.
+\item Committee decision says: M3 \textbf{SUSPENDED} until logical dependency order is completed: define $h$ first, then M4, then prove that $\varphi(u)=2u$ actually lies in $L_{d+1}$ using $h(2u)=h(u)+1$, then injectivity, then M3.
+\item In this file \texttt{What-tree.md} we adopt the committee status: \textbf{M3 suspended}, and we present the original formulation as received without secret modification.
+\end{itemize}
+\textbf{JST-21: Original vs Unified Notebook}
+\begin{itemize}
+\item Original: \textbf{FAIL} on $\Pf$ --- Duplicates [(1,0,3)].
+\item Unified notebook presented it as PASS --- a difference to be settled.
+\item The failure is expected, and it justifies $\Pc$ in JST-22. We do not rewrite the original to become PASS.
+\end{itemize}
+
+\subsection{Required Corrections Before Publication --- Not Hidden from Committee}
+These corrections are public, and are not merged into the original except by author decision:
+\begin{enumerate}
+\item \textbf{BigInt bug in JST-17 v3 and v4:} \texttt{T\_big: 3n*n+1n} and \texttt{preimages\_big: 2n*n} --- must become \texttt{3n+1n} and \texttt{2n}. The Number version is sound, so level audit is unaffected, but BigInt path simulation is broken.
+\item \textbf{JST-5 and JST-6 exist:} The paper (first version) said they do not exist --- this is wrong. The two original files arrived with full outputs. The paper must be corrected.
+\item \textbf{JST-21 original FAIL --- not PASS:} On $\Pf$: Duplicates [(1,0,3)]. Failure is expected, and it justifies $\Pc$ in JST-22. The unified notebook presented it as PASS --- a difference to be settled.
+\item \textbf{JST-4B to JST-7 on raw drawing:} All computed on the 18-edge drawing, including the illegal edge $32\to 21$. After JST-12 correction, they must be stamped ``before correction'' or recomputed on the corrected drawing.
+\item \textbf{M4 needs definition of h:} Add one line in the definition box: $h(n)$ = first-arrival time. Without this definition, the M4 proof uses what it wants to prove.
+\item \textbf{Lemma 2 sentence:} Correct: the path cannot include the step $1\to 4$. Wrong: it cannot pass through 4 --- the path $8\to 4\to 2\to 1$ passes through 4 and is correct.
+\item \textbf{Physical window title:} ``Full physical proof'' rejected --- correct: ``Proposed Physical Model --- THEORETICAL''. The equal-distribution formula $Q_i(d)$ is an additional assumption, not a result.
+\item \textbf{Tail padding:} figures appendix + links proof1/pproof2/pproof4/pproof + repeated Heaven site navigation block in both window files --- must be deleted or unified. Version drift: v9.4.0 in tail vs v8 Final in paper.
+\item \textbf{Contradiction of two physics formulas:} JST-19: $Q(d)=N_0\cdot|L_d|\cdot\eta^d$ --- rejected. JST-20 / window v5: $Q(d)=N_0\cdot\eta^d$ --- adopted. One must be fixed.
+\end{enumerate}
+
+\subsection{The Theory in One Line --- For the Committee}
+\begin{quote}
+\textbf{JST --- Jabri Structural Theory --- The Mirror--Tree Structural Framework}\\
+A number is not merely a single value, but a node inside a system of relations. For every forward transition there is a conditional inverse image, and from the succession of these relations the tree structure is formed, while proving basin completeness remains an independent question.\\
+Your image +1 and your shadow $-1$ --- two faces of one process: you go and you return.
+\end{quote}
+\textbf{Accompanying file:} \texttt{jst-theory.md} --- summary of the theory itself.
+
+\subsection{Author Decision Required from Committee}
+\begin{itemize}
+\item[] [ ] Approve theory summary \texttt{jst-theory.md} as is.
+\item[] [ ] Approve the nine corrections above before publication.
+\item[] [ ] Approve fixing M4 as PROVED on basin after defining $h$.
+\item[] [ ] Approve classifying the physical model as THEORETICAL, not ``physical proof''.
+\end{itemize}
+
+\section{Audit Log --- Theory Audit Record | jst-theory-audit.md}
+\textbf{Idea:} One file gives everything about the project --- and this file \texttt{What-tree.md} is that file. This audit record is part of it, and also exists as a standalone file: \texttt{jst-theory-audit.md}.\\
+\textbf{Original:} \texttt{jst-theory-original.md} --- preserved without modification.\\
+\textbf{Prepared version:} \texttt{jst-theory.md} --- for attachment to committee.\\
+\textbf{Rule:} The original is not modified. Every completion is documented here, with its place and reason.
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+\# & Place & In Original & In Prepared Version & Reason\\
+\midrule
+1 & Section 3 & Six-terms title exists, arithmetic translation empty & Full table: ancestor / descendant / pair / child / node / basin, with definitions of $T$ and $\Pc$ and $B_D$ & Committee decision: translation must not stay empty\\
+2 & Section 4 & Wording implying both branches exist for every node & Corrected wording: one branch always exists ($2y$), one conditional branch ($(y-1)/3$ if $y\equiv 4 \pmod 6$) & Committee decision: wording correction\\
+3 & Section 5 & $H$ and $P$ and Members(P) and Witness(P) mentioned without definitions & Definitions: $H=1$, and $P$ = basin, and Members(P) = its members, and Witness(P) = first meeting between two branches & Committee decision: complete definitions or reference\\
+4 & Section 5 & Def. 0.0 --- $S$ compressed & Clarification: reference to independent OE project, not part of JST foundation & Committee decision: do not mix JST and OE\\
+5 & Section 6 & Result $P_{max}=5000$ and $G_H=8$ without reference & Addition: numerical run result in its stated scope, and $P_{max}$ search bound, and $G_H$ future measure in record, status NUMERICAL & Committee decision: reference to code / test record\\
+6 & Section 6 & Phrase ``Collatz 1 \& 2 solutions'' & Clarification: two OE research questions --- (1) arrival at 1, (2) cycle uniqueness --- open, without claiming solution of conjecture & Committee decision: specify intended meaning\\
+7 & Section 7 & Conclusion and metaphor mixed & Separation: proved conclusion alone, and metaphorical phrase alone with warning that it is not a result & Committee decision: separate metaphor from proved results\\
+8 & File header & Short name & Kept short: Eng. Abdulla Al-Jabri --- by author literary choice & Committee decision: short name stays in header\\
+9 & Author data + declaration + signature & Not in short original & Addition: full quadruple name + ORCID + email + originality declaration + signature & Committee decision: full name in authorship and responsibility places\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{What Did Not Change}
+\begin{itemize}
+\item Foundational statement and Golden Rule --- as they are.
+\item Journey from S to S' --- as it is.
+\item Mirror law --- as it is, with branch wording correction only.
+\item Conclusion --- as it is, with metaphor separation only.
+\item No classification upgraded from NUMERICAL to PROVED.
+\item M3 remains SUSPENDED in the paper --- not closed here.
+\end{itemize}
+\textbf{Originality Declaration:} I, Eng. Abdulla Mohammed Nasser Al-Jabri, declare that this audit record documents completions and clarifications only, and that the original file \texttt{jst-theory-original.md} was preserved without modification, and that no numerical result was upgraded to a proved theorem by this record.\\
+\textbf{Archive Note --- Original Text Now Preserved:} The original text of the summary is now preserved as received, without modification, in: \texttt{jst-theory-original.md}. Section 3 in it is empty after the line ``Arithmetic translation of the six terms:'' --- this is exactly what the audit record documented in item 1, and its completion is in Section 10 above and in \texttt{jst-theory-audit.md}, and is not merged into the original except by author decision.
+
+\section{Theory 2 --- Corrected Derivation + Closure}
+\textbf{Independent files:} \texttt{theory2-corrected.md} and \texttt{theory2-closure.md}\\
+\textbf{Source:} jabri-v930-ar.tex --- OE v9.3.0 --- Frozen draft, 4 December 2026\\
+\textbf{Decision:} The old text is not added to the paper. The corrected derivation up to $L_{total}$ only is added, with closure.
+
+\subsection{Definition --- Proved}
+\[ M_a = D - d(a); \quad 0 \le k \le M_a - 1 - 2t; \quad N_a(t,D) = M_a - 2t \ (\text{provided } M_a-2t\ge 0); \quad T_a(D) = \text{floor}((M_a-1)/2); \quad L_a(D) = \sum_{t=t_{min}}^{T_a} (M_a-2t). \]
+
+\subsection{Closed Form --- Proved Algebraically}
+\[ L_a(D) = (T_a - t_{min} + 1) \cdot (M_a - T_a - t_{min}). \]
+Exact formula, not approximate, and does not need linear summation in $t$.
+
+\subsection{Correction in Asian Publication}
+\[ T_a = (D - d(a) - 1 - \varepsilon_a)/2 \ , \ \varepsilon_a\in\{0,1\}; \quad X_a = d(a) + 2\cdot t_{min} - 1; \quad L_a(D) = D^2/4 - (X_a\cdot D)/2 + (X_a^2 - \varepsilon_a)/4. \]
+\textbf{Adopted correction:} The constant from multiplication is $(X_a^2 - \varepsilon_a)/4$, not the product after subtracting $\varepsilon_a$ alone. What was written before dropped part of the constant during derivation.
+
+\subsection{The Four Families}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Family & d(a) & t\_min & X\_a\\
+\midrule
+40 & 8 & 0 & 7\\
+13 & 9 & 1 & 10\\
+37 & 21 & 1 & 22\\
+61 & 19 & 1 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[ \sum X_a = 59; \quad \text{Quadratic: } 4\cdot(D^2/4)=D^2; \quad \text{Linear: } -(59\cdot D)/2 = -29.5\cdot D. \]
+
+\subsection{Exact Result by Parity of D --- Proved}
+\[ L_{total}(D) = D^2 - 29.5\cdot D + 258 \text{ if } D \text{ even}; \quad L_{total}(D) = D^2 - 29.5\cdot D + 257.5 \text{ if } D \text{ odd}; \quad L_{total}(D) \ge D^2 - 29.5\cdot D + 257.5 \text{ for all } D; \quad \lim_{D\to\infty} L_{total}(D)/D^2 = 1. \]
+
+\subsection{Constant K --- Rejected}
+\textbf{K is not accepted.} The constant is not K, but changes with parity of D: 258 vs 257.5. The difference is not vague $O(1)$, but a bounded fixed difference. We do not need K at all with the exact formula.
+
+\subsection{Numerical Table Correction}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+D & Correct & Sent Value\\
+\midrule
+24 & \textbf{126} & 124\\
+32 & 338 & 338\\
+36 & 492 & 492\\
+50 & 1283 & 1283\\
+60 & 2088 & 2088\\
+\bottomrule
+\end{tabular}
+\end{center}
+One numerical error: value D=24 must be 126 not 124.
+
+\subsection{Closure --- Definition of $s_D$ from Original File}
+\[ V = \text{the inverse connected component with root 1}; \quad d(1)=0 \ , \ d(x)=d(y)+1 \text{ when } x \text{ is a child of } y; \quad B_D(m)=\{n\in V: d(n)\le D \ , \ m \text{ ancestor of } n\} \text{ --- ancestor inclusive, includes } m \text{ itself}; \quad s_D(m)=|B_D(m)|. \]
+\begin{itemize}
+\item \textbf{Lemma 3 (Validity):} Every vertex in $F_a(D)$ is a descendant of its seed $a$, at forward distance $s+2t+1$.
+\item \textbf{Seeds in basin 5:} 40 and 13 and 37 and 61 all pass through 5 (explicit ancestor paths in Appendix A), so belong to $B_D(5)$ whenever $d(a)\le D$.
+\item \textbf{Lemma 4 (Pairwise disjointness):} The four families are pairwise disjoint via oddpart: 5 and 13 and 37 and 61 are distinct.
+\item \textbf{Result:} $s_D(5) \ge \sum L_a(D) = L_{total}(D)$, $s_D(5) \ge D^2 - 29.5\cdot D + 257.5$.
+\end{itemize}
+
+\subsection{Verification: Families Are Part of Basin, Not Whole Basin}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+D & s\_5 (Code132-B) & L\_total (exact) & Difference\\
+\midrule
+24 & 440 & 126 & 314\\
+32 & 2861 & 338 & 2523\\
+36 & 7303 & 492 & 6811\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is expected: $L_{total}$ is a lower bound, not equality.
+
+\subsection{Theory 2 Decision}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Item & Status\\
+\midrule
+Definition of $M_a$ & Proved\\
+Closed form for $L_a$ & Proved\\
+Quadratic coefficient $D^2$ & Proved\\
+Linear coefficient $-29.5\cdot D$ & Proved\\
+Sent constant & Corrected --- 258 (even) / 257.5 (odd)\\
+Exact formula by parity of D & Proved algebraically\\
+$L_{total}$ table & Corrected --- D=24 equals 126\\
+Constant K & Rejected --- deleted\\
+Definition of $s_D$ & Proved --- from original file\\
+Link of families to $B_D(5)$ & Proved --- Lemma 3 + ancestor paths\\
+Pairwise disjointness & Proved --- Lemma 4\\
+$s_D(5) \ge D^2 - 29.5\cdot D + 257.5$ & \textbf{Proved} --- after closing the link\\
+$\lim s_D(40)/s_D(5) = 1$ & Proved --- from Theorem 1 + Theorem 2 inside $V$\\
+$V = \N^+$ & OPEN --- not proved\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Adopted separation:} Exact derivation of $L_{total}$ = PROVED. Transition from this count to $s_D(5)$ = PROVED via closure file. We do not allow a correct algebraic counting result to carry with it an inequality we have not proved.
+
+\begin{center}
+From Sana'a to the World.\\
+Eng. Abdulla Mohammed Nasser Al-Jabri --- \copyright\ 2026 All Rights Reserved
+\end{center}
+
+
+
+
+\author{Eng. Abdulla Al-Jabri}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Approved Author Data}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Field} & \textbf{Approved Value} \\
+\midrule
+Full name & Eng. Abdulla Mohammed Nasser Al-Jabri \\
+Name in headers & Eng. Abdulla Al-Jabri \\
+Role & Independent Researcher \\
+Place & Sana'a - Republic of Yemen \\
+ORCID & 0009-0003-3319-3822 \\
+Email & jabri62018@gmail.com \\
+Website & jabri-com.vercel.app \\
+Reference file & jabri-v930-ar.tex --- OE v9.3.0 --- Frozen draft, 4 December 2026 \\
+v9.2.0 record & DOI 10.5281/zenodo.24833659 \\
+v9.3.0 record & DOI 10.5281/zenodo.24843146 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Distribution rule:} Full name in records and documentation, short name in headers only.
+No other name form is used in this file.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{jabri-tree.png}
+\caption{Figure 0 --- First hand drawing \texttt{jabri-tree.png} --- Genesis record of the conception.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{Jabri-tree2.png}
+\caption{Figure 1 --- Second drawing \texttt{Jabri-tree2.png} --- Jabri Tree, second conception record.}
+\end{figure}
+
+\end{document}
