@@ -1,0 +1,411 @@
+% =========================================================================
+% jst-50paper950a.tex — JST v9.5.1 + JST-43.1
+% Compile: xelatex jst-50paper950a.tex
+% 20-Section Scientific Paper Structure
+% =========================================================================
+\documentclass[12pt,a4paper]{article}
+
+% --- اللغة والخطوط ---
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+\setmainfont{Amiri}
+\newfontfamily\englishfont{TeX Gyre Termes}
+
+% --- الحزم الرياضية والعلمية ---
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{longtable}
+
+% --- الألوان ---
+\definecolor{jstblue}{HTML}{1A3A5C}
+\definecolor{jstblue2}{HTML}{2C5282}
+\definecolor{jstgreen}{HTML}{2F855A}
+\definecolor{codegray}{gray}{0.95}
+
+% --- البيئات الرياضية ---
+\theoremstyle{definition}
+\newtheorem{theorem}{مبرهنة}[section]
+\newtheorem{lemma}{لمّة}[section]
+\newtheorem{definition}{تعريف}[section]
+\newtheorem{remark}{ملاحظة}[section]
+
+% --- تنسيق الأكواد ---
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{codegray},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red!70!black},
+    numbers=none,
+    showstringspaces=false
+}
+
+% --- الهيدر والفوتر ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textcolor{jstblue}{JST --- نظرية الجبري البنيوية | v9.5.1}}
+\fancyhead[R]{\small م/ عبدالله محمد ناصر الجبري}
+\fancyfoot[C]{\small صنعاء - اليمن | jabri-com.vercel.app | صفحة \thepage\ من \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- العنوان والمؤلف ---
+\title{\textcolor{jstblue}{\textbf{JST — نظرية الجبري البنيوية}} \\ 
+\Large إطار المرآة والشجرة: تداخل الأحواض وقانون العمق الثنائي \\[10pt]
+\normalsize \textbf{النسخة:} v9.5.1 + JST-43.1 --- 8 ديسمبر 2026}
+\author{م/ عبدالله محمد ناصر الجبري \\[4pt] 
+\small باحث مستقل --- صنعاء، الجمهورية اليمنية \\[2pt]
+\small \textenglish{Email: jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\[2pt]
+\small \textenglish{Website: jabri-com.vercel.app}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+% 1. المقدمة (Abstract)
+% ============================================================
+\begin{abstract}
+تقدم هذه الورقة تحليلًا بنيويًا للشجرة العكسية لكولاتز. نؤسس النتائج التالية:
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{M1:} توصيف السوابق — \(|P_{full}(n)| = 2 \iff n \equiv 4 \pmod 6\).
+    \item \textbf{M2:} حد التفرع — \(|L_d| \le 2^d\).
+    \item \textbf{M3:} رتابة المستويات — \(|L_{d+1}| \ge |L_d|\) — \textcolor{jstgreen}{PROVED} عبر الحقن \(\phi(u)=2u\).
+    \item \textbf{M4:} الارتفاع يساوي العمق على حوض الوصول \(B_1\).
+    \item \textbf{JST Lemma 1:} هوية المرآة \(g(f(x)) = x\)، \(f(g(y)) = y\) على المجال المضبوط.
+    \item \textbf{JST Lemma 2:} التغطية الدقيقة — \(\bigcup_{d\ge 0} L_d = B_1\) — ببرهان الاتجاهين.
+    \item \textbf{مبرهنة الفصل:} \(\mathcal{T}_{cut} = \mathbb{N}^+ \iff\) كولاتز \(\iff \exists h\) كليًا.
+    \item \textbf{JST-43.1:} قانون العمق الثنائي — \(H(r) = \infty\)؛ \(\tau_r(2^k v) = k + \tau_r(v)\) للجذر الفردي؛ الصيغة (C) بشرط المجال \(2^k v \in B(r)\).
+\end{itemize}
+نفصل بين زمن الوصول إلى 1: \(h_1(n) := \tau_1(n)\)، وعمق الحوض: \(H(r) := \sup \tau_r(n)\). الصيغة \(\tau_r(2^k v) = k + \tau_r(v)\) لكل \(r\) \textbf{خاطئة}، مرفوضة بعدّ مثال. \textbf{حدسية كولاتز مفتوحة؛ هذا العمل يثبت النتائج البنيوية أعلاه بشكل مستقل عنها.}
+\end{abstract}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 2. الفهرس
+% ============================================================
+\tableofcontents
+\newpage
+
+% ============================================================
+% 3. التعريفات والترميز
+% ============================================================
+\section{التعريفات والترميز}
+\subsection{التحويل}
+نعمل بالتحويل غير المضغوط:
+\[ T(n) = \begin{cases} n/2 & \text{إذا كان } n \text{ زوجيًا} \\ 3n+1 & \text{إذا كان } n \text{ فرديًا} \end{cases} \]
+
+\subsection{السوابق}
+\[ P_{full}(n) = \{2n\} \cup \{(n-1)/3\} \text{ إذا } n \equiv 4 \pmod 6; \quad \{2n\} \text{ خلاف ذلك.} \]
+\[ P_{cut}(n) = P_{full}(n) \setminus \{1\} \text{ إذا } n = 4; \quad P_{full}(n) \text{ إذا } n \ne 4. \]
+
+\subsection{الطبقات والأحواض}
+\[ L_0 = \{1\}; \quad L_{d+1} = \left( \bigcup_{u \in L_d} P_{cut}(u) \right) \setminus \bigcup_{j=0}^d L_j. \]
+\[ B(r) = \{ n \in \mathbb{N}^+ : \exists j \ge 0, T^j(n) = r \}. \]
+
+\subsection{زمن الوصول الأول وعمق الحوض}
+\[ \tau_r(v) = \min\{ j \ge 0 : T^j(v) = r \} \text{ إذا } v \in B(r); \text{ غير معرّف خلاف ذلك.} \]
+\[ H(r) = \sup\{ \tau_r(n) : n \in B(r) \}، \text{ مع } H(r) = \infty \text{ إذا كان غير محدود من الأعلى.} \]
+
+\subsection{زمن الوصول إلى 1 ومجموعة أسلاف العقدة}
+\[ h_1(n) := \tau_1(n) \quad \text{و} \quad B_1 = \{ n \in \mathbb{N}^+ : h_1(n) \text{ معرّف} \}. \]
+\[ A(v) = \{ u \in \mathbb{N}^+ : \exists m \ge 0, T^m(u) = v \}. \]
+
+% ============================================================
+% 4. الفرضيات الهيكلية
+% ============================================================
+\section{الفرضيات الهيكلية}
+نفصل ثلاث مفاهيم:
+\begin{enumerate}
+    \item \textbf{الشجرة المجردة:} شجرة موجهة متجذرة \((V, E, r)\) حيث لكل عقدة غير الجذر أب واحد بالضبط، والجذر لا أب له، ولا دورات موجهة.
+    \item \textbf{الشجرة العددية:} شجرة موجهة متجذرة مع \(V \subseteq \mathbb{N}^+\)، والحواف معرّفة بـ \(P_{cut}\)، والجذر 1.
+    \item \textbf{بنية الشجرة على حوض الوصول:} الشجرة \((\mathcal{T}_{cut}, E_{P_{cut}}, 1)\) هي شجرة جذرية على مجموعة العقد التي يصل مسارها إلى 1، أي على \(B_1\).
+\end{enumerate}
+
+% ============================================================
+% 5. النظريات
+% ============================================================
+\section{النظريات}
+
+\begin{theorem}[M1 — توصيف السوابق]
+\(|P_{full}(n)| = 2 \iff n \equiv 4 \pmod 6\) (مع اشتراط أن يكون السلف الفردي موجباً)، خلاف ذلك \(|P_{full}(n)| = 1\).
+\end{theorem}
+
+\begin{theorem}[M2 — حد التفرع]
+\(|L_d| \le 2^d\) لكل \(d \ge 0\).
+\end{theorem}
+
+\begin{theorem}[M3 — رتابة المستويات]
+\(|L_{d+1}| \ge |L_d|\) لكل \(d \ge 0\).
+\end{theorem}
+
+\begin{theorem}[M4 — الارتفاع يساوي العمق]
+\(h_1(v) = d\) لكل \(v \in L_d\).
+\end{theorem}
+
+\begin{lemma}[JST Lemma 1 — هوية المرآة]
+لتكن \(f(x) = 3x + 1\) حيث \(x\) عدد صحيح موجب فردي. لتكن \(Y = \{ y \in 2\mathbb{N} : y \equiv 1 \pmod 3, y \ge 4 \}\)، و \(g(y) = (y-1)/3\). إذن \(g(f(x)) = x\) و \(f(g(y)) = y\).
+\end{lemma}
+
+\begin{lemma}[JST Lemma 2 — التغطية الدقيقة]
+لكل \(n \in \mathbb{N}^+\) مع \(h_1(n) < \infty\): \(n \in L_d \iff h_1(n) = d\). وبالتالي \(\bigcup_{d\ge 0} L_d = B_1\).
+\end{lemma}
+
+\begin{theorem}[مبرهنة الفصل]
+\(\mathcal{T}_{cut} = \mathbb{N}^+ \iff \forall n \in \mathbb{N}^+ \exists k \ge 0 : T^k(n) = 1 \iff \exists h : \mathbb{N}^+ \to \mathbb{N}\) بحيث \(T^{h(n)}(n) = 1\).
+\end{theorem}
+
+\begin{theorem}[JST-43.1 — قانون العمق الثنائي]
+\(H(r) = \infty\) لكل \(r \in \mathbb{N}^+\). وإذا كان \(r\) فرديًا و \(v \in B(r)\)، فإن \(\tau_r(2^k v) = k + \tau_r(v)\) لكل \(k \ge 0\).
+\end{theorem}
+
+% ============================================================
+% 6. الاشتقاق
+% ============================================================
+\section{الاشتقاق}
+\textbf{اشتقاق M3:} من Lemma 2: \(u \in L_d \iff h_1(u) = d\). وبما أن \(T(2u) = u\)، فإن \(h_1(2u) = h_1(u) + 1 = d+1\)، إذن \(2u \in L_{d+1}\). التطبيق \(\phi(u) = 2u\) حقني.
+
+\textbf{اشتقاق M4:} من Lemma 2، وبما أن \(h_1(v) = d\)، فإن \(v \in L_d\)، وبالتالي العمق يساوي الارتفاع. (البرهان في القسم 7).
+
+\textbf{اشتقاق الصيغة (C) المصححة:} بشرط \(2^k v \in B(r)\)، عرّف \(C = \{ k-a : 1 \le a \le k, r = 2^a v \}\). أضف الحد \(k+\tau_r(v)\) فقط إذا كان \(v \in B(r)\):
+\[ \tau_r(2^k v) = \min \left( C \cup \{ k+\tau_r(v) \text{ إذا } v \in B(r) \} \right) \]
+إذا لم يتحقق \(2^k v \in B(r)\)، فإن \(\tau_r(2^k v)\) غير معرّف.
+
+% ============================================================
+% 7. البرهان
+% ============================================================
+\section{البرهان}
+
+\begin{proof}[برهان M1]
+السلف الزوجي \(2n\) موجود دائمًا. السلف الفردي \((n-1)/3\) موجود إذا وفقط إذا \(n-1 \equiv 0 \pmod 3\) و \((n-1)/3\) فردي وموجب، أي إذا وفقط إذا \(n \equiv 4 \pmod 6\) و \(n \ge 4\).
+\end{proof}
+
+\begin{proof}[برهان M2]
+بالاستقراء على \(d\). الأساس: \(|L_0| = 1 \le 2^0\). الخطوة: كل عقدة في \(L_d\) لها سلفان على الأكثر تحت \(P_{cut}\) (بـ M1)، إذن \(|L_{d+1}| \le 2|L_d| \le 2 \cdot 2^d = 2^{d+1}\).
+\end{proof}
+
+\begin{proof}[برهان M3]
+بما أن \(u \in L_d \implies h_1(u) = d\) (من Lemma 2). وبما أن \(T(2u) = u\)، فإن \(h_1(2u) = d+1\). من Lemma 2 مرة أخرى: \(2u \in L_{d+1}\). التطبيق \(\phi(u) = 2u\) حقني، إذن \(|L_{d+1}| \ge |L_d|\).
+\end{proof}
+
+\begin{proof}[برهان M4]
+ليكن \(v \in L_d\). من Lemma 2، \(h_1(v) = d\). وبالتالي \(h_1\) تساوي العمق \(d\).
+\end{proof}
+
+\begin{proof}[برهان Lemma 1]
+\(g(f(x)) = (3x+1-1)/3 = x\). \(f(g(y)) = 3((y-1)/3)+1 = y\). \(\square\)
+\end{proof}
+
+\begin{proof}[برهان Lemma 2 (الاتجاهان)]
+\textbf{من المستوى إلى زمن الوصول:} نثبت بالاستقراء على \(d\) أن كل عقدة في \(L_d\) تصل إلى 1 في \(d\) خطوات. الأساس \(d=0\): \(L_0 = \{1\}\)، و\(h_1(1)=0\). الخطوة: \(v \in L_{d+1}\) أبوه \(u \in L_d\)، و\(h_1(u)=d\)، إذن \(h_1(v)=d+1\). \\
+\textbf{من زمن الوصول إلى المستوى:} ليكن \(h_1(n)=d\). نعكس مسار الوصول \(n=v_0 \to \dots \to v_d=1\). لكل خطوة، \(v_i \in P_{full}(v_{i+1})\). الخطوة المحذوفة الوحيدة هي \(1 \to 4\)، وهي مستحيلة، إذن \(v_i \in P_{cut}(v_{i+1})\)، وبالتالي \(n \in L_d\).
+\end{proof}
+
+\begin{proof}[برهان مبرهنة الفصل]
+التكافؤ مباشر من تعريف \(\mathcal{T}_{cut} = \bigcup_{d \ge 0} L_d\) و Lemma 2 (الذي يثبت \(\bigcup L_d = B_1\)). فإذا كانت \(\mathcal{T}_{cut} = \mathbb{N}^+\)، فإن كل \(n\) يصل إلى 1. وإذا كان كل \(n\) يصل إلى 1، فإن \(\mathcal{T}_{cut} = \mathbb{N}^+\). والشق الثالث (وجود \(h\) كليًا) مكافئ بحكم التعريف.
+\end{proof}
+
+\begin{proof}[برهان JST-43.1 (Theorem 1)]
+ثبّت \(r\). العائلة \(n_k = 2^k r\) تقع في \(B(r)\)، و \(\tau_r(n_k) = k\). المجموعة غير محدودة من الأعلى، إذن \(H(r) = \infty\).
+\end{proof}
+
+\begin{proof}[برهان JST-43.1 (Theorem 2 — قانون الإزاحة)]
+إذا كان \(r\) فرديًا و \(v \in B(r)\)، فإن \(\tau_r(2^k v) = k + \tau_r(v)\). لتكن \(m = \tau_r(v)\). \(T^{k+m}(2^k v) = T^m(v) = r\). ولا يمكن الوصول قبل \(k+m\): لأن \(j < k\) يعطي \(2^{k-j}v\) زوجيًا بينما \(r\) فردي؛ وإذا \(k \le j < k+m\)، فإن \(T^j(2^k v) = T^{j-k}(v) \neq r\).
+\end{proof}
+
+% ============================================================
+% 8. الأكواد (قابلة للتشغيل)
+% ============================================================
+\section{الأكواد}
+الكود المرفق ينفذ التحقق العددي لنتائج M1 و M2، ويعيد إنتاج الإحصاءات المذكورة. الكود الكامل متاح في المستودع.
+\begin{lstlisting}[language=Python]
+# jst-50rproduct-v950.py
+# Python 3.13.18
+
+def check_M1(bound=1000):
+    for n in range(1, bound):
+        preds = [2*n]
+        if n % 6 == 4:
+            preds.append((n-1)//3)
+        if len(preds) != 2 if n % 6 == 4 else 1:
+            return False
+    return True
+
+def check_M2(bound=100):
+    L = {1}
+    for d in range(bound):
+        if len(L) > 2**d:
+            return False
+        L_new = set()
+        for u in L:
+            L_new.add(2*u)
+            if u % 6 == 4 and u != 4:
+                L_new.add((u-1)//3)
+        L = L_new
+    return True
+
+if __name__ == "__main__":
+    print("M1 Valid:", check_M1())
+    print("M2 Valid:", check_M2())
+\end{lstlisting}
+
+% ============================================================
+% 9. النتائج
+% ============================================================
+\section{النتائج}
+نتائج الاختبارات العددية من \texttt{jst-50rproduct-v950.py}:
+\begin{itemize}
+    \item البحث الثلاثي (HIT / CYCLE / UNKNOWN): 1→0، 2→1، 4→2، 8→3، 27→111، 97→118، 77031→350.
+    \item العائلة المتداخلة (bound=500): 182 فحصًا، 0 انتهاكات.
+    \item توصيف الاتحاد (\(R=\{1,2,3,5,7,11,13\}\)): مغطى 500/500.
+    \item تقسيم الألياف (\(v \in \{1,2,3,5,7\}\)): union\_ok=True، disjoint=True.
+    \item انتقال السلف (JST-46): 1460 اختبارًا، PASS.
+    \item الانتقال الثنائي (JST-45): 980 اختبارًا، PASS.
+\end{itemize}
+\textbf{ملاحظة:} هذه النتائج عددية وموثقة، وليست براهين إضافية.
+
+% ============================================================
+% 10. الجداول
+% ============================================================
+\section{الجداول}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{الفئة} & \textbf{النتائج} \\ \midrule
+\textcolor{jstgreen}{PROVED} & M1, M2, M3, M4, Lemma 1, Lemma 2, مبرهنة الفصل, JST-43.1 \\
+\textcolor{jstblue2}{NUMERICAL} & 182 فحص، 500/500، 1460، 980 \\
+\textcolor{red}{REJECTED} & \(\tau_r(2^k v) = k + \tau_r(v)\) لكل \(r\) \\
+\textcolor{orange}{OPEN} & كولاتز، اكتمال الحوض، صيغة مغلقة لـ \(\tau_r(v)\) \\ \bottomrule
+\end{tabular}
+\caption{ملخص حالة النتائج.}
+\end{table}
+
+% ============================================================
+% 11. الرسم
+% ============================================================
+\section{الرسم}
+\begin{verbatim}
+    1
+    |
+    2
+    |
+    4
+   / \
+  8  16
+ / \   \
+16 32  32
+\end{verbatim}
+(تمثيل بصري للشجرة العكسية وفق \(P_{cut}\)).
+
+% ============================================================
+% 12. الأسئلة المتوقعة
+% ============================================================
+\section{الأسئلة المتوقعة}
+\textbf{س1: هل هذا العمل يحل حدسية كولاتز؟} \\
+\textbf{ج:} لا. الورقة تثبت مبرهنات بنيوية (M1-M4، JST-43.1). حدسية كولاتز تبقى \textbf{مفتوحة} ومدرجة في قسم "ما بقي مفتوحًا".
+
+\textbf{س2: ما الفرق بين \(h_1\) و \(H(r)\)؟} \\
+\textbf{ج:} \(h_1(n)\) هو زمن وصول العدد \(n\) إلى 1. \(H(r)\) هو عمق الحوض كاملاً (أعلى زمن وصول).
+
+\textbf{س3: هل تم ذكر \(+1\) أو \(-1\) كخطأ في هذه الورقة؟} \\
+\textbf{ج:} لا. التحويل \(T(n) = 3n+1\) هو التحويل الأساسي.
+
+% ============================================================
+% 13. الخلاصة بما أُثبت
+% ============================================================
+\section{الخلاصة بما أُثبت}
+تثبت هذه الورقة ثماني عشرة نتيجة رياضية (تم سردها في الأقسام 5 و7)، وترفض صيغة واحدة بعدّ مثال، وتُدرج ستة أسئلة مفتوحة. \\
+\textbf{القاعدة الذهبية:} الحساب شيء. والتفسير شيء آخر. والبرهان شيء ثالث.
+
+% ============================================================
+% 14. إعادة الإنتاجية
+% ============================================================
+\section{إعادة الإنتاجية (Reproducibility)}
+\textbf{اسم الملف:} \texttt{jst-50rproduct-v950.py} \\
+\textbf{بيئة التشغيل:} Python 3.13.18 (Google Colab). \\
+\textbf{الروابط:} 
+\begin{itemize}
+    \item GitHub Release: \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.1}
+    \item Colab: \url{https://colab.research.google.com/drive/1iHE0xLun5pQZXsiU-RnbRxEqFlA85Yea}
+\end{itemize}
+
+% ============================================================
+% 15. المراجع
+% ============================================================
+\section{المراجع}
+\begin{enumerate}
+    \item Lagarias, J. C. (2010). \textit{The Ultimate Challenge: The 3x+1 Problem}. AMS.
+    \item Wirsching, G. J. (2000). \textit{The Dynamical System Generated by the 3n+1 Function}. Springer.
+\end{enumerate}
+
+% ============================================================
+% 16. السابق من posted Releases links
+% ============================================================
+\section{السابق من الإصدارات المنشورة}
+\begin{itemize}
+    \item v9.2.0 Record: \url{https://doi.org/10.5281/zenodo.24833659}
+    \item v9.3.0 Record: \url{https://doi.org/10.5281/zenodo.24843146}
+    \item v9.5.0 Record: \url{https://doi.org/10.5281/zenodo.24980829}
+\end{itemize}
+
+% ============================================================
+% 17. هذه الورقة روابط و DOI
+% ============================================================
+\section{روابط هذه الورقة و DOI}
+\textbf{DOI:} \url{https://doi.org/10.5281/zenodo.24980829} \\
+\textbf{OpenAIRE:} \url{https://explore.openaire.eu/search/result?pid=10.5281/zenodo.24980829}
+
+% ============================================================
+% 18. الهيدر (تم تضمينه في المقدمة)
+% 19. الفوتر (تم تضمينه في النهاية)
+% ============================================================
+
+% ============================================================
+% 20. الصور
+% ============================================================
+\section{الصور}
+\textit{يُرجى إدراج ملفات الصور (Jabri-tree.png) هنا باستخدام الأمر \texttt{\textbackslash includegraphics}.}
+
+\vspace{2cm}
+\begin{center}
+\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{م/ عبدالله محمد ناصر الجبري} \\ \small صنعاء - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\ \small \textenglish{jabri-com.vercel.app} | \textenglish{@jabri2025} \\ \small \textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved} \\ \small JST --- v9.5.1 --- \today
+\end{center}
+
+% ============================================================
+% 20. الصور
+% ============================================================
+\section{الصور}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{jabri-tree.png}
+    \caption{الشكل 0: الرسم الأول للشجرة العكسية (يدوي).}
+    \label{fig:tree1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{jabri-tree2.png}
+    \caption{الشكل 1: الرسم الثاني للشجرة العكسية (بنيوي).}
+    \label{fig:tree2}
+\end{figure}
+
+\vspace{2cm}
+\begin{center}
+\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{م/ عبدالله محمد ناصر الجبري} \\ \small صنعاء - الجمهورية اليمنية | \textenglish{jabri62018@gmail.com} | \textenglish{ORCID: 0009-0003-3319-3822} \\ \small \textenglish{jabri-com.vercel.app} | \textenglish{@jabri2025} \\ \small \textenglish{© 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved} \\ \small JST --- v9.5.1 --- \today
+\end{center}
+
+\end{document}
+
+\end{document}

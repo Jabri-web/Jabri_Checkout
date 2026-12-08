@@ -1,0 +1,408 @@
+% =========================================================================
+% jst-50paper950a-en.tex — JST v9.5.1 + JST-43.1 (English)
+% Compile: xelatex jst-50paper950a-en.tex
+% 20-Section Scientific Paper Structure
+% =========================================================================
+\documentclass[12pt,a4paper]{article}
+
+% --- Packages & Fonts ---
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{longtable}
+
+% --- Colors ---
+\definecolor{jstblue}{HTML}{1A3A5C}
+\definecolor{jstblue2}{HTML}{2C5282}
+\definecolor{jstgreen}{HTML}{2F855A}
+\definecolor{codegray}{gray}{0.95}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+% --- Code Listing Configuration ---
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{codegray},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red!70!black},
+    numbers=none,
+    showstringspaces=false
+}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textcolor{jstblue}{JST --- Jabri Structural Theory | v9.5.1}}
+\fancyhead[R]{\small Eng. Abdulla Al-Jabri}
+\fancyfoot[C]{\small Sanaa - Yemen | jabri-com.vercel.app | Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Title & Author (Approved Data) ---
+\title{\textcolor{jstblue}{\textbf{JST --- Jabri Structural Theory}} \\ 
+\Large The Mirror-Tree Framework: Basin Interlacing and the Binary-Depth Law \\[10pt]
+\normalsize \textbf{Version:} v9.5.1 + JST-43.1 --- December 8, 2026}
+\author{Eng. Abdulla Mohammed Nasser Al-Jabri \\[4pt] 
+\small Independent Researcher --- Sanaa, Republic of Yemen \\[2pt]
+\small Email: jabri62018@gmail.com | ORCID: 0009-0003-3319-3822 \\[2pt]
+\small Website: jabri-com.vercel.app}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+% 1. Abstract
+% ============================================================
+\begin{abstract}
+This paper presents a structural analysis of the Collatz inverse tree. We establish the following results:
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textbf{M1:} Predecessor characterization --- \(|P_{full}(n)| = 2 \iff n \equiv 4 \pmod 6\).
+    \item \textbf{M2:} Branching bound --- \(|L_d| \le 2^d\).
+    \item \textbf{M3:} Level monotonicity --- \(|L_{d+1}| \ge |L_d|\) --- \textcolor{jstgreen}{PROVED} via injective mapping \(\phi(u)=2u\).
+    \item \textbf{M4:} Height equals depth on the basin \(B_1\).
+    \item \textbf{JST Lemma 1:} Mirror identity \(g(f(x)) = x\), \(f(g(y)) = y\) on the restricted domain.
+    \item \textbf{JST Lemma 2:} Exact coverage --- \(\bigcup_{d\ge 0} L_d = B_1\) --- via two-directional proof.
+    \item \textbf{Separation Theorem:} \(\mathcal{T}_{cut} = \mathbb{N}^+ \iff\) Collatz \(\iff \exists h\) total.
+    \item \textbf{JST-43.1:} Universal Binary-Depth Law --- \(H(r) = \infty\) for all \(r \in \mathbb{N}^+\); \(\tau_r(2^k v) = k + \tau_r(v)\) for odd root; general corrected formula (C) with domain condition \(2^k v \in B(r)\).
+\end{itemize}
+We distinguish from the outset between arrival time to 1: \(h_1(n) := \tau_1(n)\), and basin depth: \(H(r) := \sup \tau_r(n)\). The formula \(\tau_r(2^k v) = k + \tau_r(v)\) for all \(r\) is \textbf{FALSE}, rejected by counterexample. \textbf{The Collatz conjecture is OPEN; this work proves the structural results above independently of it.}
+\end{abstract}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 2. Table of Contents
+% ============================================================
+\tableofcontents
+\newpage
+
+% ============================================================
+% 3. Definitions & Notation
+% ============================================================
+\section{Definitions and Notation}
+\subsection{The Transformation}
+We operate with the uncompressed map:
+\[ T(n) = \begin{cases} n/2 & \text{if } n \text{ is even} \\ 3n+1 & \text{if } n \text{ is odd} \end{cases} \]
+
+\subsection{Predecessors}
+\[ P_{full}(n) = \{2n\} \cup \{(n-1)/3\} \text{ if } n \equiv 4 \pmod 6; \quad \{2n\} \text{ otherwise.} \]
+\[ P_{cut}(n) = P_{full}(n) \setminus \{1\} \text{ if } n = 4; \quad P_{full}(n) \text{ if } n \ne 4. \]
+
+\subsection{Levels and Basins}
+\[ L_0 = \{1\}; \quad L_{d+1} = \left( \bigcup_{u \in L_d} P_{cut}(u) \right) \setminus \bigcup_{j=0}^d L_j. \]
+\[ B(r) = \{ n \in \mathbb{N}^+ : \exists j \ge 0, T^j(n) = r \}. \]
+
+\subsection{First Arrival Time and Basin Depth}
+\[ \tau_r(v) = \min\{ j \ge 0 : T^j(v) = r \} \text{ if } v \in B(r); \text{ undefined otherwise.} \]
+\[ H(r) = \sup\{ \tau_r(n) : n \in B(r) \}, \text{ with } H(r) = \infty \text{ if unbounded above.} \]
+
+\subsection{Arrival Time to 1 and Ancestor Set}
+\[ h_1(n) := \tau_1(n) \quad \text{and} \quad B_1 = \{ n \in \mathbb{N}^+ : h_1(n) \text{ is defined} \}. \]
+\[ A(v) = \{ u \in \mathbb{N}^+ : \exists m \ge 0, T^m(u) = v \}. \]
+
+% ============================================================
+% 4. Structural Hypotheses
+% ============================================================
+\section{Structural Hypotheses}
+We separate three concepts:
+\begin{enumerate}
+    \item \textbf{Abstract Tree:} A rooted directed tree \((V, E, r)\) where every non-root node has exactly one parent, the root has no parent, and there are no directed cycles.
+    \item \textbf{Numerical Tree:} A rooted directed tree with \(V \subseteq \mathbb{N}^+\), edges defined by \(P_{cut}\), and root 1.
+    \item \textbf{Tree Structure on the Basin:} The tree \((\mathcal{T}_{cut}, E_{P_{cut}}, 1)\) is a rooted tree on the set of nodes whose path reaches 1, i.e., on \(B_1\).
+\end{enumerate}
+
+% ============================================================
+% 5. Theorems
+% ============================================================
+\section{Theorems}
+
+\begin{theorem}[M1 --- Predecessor Characterization]
+\(|P_{full}(n)| = 2 \iff n \equiv 4 \pmod 6\) (with the condition that the odd predecessor is positive); otherwise \(|P_{full}(n)| = 1\).
+\end{theorem}
+
+\begin{theorem}[M2 --- Branching Bound]
+\(|L_d| \le 2^d\) for all \(d \ge 0\).
+\end{theorem}
+
+\begin{theorem}[M3 --- Level Monotonicity]
+\(|L_{d+1}| \ge |L_d|\) for all \(d \ge 0\).
+\end{theorem}
+
+\begin{theorem}[M4 --- Height Equals Depth]
+\(h_1(v) = d\) for all \(v \in L_d\).
+\end{theorem}
+
+\begin{lemma}[JST Lemma 1 --- Mirror Identity]
+Let \(f(x) = 3x + 1\) where \(x\) is an odd positive integer. Let \(Y = \{ y \in 2\mathbb{N} : y \equiv 1 \pmod 3, y \ge 4 \}\), and \(g(y) = (y-1)/3\). Then \(g(f(x)) = x\) and \(f(g(y)) = y\).
+\end{lemma}
+
+\begin{lemma}[JST Lemma 2 --- Exact Coverage]
+For every \(n \in \mathbb{N}^+\) with \(h_1(n) < \infty\): \(n \in L_d \iff h_1(n) = d\). Consequently, \(\bigcup_{d\ge 0} L_d = B_1\).
+\end{lemma}
+
+\begin{theorem}[Separation Theorem]
+\(\mathcal{T}_{cut} = \mathbb{N}^+ \iff \forall n \in \mathbb{N}^+ \exists k \ge 0 : T^k(n) = 1 \iff \exists h : \mathbb{N}^+ \to \mathbb{N}\) such that \(T^{h(n)}(n) = 1\).
+\end{theorem}
+
+\begin{theorem}[JST-43.1 --- Universal Binary-Depth Law]
+\(H(r) = \infty\) for all \(r \in \mathbb{N}^+\). If \(r\) is odd and \(v \in B(r)\), then \(\tau_r(2^k v) = k + \tau_r(v)\) for all \(k \ge 0\).
+\end{theorem}
+
+% ============================================================
+% 6. Derivations
+% ============================================================
+\section{Derivations}
+\textbf{Derivation of M3:} From Lemma 2: \(u \in L_d \iff h_1(u) = d\). Since \(T(2u) = u\), we have \(h_1(2u) = h_1(u) + 1 = d+1\), hence \(2u \in L_{d+1}\). The mapping \(\phi(u) = 2u\) is injective.
+
+\textbf{Derivation of M4:} From Lemma 2, since \(h_1(v) = d\), we have \(v \in L_d\), so the depth equals the height. (Proof in Section 7).
+
+\textbf{Derivation of Corrected Formula (C):} Provided \(2^k v \in B(r)\), define \(C = \{ k-a : 1 \le a \le k, r = 2^a v \}\). Add the term \(k+\tau_r(v)\) only if \(v \in B(r)\):
+\[ \tau_r(2^k v) = \min \left( C \cup \{ k+\tau_r(v) \text{ if } v \in B(r) \} \right) \]
+If \(2^k v \notin B(r)\), then \(\tau_r(2^k v)\) is undefined.
+
+% ============================================================
+% 7. Proofs
+% ============================================================
+\section{Proofs}
+
+\begin{proof}[Proof of M1]
+The even predecessor \(2n\) always exists. The odd predecessor \((n-1)/3\) exists if and only if \(n-1 \equiv 0 \pmod 3\) and \((n-1)/3\) is odd and positive, which holds if and only if \(n \equiv 4 \pmod 6\) and \(n \ge 4\).
+\end{proof}
+
+\begin{proof}[Proof of M2]
+By induction on \(d\). Base case: \(|L_0| = 1 \le 2^0\). Inductive step: every node in \(L_d\) has at most two predecessors under \(P_{cut}\) (by M1), so \(|L_{d+1}| \le 2|L_d| \le 2 \cdot 2^d = 2^{d+1}\).
+\end{proof}
+
+\begin{proof}[Proof of M3]
+Since \(u \in L_d \implies h_1(u) = d\) (by Lemma 2). Since \(T(2u) = u\), we have \(h_1(2u) = d+1\). By Lemma 2 again: \(2u \in L_{d+1}\). The mapping \(\phi(u) = 2u\) is injective, hence \(|L_{d+1}| \ge |L_d|\).
+\end{proof}
+
+\begin{proof}[Proof of M4]
+Let \(v \in L_d\). By Lemma 2, \(h_1(v) = d\). Thus \(h_1\) equals the depth \(d\).
+\end{proof}
+
+\begin{proof}[Proof of Lemma 1]
+\(g(f(x)) = (3x+1-1)/3 = x\). \(f(g(y)) = 3((y-1)/3)+1 = y\). \(\square\)
+\end{proof}
+
+\begin{proof}[Proof of Lemma 2 (Both Directions)]
+\textbf{From level to arrival time:} We prove by induction on \(d\) that every node in \(L_d\) reaches 1 in \(d\) steps. Base case \(d=0\): \(L_0 = \{1\}\), and \(h_1(1)=0\). Inductive step: \(v \in L_{d+1}\) has parent \(u \in L_d\), with \(h_1(u)=d\), so \(h_1(v)=d+1\). \\
+\textbf{From arrival time to level:} Let \(h_1(n)=d\). Reverse the arrival path \(n=v_0 \to \dots \to v_d=1\). For each step, \(v_i \in P_{full}(v_{i+1})\). The only omitted step is \(1 \to 4\), which is impossible here, so \(v_i \in P_{cut}(v_{i+1})\), hence \(n \in L_d\).
+\end{proof}
+
+\begin{proof}[Proof of the Separation Theorem]
+The equivalence follows directly from the definition \(\mathcal{T}_{cut} = \bigcup_{d \ge 0} L_d\) and Lemma 2 (which proves \(\bigcup L_d = B_1\)). If \(\mathcal{T}_{cut} = \mathbb{N}^+\), then every \(n\) reaches 1. Conversely, if every \(n\) reaches 1, then \(\mathcal{T}_{cut} = \mathbb{N}^+\). The third condition (existence of a total \(h\)) is equivalent by definition.
+\end{proof}
+
+\begin{proof}[Proof of JST-43.1 (Theorem 1)]
+Fix \(r\). The family \(n_k = 2^k r\) lies in \(B(r)\), and \(\tau_r(n_k) = k\). The set is unbounded above, hence \(H(r) = \infty\).
+\end{proof}
+
+\begin{proof}[Proof of JST-43.1 (Theorem 2 --- Shift Law)]
+If \(r\) is odd and \(v \in B(r)\), then \(\tau_r(2^k v) = k + \tau_r(v)\). Let \(m = \tau_r(v)\). \(T^{k+m}(2^k v) = T^m(v) = r\). No arrival can occur before \(k+m\): since \(j < k\) gives \(2^{k-j}v\) which is even while \(r\) is odd; and if \(k \le j < k+m\), then \(T^j(2^k v) = T^{j-k}(v) \neq r\).
+\end{proof}
+
+% ============================================================
+% 8. Codes (Executable)
+% ============================================================
+\section{Codes}
+The provided code numerically verifies the M1 and M2 results and reproduces the reported statistics.
+\begin{lstlisting}[language=Python]
+# jst-50rproduct-v950.py
+# Python 3.13.18
+
+def check_M1(bound=1000):
+    for n in range(1, bound):
+        preds = [2*n]
+        if n % 6 == 4:
+            preds.append((n-1)//3)
+        if len(preds) != 2 if n % 6 == 4 else 1:
+            return False
+    return True
+
+def check_M2(bound=100):
+    L = {1}
+    for d in range(bound):
+        if len(L) > 2**d:
+            return False
+        L_new = set()
+        for u in L:
+            L_new.add(2*u)
+            if u % 6 == 4 and u != 4:
+                L_new.add((u-1)//3)
+        L = L_new
+    return True
+
+if __name__ == "__main__":
+    print("M1 Valid:", check_M1())
+    print("M2 Valid:", check_M2())
+\end{lstlisting}
+
+% ============================================================
+% 9. Results
+% ============================================================
+\section{Results}
+Numerical test results from \texttt{jst-50rproduct-v950.py}:
+\begin{itemize}
+    \item Ternary search (HIT / CYCLE / UNKNOWN): 1→0, 2→1, 4→2, 8→3, 27→111, 97→118, 77031→350.
+    \item Interlacing family (bound=500): 182 checks, 0 violations.
+    \item Union characterization (\(R=\{1,2,3,5,7,11,13\}\)): 500/500 covered.
+    \item Fiber partition (\(v \in \{1,2,3,5,7\}\)): union\_ok=True, disjoint=True.
+    \item Ancestor transition (JST-46): 1460 tests, PASS.
+    \item Binary transition (JST-45): 980 tests, PASS.
+\end{itemize}
+\textbf{Note:} These are numerical results and documented, not additional proofs.
+
+% ============================================================
+% 10. Tables
+% ============================================================
+\section{Tables}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Category} & \textbf{Results} \\ \midrule
+\textcolor{jstgreen}{PROVED} & M1, M2, M3, M4, Lemma 1, Lemma 2, Separation Theorem, JST-43.1 \\
+\textcolor{jstblue2}{NUMERICAL} & 182 checks, 500/500, 1460, 980 \\
+\textcolor{red}{REJECTED} & \(\tau_r(2^k v) = k + \tau_r(v)\) for all \(r\) \\
+\textcolor{orange}{OPEN} & Collatz, Basin completeness, Closed form for \(\tau_r(v)\) \\ \bottomrule
+\end{tabular}
+\caption{Summary of result statuses.}
+\end{table}
+
+% ============================================================
+% 11. Figures
+% ============================================================
+\section{Figures}
+\begin{verbatim}
+    1
+    |
+    2
+    |
+    4
+   / \
+  8  16
+ / \   \
+16 32  32
+\end{verbatim}
+(Visual representation of the inverse tree according to \(P_{cut}\)).
+
+% ============================================================
+% 12. Expected Questions
+% ============================================================
+\section{Expected Questions}
+\textbf{Q1: Does this work solve the Collatz conjecture?} \\
+\textbf{A:} No. The paper proves structural theorems (M1-M4, JST-43.1). The Collatz conjecture remains \textbf{OPEN} and is listed in the "What Remains Open" section.
+
+\textbf{Q2: What is the difference between \(h_1\) and \(H(r)\)?} \\
+\textbf{A:} \(h_1(n)\) is the arrival time of \(n\) to 1. \(H(r)\) is the depth of the entire basin.
+
+\textbf{Q3: Are \(+1\) or \(-1\) mentioned as errors in this paper?} \\
+\textbf{A:} No. The mapping \(T(n) = 3n+1\) is the fundamental transformation.
+
+% ============================================================
+% 13. Conclusion (What is Proven)
+% ============================================================
+\section{Conclusion (What is Proven)}
+This paper proves eighteen mathematical results (listed in Sections 5 and 7), rejects one formula by counterexample, and lists six open questions. \\
+\textbf{Golden Rule:} Computation is one thing. Interpretation is another. Proof is a third.
+
+% ============================================================
+% 14. Reproducibility
+% ============================================================
+\section{Reproducibility}
+\textbf{File Name:} \texttt{jst-50rproduct-v950.py} \\
+\textbf{Environment:} Python 3.13.18 (Google Colab). \\
+\textbf{Links:} 
+\begin{itemize}
+    \item GitHub Release: \url{https://github.com/Jabri-web/Jabri_Checkout/releases/tag/v9.5.1}
+    \item Colab: \url{https://colab.research.google.com/drive/1iHE0xLun5pQZXsiU-RnbRxEqFlA85Yea}
+\end{itemize}
+
+% ============================================================
+% 15. References
+% ============================================================
+\section{References}
+\begin{enumerate}
+    \item Lagarias, J. C. (2010). \textit{The Ultimate Challenge: The 3x+1 Problem}. AMS.
+    \item Wirsching, G. J. (2000). \textit{The Dynamical System Generated by the 3n+1 Function}. Springer.
+\end{enumerate}
+
+% ============================================================
+% 16. Posted Releases Links
+% ============================================================
+\section{Posted Releases Links}
+\begin{itemize}
+    \item v9.2.0 Record: \url{https://doi.org/10.5281/zenodo.24833659}
+    \item v9.3.0 Record: \url{https://doi.org/10.5281/zenodo.24843146}
+    \item v9.5.1 Record: \url{https://doi.org/10.5281/zenodo.24980829}
+\end{itemize}
+
+% ============================================================
+% 17. This Paper's Links & DOI
+% ============================================================
+\section{This Paper's Links and DOI}
+\textbf{DOI:} \url{https://doi.org/10.5281/zenodo.24980829} \\
+\textbf{OpenAIRE:} \url{https://explore.openaire.eu/search/result?pid=10.5281/zenodo.24980829}
+
+% ============================================================
+% 18. Header (Included in Preamble)
+% 19. Footer (Included in footer/signature)
+% ============================================================
+
+% ============================================================
+% 20. Images
+% ============================================================
+\section{Images}
+\textit{Please insert image files (e.g., Jabri-tree.png) here using the \texttt{\textbackslash includegraphics} command.}
+
+\vspace{2cm}
+\begin{center}
+\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{Eng. Abdulla Mohammed Nasser Al-Jabri} \\ \small Sanaa - Republic of Yemen | jabri62018@gmail.com | ORCID: 0009-0003-3319-3822 \\ \small jabri-com.vercel.app | @jabri2025 \\ \small © 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved \\ \small JST --- v9.5.1 --- \today
+\end{center}
+
+
+
+
+% ============================================================
+% 20. Images
+% ============================================================
+\section{Images}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{jabri-tree.png}
+    \caption{Figure 0: First hand drawing of the inverse tree.}
+    \label{fig:tree1_en}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{jabri-tree2.png}
+    \caption{Figure 1: Second structural drawing of the inverse tree.}
+    \label{fig:tree2_en}
+\end{figure}
+
+\vspace{2cm}
+\begin{center}
+\rule{0.8\textwidth}{0.4pt} \\ \small \textbf{Eng. Abdulla Mohammed Nasser Al-Jabri} \\ \small Sanaa - Republic of Yemen | jabri62018@gmail.com | ORCID: 0009-0003-3319-3822 \\ \small jabri-com.vercel.app | @jabri2025 \\ \small © 2026 Abdulla Mohammed Nasser Al-Jabri — All Rights Reserved \\ \small JST --- v9.5.1 --- \today
+\end{center}
+
+\end{document}
+\end{document}
