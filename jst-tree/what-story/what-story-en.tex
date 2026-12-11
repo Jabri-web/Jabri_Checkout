@@ -1,0 +1,135 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage[numerals=maghrib]{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\englishfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small What-Story AB --- JST-17 Unified}
+\fancyhead[R]{\small V9.4.1}
+\fancyfoot[C]{\small \textcopyright\ Eng.\ Abdulla Mohammed Nasser Al-Jabri --- Sana'a, Yemen --- From Sanaa to the World --- what-story-en.tex}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\definecolor{lightgray}{RGB}{244,244,244}
+\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single, backgroundcolor=\color{lightgray}, language=Python, showstringspaces=false}
+\begin{document}
+\begin{center}
+{\Large\bfseries The Journey of Al-Jabri Tree AB}\\[2mm]
+{\large JST-17 Unified --- The Whole Story in One File}\\[2mm]
+{\small JST --- Jabri Structural Theory $\cdot$ V9.4.1 (مصحح وموحّد) $\cdot$ 10 December 2026}
+\end{center}
+\noindent\textbf{المؤلف:} م. عبدالله محمد ناصر الجبري | \textenglish{Eng. Abdulla Mohammed Nasser Al-Jabri}\\
+\textbf{المبدأ:} الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.\\
+\textbf{ملاحظة النسخة الورقية:} المحاكاة التفاعلية (§9) تعيش في ملف HTML فقط. هذه النسخة الورقية توثّق التعاريف والبراهين وسجل الحالة، وتُحيل إلى HTML للتشغيل التفاعلي.
+
+\section{رحلة AB --- التعريف}
+كلمة DNA: $W = w_1 \dots w_L$، $w_i \in \{E,O\}$، تُقرأ من الجذر إلى العضو:
+\[
+E(x) = 2x, \qquad O(x) = (x-1)/3.
+\]
+قناة $O$ مقبولة فقط إذا كان $x \in \mathbb{Z}_{>0}$ و $x \equiv 4 \pmod 6$.
+\[
+\Phi_W(x) = A(W)\cdot x + B(W).
+\]
+
+\section{A --- معامل النمو}
+\[
+A(W) = 2^{e} / 3^{o}
+\]
+--- يعتمد على عدد القنوات، لا على ترتيبها.
+
+\section{B --- معامل الترتيب}
+\[
+B(W) = -\sum_{j:\, w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}, \qquad R(W) = A(W) + B(W).
+\]
+\textbf{ضبط دقيق:} $A$ وحده أو $B$ وحده لا يمثلان بالضرورة عدداً صحيحاً منفرداً. الذي يعطي العضو النهائي هو $R = A+B$. مثال EEEEO $\to$ $A=16/3$، $B=-1/3$، $A+B=5$.
+
+\section{القبول الكامل --- البادئات (تصحيح المؤشر)}
+إذا كانت البادئة تنتهي عند $R_k$، فإن مدخل القناة التالية هو $R_k$. إذا كان الرمز التالي $O$، فالشرط: $R_k \equiv 4 \pmod 6$. وبصيغة عامة، إذا كان $w_j = O$، فالشرط: $R_{j-1} \equiv 4 \pmod 6$.
+\[
+W \text{ مقبولة } \iff R_k \in \mathbb{Z}_{>0}\ \forall k,\ \text{ و } R_{j-1} \equiv 4 \pmod 6 \text{ لكل } j \text{ حيث } w_j=O.
+\]
+
+\section{أول كسر}
+\[
+k^* = \min \{ k : \text{ شرط القبول يفشل عند البادئة } W_k \}.
+\]
+مثال DNA(27) بعد تبديل 3-4: أول كسر عند $k=3$، $R_3=8$، و $8 \not\equiv 4 \pmod 6$.
+
+\section{مسافة الإصلاح}
+\[
+d_{\mathrm{repair}}(W) = \min_{V \in \mathcal{A}(W)} d_{\mathrm{adj}}(W, V).
+\]
+\textbf{ضبط دقيق:} وُجد إصلاح ضمن 0 أو 1 أو 2 في التجارب الـ200 (0: 12، 1: 80، 2: 108). لم يُثبت بعد قانون عام يضمن الإصلاح لكل كلمة.
+
+\section{نتائج عددية --- ضبط دقيق}
+\textbf{مسح 1--500:} PASS 500/500 على المجال المحدود فقط --- لا يثبت وجود DNA مقبول لكل عدد موجب.\\
+\textbf{مثال مرجعي:} $A(27)=1180591620717411303424 / 36472996377170786403$، $B(27)=-195820718533800070543 / 36472996377170786403$، $A+B=27$.
+
+\section{JST-17 --- سجل الحالة النهائي}
+\begin{center}
+\begin{tabular}{lll}
+\hline
+البند & الحالة & الحكم \\
+\hline
+تعريف $P_{\mathrm{full}}$ & PROVED & معكوس دقيق لـ $T$ \\
+منع إعادة إدراج الجذر بـ \texttt{seen} & PROVED & الحافة باقية في $P_{\mathrm{full}}(4)=\{8,1\}$ \\
+M1 --- توصيف السوابق & PROVED & PROVED \\
+M2 --- حد التفرع $|L_d| \le 2^d$ & PROVED & PROVED \\
+\textbf{M3 --- رتابة $|L_d|$} & \textbf{CONDITIONAL} & \textbf{الحقن $u \mapsto 2u$ وحده لا يكفي؛ يلزم $2u \notin \cup_{j\le d} L_j$} \\
+M4 --- $h(v)=d$ على $L_d$ & PROVED & PROVED \\
+Lemma 2 --- التكافؤ الأمامي والعكسي & PROVED & للواصلين إلى 1 \\
+مبرهنة الفصل & PROVED & تكافؤ، لا تثبت أي طرف \\
+JST-22-A / 23/24 / 25-A & NUMERICAL & ضمن النطاق المختبر \\
+JST-35/36/37 --- سلامة الرسم & NUMERICAL & شهادة شجرة حتى D=16 \\
+النموذج الفيزيائي v5 & THEORETICAL & قابل للاختبار، بلا قياسات \\
+وصول كل $n \in \mathbb{N}^+$ إلى 1 & OPEN & حدسية كولاتز \\
+$\bigcup L_d = \mathbb{N}^+$ & OPEN & اكتمال الشجرة \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{ملخصات اشتقاق براهين JST-17}
+\textbf{M1:} القناة الزوجية تعطي سلفاً واحداً $2n$، والفردية تضيف سلفاً بالضبط عندما $n \equiv 4 \pmod 6$.\\
+\textbf{M2:} لكل عقدة ابنان على الأكثر، فإن عدد عقد الطبقة لا يتجاوز $2^d$.\\
+\textbf{M3 --- CONDITIONAL:} الحقن $u \mapsto 2u$ يحفظ التميّز، لكنه لا يثبت وحده أن $2u$ في $L_{d+1}$ وليس في طبقة أسبق. الرتابة تثبت فقط إذا أُثبت: لكل $u \in L_d$، $2u \notin \cup_{j\le d} L_j$. هذه الخطوة مفقودة.\\
+\textbf{M4:} الطبقات معرّفة بالوصول الأول، فإن $h(v)=d$ على $L_d$.\\
+\textbf{Lemma 2:} التحويل الأمامي دالة وحيدة؛ وكل مسار عكسي صحيح يقابله مسار أمامي بالعكس --- للواصلين إلى 1.\\
+\textbf{مبرهنة الفصل:} اكتمال اتحاد الطبقات مكافئ لوصول كل عدد أمامياً إلى 1. تكافؤ --- لا تثبت أي طرف.
+
+\section{الدورة --- ليست حافة محذوفة، ولا شجرة ناقصة}
+الكود يعرض السوابق الكاملة: $P_{\mathrm{full}}(4) = \{8, 1\}$. بناء الطبقات بـ \texttt{seen} يمنع إدراج الجذر مرة أخرى. فصل بين وظيفتين: (1) عرض القواعد العكسية الكاملة بما فيها الدورة، (2) بناء طبقات الشجرة دون تكرار العقدة.
+
+\section{الشجرة --- صعوداً وهبوطاً (تفاعلي في HTML)}
+الرسم المحدود افتراضياً D=8. مسار 27 طوله 111 --- شهادة حسابية، والرسم المحدود لا يحتويه كاملاً. «لم يظهر ضمن العمق المحدد» $\neq$ «لم يوجد في الشجرة».\\
+الشهادات الثلاث: (1) هبوط $T$: كل خطوة $T(y_i)=y_{i+1}$. (2) صعود $P_{\mathrm{full}}$: كل خطوة $y_{i+1} \in P_{\mathrm{full}}(y_i)$ بما فيها الدورة. (3) AB: كلمة DNA من الصعود، وحساب $A$ و $B$ لكل بادئة، ومقارنة $R_{\mathrm{direct}} = A+B$.
+
+\section{روح النظرية --- والرحلة الكبرى}
+رحلة الشجرة ليست مجرد الوصول إلى التاج؛ بل أن يكون لكل خطوة أصل صحيح، ولكل قناة شرط مستوفى، ولكل مسار سجل يمكن إعادة بنائه.\\
+السؤال الذي سيختبر قوة AB فعلاً: هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام $n$، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟
+
+\section{الكود الأساسي (مقتطف)}
+\begin{lstlisting}
+def T(n):
+    return n // 2 if n % 2 == 0 else 3*n + 1
+
+def P_full(n):
+    s = {2*n}
+    if n % 6 == 4:
+        s.add((n-1)//3)
+    return s
+# E(x)=2x ; O(x)=(x-1)/3  -- O only if x = 4 mod 6
+# A(W)=2^e/3^o ; B(W)=-sum 2^{E>j}/3^{O>j+1} ; R=A+B
+\end{lstlisting}
+الكود التفاعلي الكامل (JavaScript + BigInt) في ملف HTML المرافق \texttt{what-story-ar.html}.
+
+\end{document}
