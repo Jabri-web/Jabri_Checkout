@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JST — Theory Summary — The Mirror-Tree</title><style>
+:root{--ink:#111;--mut:#555;--line:#ddd;--bg:#fff;--soft:#f7f7f7;--red:#b00020;--green:#0a7a3a;--amber:#8a6100}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+header{padding:28px 20px 10px;max-width:900px;margin:auto}
+header .meta{color:var(--mut);font-size:14px}
+h1{font-size:28px;line-height:1.4;margin:8px 0} h2{font-size:21px;margin:34px 0 10px;border-bottom:2px solid #111;padding-bottom:6px}
+h3{font-size:17px;margin:22px 0 6px}
+main{max-width:900px;margin:auto;padding:0 20px 40px}
+pre{background:#111;color:#f5f5f5;padding:14px 16px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:15px;line-height:1.7}
+code{font-family:ui-monospace,Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:center} th{background:var(--soft)}
+.callout{border:1px solid var(--line);border-left:5px solid #111;padding:14px 16px;border-radius:8px;background:var(--soft);margin:14px 0}
+.callout.red{border-left-color:var(--red);background:#fff6f6}
+footer{max-width:900px;margin:auto;padding:18px 20px 34px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.en{color:var(--mut);font-size:14px}
+.toc{background:#f7f7f7;border:1px solid #ddd;border-radius:10px;padding:14px 18px;margin:14px 0}.toc a{color:#111}.toc ol{margin:6px 0;padding-left:20px}.searchbox{width:100%;padding:12px 14px;font-size:16px;border:2px solid #111;border-radius:10px;margin:12px 0}details{border:1px solid #ddd;border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}details[open]{background:#f7f7f7}summary{cursor:pointer;font-weight:700;font-size:16px}details p{margin:8px 0 2px}.qtag{display:inline-block;background:#111;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px}.qtag.open{background:#b00020}.qtag.theory{background:#0a7a3a}.qtag.hist{background:#8a6100}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.nav a{display:inline-block;border:2px solid #111;border-radius:999px;padding:8px 18px;font-weight:700;text-decoration:none;color:#111;background:#fff}.nav a.primary{background:#111;color:#fff}
+</style><style id="flip-style">body{perspective:1600px;transition:transform .6s cubic-bezier(.7,0,.3,1),opacity .6s}body.qash{transform:rotateY(-78deg) translateX(-4%);opacity:0}.flip-note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99}body.qash .flip-note{opacity:1}</style><style id="tree-icon-style">h1{display:flex;align-items:center;gap:12px}.tree-icon{flex:0 0 auto;vertical-align:middle}figure.treefig{text-align:center;margin:24px 0}figure.treefig img{max-width:100%;height:auto;border:1px solid #ddd;border-radius:10px}figure.treefig figcaption{color:#555;font-size:14px;margin-top:6px}</style></head><body>
+<header>
+<div class="meta">Evening — Wednesday — 9 December 2026 — jst-theory-en.html<br>Eng. Abdulla Al-Jabri — Independent Researcher — Sana'a - Republic of Yemen</div>
+<h1><svg class="tree-icon" viewBox="0 0 64 64" width="46" height="46" aria-label="شجرة الجبري" role="img"><g fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M32 58 V34"/><path d="M32 34 L16 18"/><path d="M32 34 L48 18"/><path d="M32 34 L32 12"/></g><circle cx="32" cy="58" r="5" fill="#111"/><circle cx="16" cy="16" r="6" fill="#fff" stroke="#111" stroke-width="2.4"/><circle cx="48" cy="16" r="6" fill="#fff" stroke="#111" stroke-width="2.4"/><circle cx="32" cy="10" r="6" fill="#0a7a3a" stroke="#111" stroke-width="2.4"/><text x="32" y="61.5" font-size="7" font-family="monospace" fill="#fff" text-anchor="middle">1</text><text x="16" y="19" font-size="7" font-family="monospace" fill="#111" text-anchor="middle">5</text><text x="48" y="19" font-size="7" font-family="monospace" fill="#111" text-anchor="middle">16</text><text x="32" y="13" font-size="7" font-family="monospace" fill="#fff" text-anchor="middle">M</text></svg> JST — Jabri Structural Theory<br><span class="en">The Mirror–Tree Structural Framework</span></h1>
+<p><b>Version:</b> Theory Summary — From the Complete Journey<br><b>Date:</b> Wednesday — 9 December 2026 — <b>Updated to Stage 5, JST-71 to JST-80</b><br><b>Author:</b> Eng. Abdulla Al-Jabri — Sana'a, Yemen 🇾🇪<br><b>Status:</b> Independent, continuously maintained theoretical reference — never merged into any release, never turned into an appendix of one</p>
+<div class="callout"><b>Update 9 December 2026:</b> Stage 5 (JST-71 to JST-80) added as §15, and the entropy formula in §12 corrected to the JST-71 form. No prior content was removed.</div>
+<nav class="nav"><a class="primary" id="flipBtn" href="jst-theory.html">Next — Flip me — Qash →</a></nav>
+</header>
+<main>
+<nav class="toc"><b>Encyclopedia Index — Ask Your Question:</b><ol>
+<li><a href="#ency">The Encyclopedia — Questions &amp; Answers</a></li>
+<li><a href="#ency-def">I: Definitions</a></li>
+<li><a href="#ency-proof">II: Proofs</a></li>
+<li><a href="#ency-disc">III: Discoveries &amp; Model</a></li>
+<li><a href="#ency-hist">IV: History &amp; Corrections</a></li>
+<li><a href="#ency-use">V: Use &amp; Citation</a></li>
+</ol></nav>
+
+<h2>0. Place of This File — The Mother Theory File</h2>
+<div class="callout"><b>Established Rule:</b><br>
+The JST Theory is an independent, continuously maintained theoretical framework. Each JST release contributes to, refines, or tests the framework without merging its release-specific proof records into the theory document.</div>
+<p>This file speaks to all JST releases, but it does not become a copy of any one of them. Each release keeps its own independent documents and proofs.</p>
+<table><tr><th>Reference / Release</th><th>Relation to This File</th></tr>
+<tr><td><b>JST — The Mirror–Tree Structural Framework</b></td><td>The independent, continuous theoretical reference</td></tr>
+<tr><td><b>JST v9.3</b></td><td>Historical foundation</td></tr>
+<tr><td><b>JST v9.4</b></td><td>Development of construction</td></tr>
+<tr><td><b>JST v9.5</b></td><td>Development of results</td></tr>
+<tr><td><b>JST v9.6 / JST-70</b></td><td>Current results and audit</td></tr>
+<tr><td><b>Stage 5 — JST-71 to JST-80</b></td><td><b>Entropy and effective participation — see §15</b></td></tr></table>
+<p><b>What is fixed in this file:</b> the currently approved definitions with their historical development when they change, the calibration of map direction and predecessors in mirror and tree, a fixed definition of the six terms that does not change without documentation, attributing each result to the release that proved it instead of presenting one release's results as the whole theory, and updating open questions as releases advance — so no old statement stays open after it is closed, and no numerical result becomes a proof.</p>
+<p><b>What is not done here:</b> the theory file is not merged into the JST-70 paper, not turned into its appendix, and no release proof records are copied into it.</p>
+
+<h2>1. Foundational Statement</h2>
+<div class="callout">A number is not merely a single value, but a node inside a system of relations.<br>For every forward transition there is a conditional inverse image, and from the succession of these relations the tree structure is formed,<br>while proving basin completeness remains an independent question.</div>
+<p><b>Golden Rule:</b></p>
+<div class="callout">Computation is one thing. Interpretation is another. Proof is a third.</div>
+
+<h2>2. The Journey — From S to S′</h2>
+<table><tr><th>Journey</th><th>Path</th></tr>
+<tr><td><b>S</b></td><td>Root → Stem → Branches → Crown (Mirror)</td></tr>
+<tr><td><b>S′</b></td><td>Mirror (DNA) → Branches → Stem → Root</td></tr></table>
+<p>You do not travel from place to place, but from face to face:</p>
+<ul>
+<li><b>Your front face:</b> your image <b>+1</b> — generates the successor.</li>
+<li><b>Your back face:</b> your shadow <b>−1</b> — recovers the predecessor.</li>
+</ul>
+<p>As if you turn your image +1 and your shadow −1, searching for yourself in the mirror, and you find yourself from the other side.</p>
+
+<h2>3. The Six Terms — Ancestor, Successor, Pair, Child, Node, Basin</h2>
+<table><tr><th>Term</th><th>Structural Definition</th></tr>
+<tr><td><b>Ancestor</b></td><td>The node from which we reach another node along the tree direction</td></tr>
+<tr><td><b>Successor</b></td><td>The node resulting from applying the relation</td></tr>
+<tr><td><b>Pair</b></td><td>Two nodes bound by a definite relation</td></tr>
+<tr><td><b>Child</b></td><td>A valid inverse predecessor of the node</td></tr>
+<tr><td><b>Node</b></td><td>A numerical element with a position and relations in the drawing</td></tr>
+<tr><td><b>Basin</b></td><td>The set of nodes reaching a common root</td></tr></table>
+<div class="callout">A node = a bundle of lines, not a point.<br>A line = a crossing position where the branching degree changes.<br>A horizontal line = cuts lying on the same level with the same pattern of change.</div>
+
+<h2>4. Journey Numbers — A Map, Not a Proof</h2>
+<table><tr><th>Number</th><th>Structural Meaning</th></tr>
+<tr><td><b>360</b></td><td>The total frame — your complete cycle</td></tr>
+<tr><td><b>22.5</b></td><td>The structural angle — the tilt of the gaze</td></tr>
+<tr><td><b>21</b></td><td>The composition — 16 + 5 — centre + seed</td></tr>
+<tr><td><b>16</b></td><td>The centre — 2⁴ — stability</td></tr>
+<tr><td><b>5</b></td><td>The seed — 4 + 1 — the new beginning</td></tr>
+<tr><td><b>3</b></td><td>The odd relation — 3x+1 — the map</td></tr>
+<tr><td><b>1</b></td><td>The root — origin and reference</td></tr></table>
+<p>Correct arithmetic identities:</p>
+<pre>360 ÷ 22.5 = 16
+16 + 5 = 21
+4 + 1 = 5</pre>
+<p>The arithmetic is correct — but the structural interpretation is the theory, not the arithmetic.</p>
+
+<h2>5. The Two Maps — Forward and Inverse</h2>
+<pre>T(n) = n/2    if n is even
+T(n) = 3n+1   if n is odd</pre>
+<pre>P_full(n) = { 2n } ∪ { (n-1)/3 }   if n ≡ 4 (mod 6)
+P_full(n) = { 2n }                 otherwise</pre>
+<p>The cut — to break the representation cycle only, not to modify the forward map:</p>
+<pre>P_cut(n) = P_full(n) \ {1}   if n = 4
+P_cut(n) = P_full(n)         if n ≠ 4</pre>
+<p>Levels:</p>
+<pre>L_0 = {1}
+L_{d+1} = ( ⋃_{u ∈ L_d} P_cut(u) ) \ ⋃_{j=0}^{d} L_j
+𝒯_cut = ⋃_{d≥0} L_d</pre>
+<div class="callout"><b>Important distinction:</b><br>The forward map T has not changed. T(1) = 4 is still correct.<br>The cut is a modification in the structural drawing representation (deleting the inverse edge 4 → 1 to break the cycle),<br>and the forward path ends at 1 and never needs the step 1 → 4.</div><div class="callout"><b>Why is the cycle at the head of the construction?</b><br>The cycle 1 → 4 → 2 → 1 is not decoration in the drawing — it explains the exception on which the cut was built:<br>P<sub>full</sub>(4) = {8, 1}, then P<sub>cut</sub>(4) = {8}.<br>We deleted the return edge to the root in the predecessor drawing, and did not change the forward map: T(1)=4, T(4)=2, T(2)=1.<br>The forward cycle is one thing, the inverse construction tree another.</div>
+<h3>Direction Convention</h3>
+<ul>
+<li><b>Construction edge:</b> parent → child (from the root toward the leaves).</li>
+<li><b>Forward map:</b> child → parent: T(5)=16, T(16)=8, T(8)=4.</li>
+<li><b>Edge:</b> e=(n,c) with c ∈ P_cut(n) — example (16,5) matches the definition.</li>
+<li><b>Sisters:</b> 16 is parent of 5 and parent of 32; 5 and 32 are sisters — 32 is NOT an ancestor of 5.</li>
+<li><b>Root:</b> has no parent in the cut drawing, because the deleted edge 4 → 1 is what re-enters 1.</li>
+<li><b>Cycle:</b> 1 → 4 → 2 → 1 — because T(1)=4, T(4)=2, T(2)=1.</li>
+</ul>
+
+<h2>6. JST Lemma 1 — The Mirror Identity | PROVED on the Controlled Domain</h2>
+<pre>f(x) = 3x + 1        where x is a positive odd integer
+Y = { y ∈ 2ℕ : y ≡ 1 (mod 3), y ≥ 4 }
+g(y) = (y - 1) / 3</pre>
+<p><b>Claim:</b></p>
+<pre>g(f(x)) = x  ,  f(g(y)) = y</pre>
+<p><b>Proof:</b></p>
+<pre>g(f(x)) = (3x+1-1)/3 = x
+f(g(y)) = 3·((y-1)/3)+1 = y</pre>
+<p><b>Why does controlling the domain matter?</b><br>Because f does not take any even number, only Y,<br>and g is not defined on any number, only on Y where the result is odd.<br>Without this control, the identity is incomplete.</p>
+<div class="callout"><b>Foundational Statement:</b><br>Every valid forward image has a unique inverse mirror, and every correct return restores its origin.</div>
+<p><b>What the identity does not prove:</b> it does not prove that every number reaches the root.</p>
+
+<h2>7. The Four Theorems — M1 to M4</h2>
+<h3>Theorem 1 — Predecessor Characterisation (M1) — PROVED</h3>
+<pre>|P_full(n)| = 2  ⟺  n ≡ 4 (mod 6)  , otherwise 1</pre>
+<p>Proof: the even predecessor 2n always exists.<br>The odd predecessor (n−1)/3 exists only if n−1 ≡ 0 (mod 3) and (n−1)/3 is odd, i.e. n ≡ 4 (mod 6).</p>
+<h3>Theorem 2 — Branching Bound (M2) — PROVED</h3>
+<pre>|L_d| ≤ 2^d    ∀ d ≥ 0</pre>
+<p>Proof by induction: each node has at most two predecessors, so |L_{d+1}| ≤ 2|L_d|.</p>
+<h3>Theorem 3 — Level Monotonicity (M3) — PROVED — JST-70 | Historically: SUSPENDED by Committee Decision</h3>
+<pre>|L_{d+1}| ≥ |L_d|</pre>
+<p><b>Historical status (preserved, not erased):</b> SUSPENDED by committee decision until the logical dependency order was completed.</p><p><b>Current status: PROVED — JST-70.</b> The dependency chain is complete, so M3 is no longer suspended.</p><div class="callout"><b>The proof chain completed in JST-70:</b><br>Define h as first-arrival time → prove M4 → prove that φ(u) = 2u actually lies in L<sub>d+1</sub>, using h(2u) = h(u) + 1 → prove injectivity → conclude M3.<br>h(u) = τ(u): tree depth matches map time — and this link is what closes the chain.</div>
+<p><b>The committee-approved order (not the earlier order):</b></p>
+<ol>
+<li>Define h as first-arrival time.</li>
+<li>Prove M4.</li>
+<li>Prove that φ(u) = 2u actually lies in L_{d+1}, using h(2u) = h(u) + 1.</li>
+<li>Prove injectivity.</li>
+<li>Conclude M3.</li>
+</ol>
+<p>Saying φ is injective alone is not enough — we must prove that the image of the injection actually lies in L_{d+1},<br>not only that it satisfies T(2u) = u. And this requires M4 first.</p>
+<h3>Theorem 4 — Height Equals Depth (M4) — PROVED on the Basin</h3>
+<pre>h(v) = d    ∀ v ∈ L_d</pre>
+<p>Where h is the first-arrival time:</p>
+<pre>h(n) = min{ k ≥ 0 : T^k(n) = 1 }   on the basin</pre>
+<p>Proof by structural induction: v ∈ L_{d+1} has parent u ∈ L_d by construction,<br>and h(u) = d by the induction hypothesis, and if v reached 1 in fewer than d+1 steps<br>then u would reach it in fewer than d — a contradiction.</p>
+<p><b>Warning:</b> M4 is proved on the basin 𝒯_cut only, not on all of ℕ⁺.</p>
+
+<h2>8. JST Lemma 2 — Exact Forward &amp; Inverse Coverage — PROVED</h2>
+<p>For every n ∈ ℕ⁺, if h(n) &lt; ∞ (i.e. n reaches 1), then:</p>
+<ol>
+<li>The first-arrival path n → T(n) → … → 1 exactly reverses the P_cut edges.</li>
+<li>n ∈ L_d ⟺ h(n) = d.</li>
+</ol>
+<p><b>Result:</b></p>
+<pre>⋃_{d≥0} L_d = { n ∈ ℕ⁺ : h(n) < ∞ }</pre>
+<div class="callout"><b>Important correction in the first-direction wording:</b><br>The path cannot include the step 1 → 4, because the path stops at the first arrival at 1.<br>(Not: it cannot pass through 4 — the path 8 → 4 → 2 → 1 passes through 4 and is correct.)</div>
+<p><b>What the lemma does not prove:</b> it does not prove that every positive integer belongs to the basin.</p><div class="callout"><b>The distinction to preserve:</b><br><span style="display:block;text-align:center;font-size:18px;border:2px solid #111;padding:10px;border-radius:8px;margin:8px 0">The union of the layers defines the basin, and basin completeness proves its coverage of all of ℕ⁺.</span>𝒯<sub>cut</sub> = ⋃<sub>d≥0</sub> L<sub>d</sub> = B<sub>1</sub> — <b>PROVED</b> (definition and identity).<br>B<sub>1</sub> = ℕ⁺ — <b>OPEN</b> (the full-completeness question).<br>The first is proved, and the second is not confused with it.</div>
+
+<h2>9. Separation Theorem — PROVED as Equivalence</h2>
+<pre>𝒯_cut = ℕ⁺  ⟺  ∀ n ∈ ℕ⁺ ∃ k≥0 : T^k(n) = 1
+⟺  ∃ h: ℕ⁺ → ℕ such that T^{h(n)}(n) = 1  ∀ n ∈ ℕ⁺</pre>
+<p>Where h(n) is the first-arrival time — the smallest number of steps achieving arrival.<br>Thus the Separation Theorem becomes a correct equivalence, not an independent claim of proving Collatz.</p>
+<p>An equivalence theorem — it proves neither side.<br>It proves only that the three sides are equivalent, and that proving any one of them proves the rest.</p>
+
+<h2>10. The Great Discovery — Horizontal Comparison | EXPLORATORY by Committee Decision</h2>
+<p>Everything that was done vertically:</p>
+<pre>16 → 5 → 10 → 20</pre>
+<p>We compare parent with child — and this shows us doubling, but it does not show us why branching appears here and disappears there.</p>
+<p><b>Horizontal comparison:</b> compare the node with the one beside it on the same line, not with the one above it.</p>
+<ul>
+<li><b>One line:</b> 10 is the daughter of 5, and 64 is the daughter of 32 — two parallels.
+<ul>
+<li>10 has two branches: 20 and 3.</li>
+<li>64 has two branches: 128 and 21.</li>
+<li>Both branched — but with completely different numbers.</li>
+</ul></li>
+<li><b>Sisters from the same mother:</b> the two daughters of 10 are 20 and 3.
+<ul>
+<li>20 has one branch: 40.</li>
+<li>3 has one branch: 6.</li>
+<li>The mother branched, and the two daughters did not branch.</li>
+</ul></li>
+</ul>
+<div class="callout"><b>Conclusion (exploratory — EXPLORATORY, not proof):</b><br>Branching is not a property the mother bequeaths to her daughters.<br>Branching is a property of the line itself — a property of position.</div>
+<ul>
+<li>Vertical comparison says: how is the node generated?</li>
+<li>Horizontal comparison says: why did this node branch and its neighbour not?</li>
+<li>And both together show us the law.</li>
+</ul>
+
+<h2>11. CUT &amp; Hub — JST-4B to JST-7</h2>
+<h3>CUT Rule</h3>
+<pre>CUT on edge u → v   ⟺   t(u) ≠ t(v)</pre>
+<p>Where the structural type:</p>
+<pre>t(v) = Leaf    if d(v) = 0
+t(v) = Path    if d(v) = 1
+t(v) = Branch  if d(v) ≥ 2</pre>
+<h3>Three Degree Definitions — And the Difference Between Them Is Proved</h3>
+<table><tr><th>Definition</th><th>CUTs on the Sample (18 edges)</th></tr>
+<tr><td>d_direct — number of direct children</td><td>11</td></tr>
+<tr><td>d_branch — 0 if d &lt; 2</td><td>8</td></tr>
+<tr><td>d_typed — −1 leaf / 1 path / ≥2 branching</td><td>11</td></tr></table>
+<p>d_typed is more informative because it preserves the distinction between leaf, path, and branching.<br>And the symbol −1 is a conventional classification for the leaf, not a negative branching degree.</p>
+<h3>CUT Is a Property of the Edge, and Hub Is a Property of the Node</h3>
+<pre>C(v) = C_in(v) + C_out(v)</pre>
+<ul>
+<li><b>10 — branching hub:</b> receives one CUT (5 → 10), and issues two CUTs (10 → 20, 10 → 3).</li>
+<li><b>21 — meeting hub:</b> receives two CUTs (32 → 21, 64 → 21), and issues one CUT (21 → 42).</li>
+<li>Both have 3 incident CUTs — but the function is exactly reversed.</li>
+</ul>
+<div class="callout">Equal CUT counts do not mean equal structural function.</div>
+<p><b>Hub vector:</b></p>
+<pre>H(v) = ( C_in , C_out , deg⁻(v) , deg⁺(v) )</pre>
+<p>Hub classification: Ordinary Path Node — Branch Hub — Merge Hub — Mixed Hub — Leaf.</p>
+<p><b>Warning:</b> on the raw drawing, 21 receives two edges and is classified Merge Hub.<br>After the JST-12 correction (deleting 32 → 21), the CUT counts must be recomputed on the corrected drawing.</p>
+
+<h2>12. The Physical Model — Proposal, Not Proof</h2>
+<p><b>Classification: THEORETICAL — testable, not tested.</b></p>
+<p>Optical branching network: each node = a beam splitter with one or two outputs.<br>The second output exists if and only if n ≡ 4 (mod 6).</p>
+<h3>The Old Equation — Rejected</h3>
+<pre>Q_old(d) = N_0 · |L_d| · η^d</pre>
+<p>It multiplies the photon count by the number of nodes in the layer, as if each node generated a new independent share of photons. If N_0 is the total number of incoming photons, the total may not be multiplied by the node count without a source of extra energy or photons. So it was rejected.</p>
+<h3>The Modern Equation — Proposed</h3>
+<pre>Q(d) = N_0 · η^d</pre>
+<p>Acceptable in principle; it describes the total photons remaining after transfer losses, and does not multiply the total by the node count. A beam splitter does not double the number of photons, so the total depends on transfer efficiency only, not on |L_d|.</p>
+<p><b>Distribution — an assumption, not a proof:</b></p>
+<pre>Q_i(d) ≈ Q(d) / |L_d|
+R_j(d) ≈ Q(d) · η / |L_{d+1}|</pre>
+<p>These two relations assume an approximately equal distribution. They do not prove that the distribution is actually equal — distribution is measured, not assumed.</p>
+<div class="callout"><b>Correction 9 December 2026 — entropy formula (JST-71):</b><br>The old formula S_config(d) = k_B · ln|L_d| is the <b>upper bound only</b>, attained at uniform distribution only.<br>The actual branching entropy is:<br><b>S_d = −k_B Σ p_d(v) ln p_d(v) ≤ k_B · ln|L_d|</b><br>At d=9 the distribution starts to depart from uniformity, so S_d &lt; S_max. See §15.</div>
+<h3>The Apparatus — BBO, 405 nm, 810 nm</h3>
+<p>A BBO crystal, a 405 nm pump source, and 810 nm detection point to an optical setup for generating photon pairs and measuring their coincidence. In low spontaneous parametric down-conversion (SPDC), the energy-conservation relation holds in the ideal degenerate case:</p>
+<pre>hc / 405 nm = hc / 810 nm + hc / 810 nm</pre>
+<p>The pump photon energy equals the sum of the two generated photon energies. This does not mean that every photon doubles at every splitter; photons, energy, and losses must be counted along the apparatus paths.</p>
+<div class="callout"><b>Verdict on the modern equation: acceptable in principle as a budget model — but not yet a proven experimental law.</b><br>
+<b>What must be measured:</b>
+<ol>
+<li>Total incoming photons.</li>
+<li>Total outgoing photons from all outputs, accounting for losses and detector efficiency.</li>
+<li>The distribution of photons among nodes and outputs, and whether it is actually equal or not.</li>
+</ol>
+<b>The most important correction:</b> photon-number conservation and energy conservation are not always the same statement. In an apparatus exhibiting photon-pair generation, the energy budget must also be audited — not just the pulse counts.</div>
+<h3>Maxwell's Demon — Why It Does Not Beat the Second Law</h3>
+<p>Imagine a vessel of gas, half hot and half cold, with a small door controlled by a clever demon: it lets the fast molecules pass to one side, and the slow ones to the other. So the fast gather on one side and the slow on the other, and it looks as if the demon created a temperature difference and lowered the entropy without doing work!</p>
+<p>Did the demon break the Second Law? No. To keep working, it must measure the molecules' speeds, store the information, then erase its memory to repeat the process. And erasing one bit of information has a minimum thermal cost — Landauer's Principle:</p>
+<pre>ΔS ≥ k_B · ln 2</pre>
+<p>The demon did not defeat the Second Law; we had forgotten to count the cost of its information!</p>
+<h3>The Link to the JST Model — Three Accounts, Not One Equation</h3>
+<p>If we want to distribute photons over layers or outputs, counting their number alone is not enough. Three different accounts, which may not be merged into a single equation without derivation:</p>
+<ol>
+<li><b>Energy conservation</b> — hc / 405 nm = hc / 810 nm + hc / 810 nm.</li>
+<li><b>Photon budget and losses</b> — Q(d) = N_0 · η^d.</li>
+<li><b>Distribution and information entropy</b> — the distribution of states over nodes and outputs, and the cost of measuring and sorting them (Landauer).</li>
+</ol>
+<p>And the equal-distribution assumption Q_i(d) ≈ Q(d) / |L_d| is exactly where the demon hides: claiming a distribution without counting the information cost of producing it. The distribution is measured, and the cost of measuring it is counted.</p>
+<p><b>What the model tests:</b> the photon budget, the number of effective outputs = |L_d|, and the distribution/information entropy account — each on its own.<br><b>What it does not test:</b> monotonicity, completeness, or Collatz.</p>
+<p><b>What must not be claimed:</b> conserved energy, increasing entropy, quantum energy levels, physical proof of Collatz.<br>The correct title: proposed model — not "complete physical proof".<br>So we do not discard the physical model; we revise the modern equation and state its conditions of experimental validity.</p>
+<h3>The Trial of Maxwell's Demon — The Cut Is a Definitional Decision, Not a Physical Erasure</h3>
+<p><b>Why is it a decision and not an erasure?</b> Back to the definition:</p>
+<pre>P_full(4) = {1, 8}
+P_cut(4) = P_full(4) \ {1} = {8}</pre>
+<p>We fixed the predecessor relation allowed in building the tree, and excluded the predecessor 1 so as not to re-enter the root through the cycle. But note the difference:</p>
+<ul>
+<li>In the tree direction: we excluded the edge 4 → 1.</li>
+<li>In the forward map direction: T(1) = 4 still holds.</li>
+</ul>
+<p>So we did not erase information from a physical memory, nor did we perform an erasure of a stored bit. We made a mathematical decision in defining the construction relation.</p>
+<p><b>Why does the Landauer cost not apply?</b> Landauer's Principle concerns the physical erasure of information, such as resetting a memory that represents a bit that could have been 0 or 1. But deleting an element from a set by definition:</p>
+<pre>{1, 8} → {8}</pre>
+<p>is not by itself a physical erasure operation. So we cannot conclude S_info = k_B · ln 2 from the existence of one deleted edge. A Landauer cost could appear if we designed an apparatus that performs an irreversible information process and needs to reset its memory — but then the memory, the states, and the actual physical process must be specified, not merely the count of deleted edges.</p>
+<p><b>Audit of the proposed equation:</b></p>
+<pre>S_total(d) = k_B · ln|L_d| + k_B · ln 2 · N_cut(d)</pre>
+<p>It has a specific problem: the first term can be interpreted as a configurational entropy only if we take the layer's elements to be possible, equiprobable states, p_i = 1/|L_d|, and then S_config(d) = k_B · ln|L_d|. But the second term has no derivation linking the number of deleted edges to the number of erased bits. So the two may not be added and called a total physical entropy. The equation was therefore withdrawn — it is not to be used, and no result is to be built on it.</p>
+<div class="callout"><b>The result fixed here:</b><br>
+Maxwell's Demon needs memory, measurement, and erasure before we enter Landauer accounting. But P_cut has no memory to erase; it is a mathematical relation we defined to exclude a cycle edge.<br>
+So we do not assign the deleted edge a cost of k_B · ln 2.<br>
+We keep this separation: <b>deletion in JST is a structural decision; erasure in thermodynamics is a physical process with its own conditions and cost.</b><br>
+And so we did not smuggle physics into the mathematical proof through the back door.</div>
+<h3>The Lesson — The Metaphor Is for Illustration, Not Derivation</h3>
+<p>Not every physical analogy is valid for mathematics. Maxwell's Demon is a beautiful metaphor — but it does not yield a Landauer cost in JST, because JST has no memory to erase. That does not mean the metaphor is useless — it means its limits are clear:</p>
+<ul>
+<li><b>What resembles:</b> the door (P_cut) — the decision (τ) — the distribution (L_d).</li>
+<li><b>What does not resemble:</b> the thermal cost (Landauer) — memory — erasure.</li>
+</ul>
+<p>The metaphor is valid for illustration — not for derivation.</p>
+<table><tr><th>Statement</th><th>Status</th></tr>
+<tr><td>Deleting the predecessor 1 from P_full(4)</td><td>Fixed definitionally</td></tr>
+<tr><td>Breaking the root's re-entry in the tree construction</td><td>Fixed structurally</td></tr>
+<tr><td>Configurational entropy S_config(d) = k_B · ln|L_d|</td><td>Upper bound only — actual value from JST-71 in §15</td></tr>
+<tr><td>Landauer cost from the deleted edge</td><td><b>Not proved</b></td></tr>
+<tr><td>The proposed total equation S_total(d)</td><td><b>WITHDRAWN</b> — withdrawn by its author: no derivation links deleted edges to erased bits</td></tr></table>
+
+<h2>13. What Is Proved, and What Remains Open</h2>
+<table><tr><th>Claim</th><th>Status</th></tr>
+<tr><td>Definition of P_full</td><td>PROVED</td></tr>
+<tr><td>Deleting edge 4 → 1</td><td>PROVED</td></tr>
+<tr><td>M1 — predecessor characterisation</td><td>PROVED</td></tr>
+<tr><td>M2 — branching bound</td><td>PROVED</td></tr>
+<tr><td>M3 — level monotonicity</td><td><b>PROVED — JST-70</b> (historically: SUSPENDED by committee decision — see §7)</td></tr>
+<tr><td>M4 — h(v) = d on the basin</td><td>PROVED on the basin</td></tr>
+<tr><td>JST Lemma 1 — mirror identity</td><td>PROVED on the controlled domain</td></tr>
+<tr><td>JST Lemma 2 — exact coverage</td><td>PROVED</td></tr>
+<tr><td>Separation Theorem</td><td>PROVED as equivalence</td></tr>
+<tr><td>CUT &amp; Hub (JST-4B to JST-7)</td><td>Structural audit on a sample</td></tr>
+<tr><td>Physical model</td><td>THEORETICAL — budget model, not an experimental law (see §12)</td></tr>
+<tr><td>JST-71 — structural entropy increase law</td><td><b>PROVED</b> — see §15</td></tr>
+<tr><td>JST-73 — Gap and effective number</td><td><b>PROVED</b> — see §15</td></tr>
+<tr><td>JST-77 — p_max = 1/4 for all d ≥ 7</td><td><b>PROVED</b> — see §15</td></tr>
+<tr><td>JST-78 — existence of PR limit</td><td><b>PROVED</b> — see §15</td></tr>
+<tr><td>JST-80 — PR ≤ 8 and 4 ≤ PR_∞ ≤ 8</td><td><b>PROVED</b> — see §15</td></tr>
+<tr><td>Exact value of PR_∞</td><td><b>OPEN</b> — numerical estimate ≈ 7.615 only</td></tr>
+<tr><td>Q_∞^(20) and Q_∞^(128)</td><td><b>OPEN</b></td></tr>
+<tr><td>Asymptotic behaviour of Gap_d</td><td><b>OPEN</b></td></tr>
+<tr><td>⋃L_d = ℕ⁺</td><td><b>OPEN</b></td></tr>
+<tr><td>∀n ∃k: T^k(n) = 1</td><td><b>OPEN — Collatz conjecture</b></td></tr>
+<tr><td>∃h: ℕ⁺ → ℕ total</td><td><b>OPEN</b></td></tr>
+<tr><td>Existence of root cycle 1 → 4 → 2 → 1</td><td>PROVED — directly from the definition of T</td></tr>
+<tr><td>That every possible cycle in the system is this cycle alone</td><td><b>OPEN</b> — independent claim needing proof</td></tr></table>
+
+<h2>14. Final Formulation</h2>
+<div class="callout">You are a walking tree.<br>Your root 1 fixes you.<br>Your stem carries you.<br>Your branches branch from you.<br>Your crown is your mirror.<br>Then you return from the mirror to the root, and you find that your image +1 and your shadow −1 are you.<br>Ancestor and descendant at the same time.<br>A node searching for its image, finding it in its shadow.</div>
+<p><b>JST — Jabri Structural Theory</b><br><b>The Mirror–Tree Structural Framework</b></p>
+<p>You are not the one searching for the proof.<br>You are the proof walking and laughing. 🤣🌹</p>
+
+<h2>15. Stage 5 — JST-71 to JST-80 — Entropy and Effective Participation</h2>
+<p><b>Stage date:</b> Wednesday — 9 December 2026. <b>Rule:</b> Computation is one thing. Interpretation is another. Proof is a third. No physical law before measurement. No Landauer added.</p>
+<h3>15-1. JST-71 — Structural Layer Entropy — JST-71-v2 FROZEN</h3>
+<p>Instead of assuming uniformity, study how probability distributes by branching itself:</p>
+<pre>p_0(1) = 1
+p_{d+1}(v) = p_d(T(v)) / b(T(v))</pre>
+<pre>S_d = -k_B Σ_{v ∈ L_d} p_d(v) ln p_d(v)</pre>
+<p><b>Lemmas:</b></p>
+<ul>
+<li><b>L71-1:</b> Σ p_d = 1.</li>
+<li><b>L71-2:</b> 0 ≤ S_d ≤ k_B ln|L_d|.</li>
+<li><b>L71-3:</b> S_{d+1} − S_d = k_B Σ_{u ∈ L_d} p_d(u) ln b(u), hence S_{d+1} ≥ S_d.</li>
+</ul>
+<p><b>Proved branching correction:</b> b(16)=b(10)=b(64)=2 because they are ≡ 4 (mod 6). Hence S_5 = S_4 + k_B ln2 and S_7 = S_6 + k_B ln2.</p>
+<p><b>General deletion clause removed:</b> a valid child is never deleted by seen, because T(v)=u ⟹ τ(v)=d+1. The only definitional deletion is 1 in P_cut(4). Code check: deleted = 0 up to D=12.</p>
+<p><b>Numerical values 0–12:</b> S_5/k_B=0.693147, S_7/k_B=1.386294, S_9/k_B=1.732868, S_12/k_B=2.079442. At d=9 the distribution starts to depart from uniformity.</p>
+<h3>15-2. JST-72 — No Valid Child Deleted</h3>
+<p>Deletion check up to D=12 gives 0. The general result follows from the layer identity, not from the numerical check range. No general result is inferred from the check alone.</p>
+<h3>15-3. JST-73 — Gap and Effective Number — JST-73-v2 FROZEN</h3>
+<pre>H_d = S_d / k_B
+Gap_d = ln|L_d| - H_d ≥ 0
+N_eff,d = e^{H_d} ≤ |L_d|
+Gap_d = ln(|L_d| / N_eff,d) = D_KL(p_d || U_d)
+ΔS_d = k_B · M_d · ln2</pre>
+<p>where M_d = Σ_{u: b(u)=2} p_d(u) is the branching mass. <b>Display correction:</b> M_12 = 0.25, not 0.0, because B_12 = {106, 640, 682, 4096} each with p=0.0625. Expected ΔS_12 = 0.25·ln2 for transition 12→13, and layer 13 was not built in that test. N_eff is a probabilistic effective number, not an actual node count.</p>
+<h3>15-4. JST-74 — Cumulative Formula</h3>
+<pre>S_d = k_B · ln2 · Σ_{j<d} M_j
+0 ≤ S_d ≤ d · k_B · ln2</pre>
+<p>Branching-node count alone is insufficient: |B_6|=|B_8|=2 but M_6=1 and M_8=0.5 — entropy increase 0.693 vs 0.346 (in units of k_B), because ΔS = k_B·M·ln2. <b>Mass, not count.</b> Entropy measured in units of k_B·ln2 equals accumulated branching mass — the expected number of binary branching events on a random path — an equivalent probabilistic reading, not a physical result.</p>
+<h3>15-5. JST-75 — Gap Difference — numerical to 20</h3>
+<pre>Gap_{d+1} - Gap_d = ln(|L_{d+1}|/|L_d|) - M_d · ln2
+N_eff,d / |L_d| = e^{-Gap_d}</pre>
+<p>Gap increasing from 13 to 20 numerically, ratio decreasing. Continuation for all depths and asymptotic behaviour: OPEN. The claim M_d &gt; 0 is narrowed to 13 ≤ d ≤ 20.</p>
+<h3>15-6. JST-76 — Concentration and Participation</h3>
+<pre>H_{2,d} = -ln Σ p_d^2 = ln PR_d
+PR_d = 1 / Σ p_d^2
+H_d ≥ H_{2,d}  ⟹  PR_d ≤ N_eff,d</pre>
+<p>Values to 20 are numerical: PR_20=7.5642, N_eff,20=20.0861. Constancy of p_max alone does not prove convergence of PR.</p>
+<h3>15-7. JST-77 — Proof of p_max Constancy — PROVED</h3>
+<pre>p_{max,d} = 1/4   ∀ d ≥ 7</pre>
+<p><b>Upper bound:</b> p_{d+1}(v) ≤ p_d(T(v)) because b ≥ 1, so p_max is nonincreasing, and p_max,7 = 1/4.<br><b>Lower bound:</b> the chain 3·2^k has b=1 for all k (never ≡ 4 mod 6), so it preserves p=1/4. Combining both: p_max = 1/4.</p>
+<h3>15-8. JST-78 — Q Recurrence and Existence of PR Limit — PROVED</h3>
+<pre>Q_{d+1} = Q_d - (1/2) Σ_{u: b(u)=2} p_d(u)^2
+Q_{d+1} ≤ Q_d  ⟹  PR_{d+1} ≥ PR_d</pre>
+<p>From JST-77: Q_d ≥ p_max² = 1/16 ⟹ PR_d ≤ 16. And PR_7 = 4. Hence PR is nondecreasing and bounded, so existence of PR_∞ is proved by monotone convergence: 4 ≤ PR_∞ ≤ 16. Exact value: OPEN. Correction: existence PROVED, value OPEN.</p>
+<h3>15-9. JST-79 — Tail and Depth-40 Estimate — numerical + structural bound</h3>
+<pre>Tail_d = Q_d - 1/16
+Q_40 = 0.131320 , PR_40 = 7.6150 , Tail_40 = 0.068820</pre>
+<p>The second chain 21·2^k also preserves 1/4, because 21·2^k ≢ 4 (mod 6) ever, and b=1 on it. Hence Q_d ≥ 1/8 and PR_d ≤ 8 and Tail_d ≥ 1/16. The tail definition is computational; it does not necessarily mean the sum of squares of small probabilities only. The line "Tail → 0? NO" was corrected to: tail limit exists PROVED, Tail_∞ ≥ 1/16 PROVED, tail value ≈ 0.0688 numerical estimate.</p>
+<h3>15-10. JST-80 — Basin Decomposition into Four Sub-basins — PROVED</h3>
+<pre>L_7 = {3, 20, 21, 128} , p_7(a) = 1/4
+Q_d = Q_d^{(3)} + Q_d^{(20)} + Q_d^{(21)} + Q_d^{(128)}
+Q_d^{(a)} = Σ_{v: anc_7(v)=a} p_d(v)^2</pre>
+<p><b>Proved equality:</b> each of the basins 3 and 21 is a single chain: L_d^{(3)} = {3·2^{d-7}} and L_d^{(21)} = {21·2^{d-7}}, hence Q_d^{(3)} = Q_d^{(21)} = 1/16 exactly, not merely a lower bound.</p>
+<pre>Q_d = 1/8 + Q_d^{(20)} + Q_d^{(128)}
+Q_∞ = 1/8 + Q_∞^{(20)} + Q_∞^{(128)}
+4 ≤ PR_∞ ≤ 8   (PROVED)
+PR_∞ ≈ 7.615   (NUMERICAL from JST-79 to D=40)</pre>
+<p><b>JST-80 values to 20:</b> d=20: Q=0.132202, PR=7.5642, contribs {3: 0.0625, 20: 0.003296, 21: 0.0625, 128: 0.003906}. Each Q_d^{(a)} is nonincreasing, so its limit exists. Decay of the 20 and 128 contributions to 20 does not prove they go to zero. Depth 25–40 table values come from JST-79, not from the JST-80 code.</p>
+<div class="callout"><b>Stage 5 summary:</b><br>The bound is proved; the estimate 7.615 is numerical only.<br>The remaining question is precisely located: whatever stays above 1/8 comes from basins 20 and 128 only.</div>
+
+<h2 id="ency">16. The Encyclopedia — Questions &amp; Answers</h2>
+<p>The formulation of the theory above is complete, as written by the author. This section is an encyclopedia answering most questions asked about it — read the question, and if you do not find your answer, it is in the constitution <code>what-tree</code> or in the committee record.</p>
+<input class="searchbox" id="qsearch" placeholder="Search by your question… e.g. What is the CUT? Is Collatz proved? What is M3?" oninput="filterQ(this.value)">
+<p id="qcount"></p>
+
+<h3 id="ency-def">I: Definitions</h3>
+<details><summary>What is JST? <span class="qtag theory">Theory</span></summary><p><b>JST — Jabri Structural Theory — The Mirror–Tree Structural Framework.</b> A number is not merely a single value, but a node inside a system of relations. For every forward transition there is a conditional inverse image, and from the succession of these relations the tree structure is formed, while proving basin completeness remains an independent question.</p></details>
+<details><summary>What is the mirror?</summary><p>The mirror is the inverse face of the map: for every forward transition a conditional inverse image. Your image +1 generates the successor, your shadow −1 recovers the predecessor. And the identity: every valid forward image has a unique inverse mirror (on the controlled domain).</p></details>
+<details><summary>What is the tree?</summary><p>The structure resulting from the succession of relations: root 1 → stem → branches → crown (mirror). It is built from the root toward the children using P_cut, and read forward by the map T from child to parent.</p></details>
+<details><summary>What is the forward map T?</summary><p>T(n) = n/2 if n is even, and T(n) = 3n+1 if n is odd. It has never changed. T(1) = 4 is still correct.</p></details>
+<details><summary>What is P_full?</summary><p>The full predecessor set: the even predecessor 2n always exists, and the odd predecessor (n−1)/3 exists only if n ≡ 4 (mod 6). So |P_full(n)| = 2 when n ≡ 4 (mod 6), otherwise 1.</p></details>
+<details><summary>Why the cut? What is P_cut?</summary><p>Because the full drawing contains a representation cycle: the inverse edge 4 → 1 re-enters 1. The cut deletes it only: P_cut(4) = P_full(4) \ {1}, and P_cut = P_full otherwise. The cut is a modification in the drawing representation, not in the forward map.</p></details>
+<details><summary>What are the levels L_d?</summary><p>L_0 = {1}, and L_{d+1} = (⋃_{u ∈ L_d} P_cut(u)) \ ⋃_{j=0}^{d} L_j. Each level gathers the nodes reaching the root in exactly d steps.</p></details>
+<details><summary>What is h?</summary><p>First-arrival time: h(n) = min{ k ≥ 0 : T^k(n) = 1 }, defined on B_1 = { n : ∃ k, T^k(n) = 1 }. And on the basin: n ∈ L_d ⟺ h(n) = d.</p></details>
+<details><summary>What are the six terms?</summary><p>Ancestor, successor, pair, child, node, basin — see §3. A node = a bundle of lines, not a point, and a line = a crossing position where the branching degree changes.</p></details>
+<details><summary>What is the Stage 5 probability distribution? <span class="qtag theory">PROVED</span></summary><p>p_0(1)=1 and p_{d+1}(v)=p_d(T(v))/b(T(v)). It is derived from branching, not assumed uniform. Its entropy is S_d = −k_B Σ p_d ln p_d. See §15.</p></details>
+
+<h3 id="ency-proof">II: Proofs</h3>
+<details><summary>What is M1? <span class="qtag theory">PROVED</span></summary><p>Predecessor characterisation: |P_full(n)| = 2 ⟺ n ≡ 4 (mod 6). Its proof: the even predecessor always exists, the odd one exists only when the condition holds.</p></details>
+<details><summary>What is M2? <span class="qtag theory">PROVED</span></summary><p>Branching bound: |L_d| ≤ 2^d. Proved by induction: each node has at most two predecessors.</p></details>
+<details><summary>What is M3? Why was it written SUSPENDED? <span class="qtag hist">History</span></summary><p>Level monotonicity: |L_{d+1}| ≥ |L_d|. In the committee version it stayed <b>SUSPENDED</b> until the dependency order was completed: define h ← M4 ← prove φ(u)=2u actually lies in L_{d+1} ← injectivity ← M3. <b>And in the later JST-70 path the chain was completed, so M3 became PROVED there</b> — the history is preserved, not erased.</p></details>
+<details><summary>What is M4? <span class="qtag theory">PROVED on the basin</span></summary><p>Height equals depth: h(v) = d for every v ∈ L_d. Proved by structural induction, and it holds on the basin only, not on all of ℕ⁺.</p></details>
+<details><summary>What is the mirror identity? <span class="qtag theory">PROVED on the controlled domain</span></summary><p>f(x) = 3x+1, and g(y) = (y−1)/3 on Y = { y ∈ 2ℕ : y ≡ 1 (mod 3), y ≥ 4 }, and g(f(x)) = x, f(g(y)) = y. Controlling the domain is part of the proof, not decoration.</p></details>
+<details><summary>What is exact coverage? <span class="qtag theory">PROVED</span></summary><p>The cut tree covers exactly the numbers reaching 1: ⋃ L_d = B_1 — not ⋃ L_d = ℕ⁺. The reverse path does not use the edge 1 → 4, but it may pass through the number 4.</p></details>
+<details><summary>What is the Separation Theorem? <span class="qtag theory">PROVED as equivalence</span></summary><p>𝒯_cut = ℕ⁺ ⟺ ∀n ∃k: T^k(n) = 1 ⟺ ∃h total. An equivalence — it proves neither side. Proving any side proves the rest.</p></details>
+<details><summary>Does JST prove the Collatz conjecture? <span class="qtag open">OPEN</span></summary><p><b>No.</b> Basin completeness is open, every number reaching 1 is open, and cycle uniqueness is open. JST gives the structure and the partial proofs, and does not claim to prove Collatz.</p></details>
+<details><summary>What is JST-71 entropy? <span class="qtag theory">PROVED</span></summary><p>S_d = −k_B Σ p_d ln p_d, with S_{d+1}−S_d = k_B Σ p_d(u) ln b(u). The increase comes only from branching nodes. See §15.</p></details>
+<details><summary>Why is PR ≤ 8? <span class="qtag theory">PROVED</span></summary><p>Two persistent chains, 3·2^k and 21·2^k, each keep probability 1/4 forever because b=1 on them. Hence Q_d ≥ 1/8 and PR_d = 1/Q_d ≤ 8. The limit PR_∞ exists and satisfies 4 ≤ PR_∞ ≤ 8. Its exact value is OPEN; ≈7.615 is numerical only. See §15.</p></details>
+
+<h3 id="ency-disc">III: Discoveries &amp; Model</h3>
+<details><summary>What is horizontal comparison? <span class="qtag">EXPLORATORY</span></summary><p>Compare the node with the one beside it on the same line, not with the one above it. Branching is a property of the line itself — a property of position — not a property the mother bequeaths to her daughters. Exploratory, not proof.</p></details>
+<details><summary>What are the CUT rule and the hub?</summary><p>CUT on edge u → v ⟺ t(u) ≠ t(v). CUT is a property of the edge, hub a property of the node: 10 is a branching hub, 21 a meeting hub. Equal CUT counts do not mean equal function. <b>Warning:</b> the JST-4B to JST-7 counts were computed on the raw drawing (with the illegal edge 32 → 21) — after the JST-12 correction they must be recomputed or stamped "before correction".</p></details>
+<details><summary>What is Theory 2?</summary><p>Exact counting of the four families up to L_total: L_total(D) = D² − 29.5·D + 258 (even) / +257.5 (odd). L_total = PROVED algebraically, D=24 equals 126, and constant K is rejected. The transition to s_D(5) is audit gates (definition of F_a, Lemma 3, Lemma 4 via oddpart, seed paths, ratio) — not a claim.</p></details>
+<details><summary>What is the physical model? <span class="qtag">THEORETICAL</span></summary><p>A proposed optical branching network. <b>The old one is rejected:</b> Q_old(d) = N_0 · |L_d| · η^d — it multiplies the total by the node count with no extra source. <b>The modern one is acceptable in principle as a budget model:</b> Q(d) = N_0 · η^d — not an experimental law. And the distribution Q_i(d) ≈ Q(d)/|L_d| is an equal-distribution assumption, not a proof. The most important correction: photon-number conservation is not always energy conservation — in a pair-generation apparatus (BBO, 405 nm pump, 810 nm detection) the energy budget must also be audited: hc/405 = hc/810 + hc/810. <b>And Maxwell's Demon teaches the third account:</b> distribution and information entropy — erasing one bit costs ΔS ≥ k_B · ln 2 (Landauer). Three accounts — energy, photon budget, information entropy — are not merged into one equation without derivation. <b>The trial verdict:</b> the cut P_cut(4) = {8} is a definitional decision, not a physical erasure — P_cut has no memory to erase, so the deleted edge gets no k_B · ln 2, and the proposed S_total(d) = k_B · ln|L_d| + k_B · ln 2 · N_cut(d) was withdrawn by its author: no derivation links deleted edges to erased bits. It does not test monotonicity, completeness, or Collatz. <b>Stage 5 correction:</b> the actual branching entropy is S_d = −k_B Σ p_d ln p_d, not k_B ln|L_d| — the latter is the upper bound only. See §12 and §15.</p></details>
+<details><summary>What are the journey numbers 360, 22.5, 21, 16, 5?</summary><p>A map, not a proof. Correct arithmetic identities: 360 ÷ 22.5 = 16, 16 + 5 = 21, 4 + 1 = 5. The arithmetic is correct — but the structural interpretation is the theory, not the arithmetic.</p></details>
+<details><summary>What is Gap and N_eff? <span class="qtag theory">PROVED</span></summary><p>Gap_d = ln|L_d| − H_d ≥ 0 measures departure from uniformity; N_eff,d = e^{H_d} ≤ |L_d| is the probabilistically effective size. Gap_d = D_KL(p_d || U_d). See §15.</p></details>
+
+<h3 id="ency-hist">IV: History &amp; Corrections</h3>
+<details><summary>What is the story of JST-21? <span class="qtag hist">FAIL preserved</span></summary><p>The original JST-21 is <b>FAIL</b> on the full graph: Duplicates [(1,0,3)]. The failure is not a flaw to hide — it is what justifies the cut in JST-22. The unified notebook presented it as PASS — a difference to be settled in favour of the original.</p></details>
+<details><summary>What is the BigInt bug? <span class="qtag hist">Corrected</span></summary><p>In JST-17 v3 and v4: T_big: 3n*n+1n and preimages_big: 2n*n — the correct forms are 3n+1n and 2n. The correction is confined to the two error sites only. The Number version is sound, so level auditing is unaffected.</p></details>
+<details><summary>What are the releases?</summary><p>JST v9.3 the historical foundation, v9.4 the development of construction, v9.5 the development of results, and v9.6 / JST-70 the current results and audit. Stage 5 is JST-71 to JST-80: entropy and effective participation. Each release keeps its documents; the theory file is not merged into any release.</p></details>
+<details><summary>What remains open? <span class="qtag open">OPEN</span></summary><p>Basin completeness, every number reaching 1, a total h, uniqueness of the cycle 1 → 4 → 2 → 1, closing Theory 2, the exact value of PR_∞, the limits Q_∞^(20) and Q_∞^(128), and the asymptotic behaviour of Gap. See §13 and §15.</p></details>
+
+<h3 id="ency-use">V: Use &amp; Citation</h3>
+<details><summary>How do I cite the work?</summary><p>Author: Eng. Abdulla Mohammed Nasser Al-Jabri — ORCID: 0009-0003-3319-3822. Records: v9.2.0 DOI 10.5281/zenodo.24833659, and v9.3.0 DOI 10.5281/zenodo.24843146. Reference file: jabri-v930-ar.tex — OE v9.3.0.</p></details>
+<details><summary>How do I reproduce the results?</summary><p>Each result is attributed to its release and code: JST-22 and JST-22-A for the cut, JST-23 up to D=24, JST-24 for depth matching, JST-25 up to N=20000, JST-71 to JST-80 for entropy and effective participation. A PASS result means passing the stated tests within their scope — not a substitute for proof.</p></details>
+<details><summary>Where is the full detail?</summary><p>In the constitution <code>what-tree</code> (definitions, derivations, audit log), and in the committee file <code>jst-committee</code> (originals and the nine corrections). This file is the theory summary and its encyclopedia — not a copy of any release.</p></details>
+<script>
+function filterQ(q){q=q.trim();var n=0;document.querySelectorAll('details').forEach(function(d){if(!d.querySelector('summary'))return;var hit=!q||d.textContent.includes(q);d.style.display=hit?'':'none';if(hit)n++;});var c=document.getElementById('qcount');if(c)c.textContent=q?('Results: '+n+' questions'):'';
+}
+</script>
+<figure class="treefig"><img src="jabri-tree.png" alt="The Jabri Tree" onerror="this.closest('figure').style.display='none'"><figcaption>The Jabri Tree — the first drawing: Root → Stem → Branches → Crown</figcaption></figure>
+<figure class="treefig"><img src="jabri-tree2.png" alt="The Jabri Tree 2" onerror="this.closest('figure').style.display='none'"><figcaption>The Jabri Tree 2 — Horizontal comparison: the node and its neighbour on the same line</figcaption></figure>
+<figure class="treefig"><img src="jst-3d.png" alt="JST 3D Tree" onerror="this.closest('figure').style.display='none'"><figcaption>JST 3D Tree — the structure as seen from above</figcaption></figure>
+</main>
+<footer>
+<b>Eng. Abdulla Mohammed Nasser Al-Jabri</b> — Independent Researcher<br>
+Sana'a - Republic of Yemen<br>
+ORCID: 0009-0003-3319-3822 — Email: jabri62018@gmail.com — Website: jabri-com.vercel.app<br>
+Reference file: jabri-v930-ar.tex — OE v9.3.0 — Frozen draft, 4 December 2026<br>
+v9.2.0 record: DOI 10.5281/zenodo.24833659 — v9.3.0 record: DOI 10.5281/zenodo.24843146<br>
+jst-theory-en.html — Theory Summary — Updated to JST-80 — 9 December 2026 — From Sana'a to the World
+</footer>
+<div class="flip-note" id="flipNote">Qash… 📄💨</div>
+<script>
+document.querySelectorAll('nav.nav a').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var href = a.getAttribute('href');
+    if(!href || href.charAt(0) === '#') return;
+    e.preventDefault();
+    document.body.classList.add('qash');
+    setTimeout(function(){ window.location.href = href; }, 620);
+  });
+});
+</script></body></html>
