@@ -1,192 +1,224 @@
+% what-theory-en.tex — v3.0.0
+% Compile with: pdflatex what-theory-en.tex
 \documentclass[12pt,a4paper]{article}
-\usepackage{polyglossia}
-\setdefaultlanguage{english}
-\setotherlanguage[numerals=maghrib]{arabic}
-\newfontfamily\arabicfont[Script=Arabic]{Amiri}
-\newfontfamily\englishfont{Latin Modern Roman}
+\usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{geometry}
-\usepackage{xcolor}
-\usepackage{listings}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
 \geometry{margin=2.2cm}
+\usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Theory-AB --- JST-DNA General Affine Theory}
-\fancyhead[R]{\small 10 December 2026}
-\fancyfoot[C]{\small \textcopyright\ Eng.\ Abdulla Mohammed Nasser Al-Jabri --- Sana'a, Yemen --- From Sanaa to the World --- theory-ab-en.tex}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\definecolor{lightgray}{RGB}{244,244,244}
-\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single, backgroundcolor=\color{lightgray}, showstringspaces=false}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\newcommand{\Eop}{\mathrm{E}}
+\newcommand{\Oop}{\mathrm{O}}
+
+\title{Al-Jabri's Affine DNA Theory \\ JST-DNA — General Affine Theory of DNA — v3.0.0}
+\author{Eng. Abdulla Al-Jabri — Independent Researcher — Sana'a, Republic of Yemen \\ ORCID: 0009-0003-3319-3822 — jabri62018@gmail.com — jabri-com.vercel.app}
+\date{12 December 2026}
+
 \begin{document}
-\begin{center}
-{\Large\bfseries Journey of Al-Jabri Tree AB}\\[2mm]
-{\large JST-DNA --- General Affine Theory of DNA}\\[2mm]
-{\small theory-ab.html $\cdot$ 10 December 2026}
-\end{center}
-\noindent\textbf{العنوان:} Journey of Al-Jabri Tree AB --- Al-Jabri's Affine DNA Theory --- The A/B Structure, Prefix Admissibility, and Repair Distance\\
-\textbf{المؤلف:} م. عبدالله الجبري --- صنعاء، اليمن\\
-\textbf{روح «خط الستين»:} صياغة عامة، اشتقاق واضح، ثم نتائج الاختبار، دون أن نخلط البرهان بالقياس العددي.\\
-\textbf{القاعدة:} الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.
+\maketitle
 
-\section{Basic Definition}
-لتكن كلمة DNA:
-\[
-W = w_1 w_2 \dots w_L, \quad w_i \in \{E, O\}
-\]
-وتُقرأ من الجذر إلى العضو، وفق قناتي البناء:
-\[
-E(x) = 2x, \qquad O(x) = (x-1)/3.
-\]
-حيث لا تكون قناة $O$ مقبولة إلا إذا كان: $x \in \mathbb{Z}_{>0}$، و $x \equiv 4 \pmod 6$.
+\begin{tcolorbox}[colback=yellow!10,colframe=orange!80!black,title=Spirit of ``Line 60'']
+General formulation, clear derivation, then test results, without mixing proof with numerical measurement.\\
+Rule: Calculation is one thing, interpretation is another, proof is a third.
+\end{tcolorbox}
 
-نعرّف: $e$ = عدد رموز $E$، $o$ = عدد رموز $O$. ويكون تركيب الكلمة تحويلاً تآلفياً:
-\[
-\Phi_W(x) = A(W)\cdot x + B(W).
-\]
+\begin{tcolorbox}[colback=yellow!15,colframe=orange!90!black,title=0 — Challenge — JST-110 — Read First]
+This is a complete derivation. Challengeable. Falsifiable.\\
+\textbf{Challenge 1 — Law:} $F_{r,\delta}(q) = r q + \delta$ — whoever finds an error in $\Eop = F_{2,0}$ and $\Oop = F_{3,1}$ being two cases of the same law — show it.\\
+\textbf{Challenge 2 — Pruning:} $4 \to 1 \notin T$ — whoever finds $4 \to 1$ generated in the forward construction from 1 by $\Eop$ and $\Oop$ — show it.\\
+\textbf{Challenge 3 — Measurement:} C42-C54 — whoever falsifies it experimentally — in $E_{\mathrm{raw}}$, with $r_i$ per template, with CI — falsify it. Then the investigation falls, not the structure.\\
+\textbf{Challenge 4 — mod 6:} $q$ odd $\Rightarrow 3q+1 \equiv 4 \pmod 6$ — whoever finds an odd $q$ giving otherwise — show it.
+\end{tcolorbox}
 
-\section{Theorem 1: Growth Coefficient}
-لكل كلمة DNA، مهما كان ترتيب رموزها:
-\[
-A(W) = 2^{e(W)} / 3^{o(W)}.
-\]
-\textbf{الاشتقاق:} كل تطبيق للقناة $E$ يضرب المعامل في 2، وكل تطبيق للقناة $O$ يضربه في $1/3$. وبعد جميع التطبيقات: $A = 2^{e} / 3^{o}$. إذن $A$ يعتمد على عدد القنوات، ولا يعتمد على ترتيبها.
+\section{Where Did the Two Channels Come From? — Bridge JST-PHY-WA}
+Summary. Full derivation in JST-PHY-WA.\\
+\textbf{E-branch — from $\chi^{(2)}$:} $H_2 = \hbar g_2 a_{2q}^{\dagger} a_q^2 + \mathrm{h.c.} \to 2q$. The factor 2 came from $\delta_{m,i+j}$ in orbital angular momentum conservation.\\
+\textbf{O-branch — from $\chi^{(4)}$:} $H_4 = \hbar g_4 a_{3q+1}^{\dagger} a_q^3 a_1 + \mathrm{h.c.} \to 3q+1$. The $+1$ shift came from the reference mode charge $a_1$ in $\delta_{m,i+j+k+s}$. Not imposed as arithmetic shift.\\
+\textbf{Odd selection:} $A_D(q) = (1-(-1)^q)/2 \to$ only odd enters O.\\
+\textbf{Physical cutoff:} $\Delta_2(q) = -2\kappa q^2$, $\Delta_4(q) = -6\kappa q(q+1)$, $q_{\max,4} / q_{\max,2} \approx 1/\sqrt{3}$.
 
-\section{Theorem 2: Order Coefficient}
-يعتمد الحد الثابت $B$ على ترتيب الرموز. إذا كان $E_{>j}$ عدد رموز $E$ بعد الموضع $j$، و $O_{>j}$ عدد رموز $O$ بعده، فإن:
-\[
-B(W) = -\sum_{j:\, w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1},
-\]
-\[
-\Phi_W(x) = (2^{e}/3^{o})\cdot x - \sum_{j:\, w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}.
-\]
-هذه الصيغة تفصل بين أثرين: $A$ مقدار التأثير التراكمي للقنوات. $B$ أثر ترتيب القنوات في الناتج. وعند البدء من الجذر 1:
-\[
-R(W) = A(W) + B(W).
-\]
-\textbf{ضبط دقيق --- معنى $A$ و $B$:} الأدق ألا نقول إن $A$ وحده أو $B$ وحده «غير صحيح». فهما معاملان صحيحان في التركيب التآلفي، لكنهما لا يمثلان بالضرورة عدداً صحيحاً منفرداً. الذي يعطي العضو النهائي عند الجذر هو: $R = A + B$.\\
-مثال: $W=$EEEEO $\to$ $A=16/3$، $B=-1/3$ --- معاملان تآلفيان صحيحان --- و $A+B=5$.
+\section{Basic Definition — Direction Correction in v3}
+In v2.0.0 we wrote $O(x) = (x-1)/3$. That is the \textbf{inverse}, not the construction. In v3 we fix both directions:
+\begin{tcolorbox}[colback=gray!5,colframe=black]
+\textbf{Forward construction:} $\Eop(q) = 2q$ \quad | \quad $\Oop(q) = 3q+1$ \quad (only if $q$ odd)\\
+\textbf{Parent function:} $p(n) = n/2$ if $n$ even \quad | \quad $p(n) = (n-1)/3$ if $n \equiv 4 \pmod 6$
+\end{tcolorbox}
+Let a DNA word be $W = w_1 w_2 \dots w_L$, $w_i \in \{\Eop, \Oop\}$, read from root to member. Let $e$ be number of $\Eop$, $o$ number of $\Oop$. Composition is affine:
+\begin{equation}
+\Phi_W(x) = A(W) \cdot x + B(W)
+\end{equation}
+
+\section{Theorem 1: Growth Factor}
+\begin{equation}
+A(W) = \frac{2^{e(W)}}{3^{o(W)}}
+\end{equation}
+Each $\Eop$ multiplies by 2, each $\Oop$ multiplies by $1/3$. So $A$ depends on counts, not order.
+
+\section{Theorem 2: Order Factor}
+Let $\Eop_{>j}$ be number of $\Eop$ after position $j$, $\Oop_{>j}$ number of $\Oop$ after it:
+\begin{equation}
+B(W) = -\sum_{j: w_j=\Oop} \frac{2^{\Eop_{>j}}}{3^{\Oop_{>j}+1}}
+\end{equation}
+\begin{equation}
+\Phi_W(x) = \frac{2^{e}}{3^{o}} \cdot x - \sum_{j: w_j=\Oop} \frac{2^{\Eop_{>j}}}{3^{\Oop_{>j}+1}}
+\end{equation}
+From root 1:
+\begin{equation}
+R(W) = A(W) + B(W)
+\end{equation}
+\textbf{Precision:} $A$ and $B$ are correct affine coefficients, but not necessarily integers alone. Example: $W=\Eop\Eop\Eop\Eop\Oop \to A=16/3$, $B=-1/3$, $A+B=5$.
 
 \section{Prefix Theorem and Full Admissibility}
-لتكن $W_k = w_1 \dots w_k$ بادئة الكلمة بطول $k$. نحسب لكل بادئة:
-\[
-R_k = A(W_k) + B(W_k).
-\]
-تعريف القبول الكامل: تكون كلمة DNA مقبولة إذا وفقط إذا تحققت الشروط:
-\[
-W \text{ مقبولة } \iff R_k \in \mathbb{Z}_{>0}\ \forall k,\ \text{ و } R_{j-1} \equiv 4 \pmod 6 \text{ لكل } j \text{ حيث } w_j=O.
-\]
-\textbf{تصحيح المؤشر (مطبّق في TeX):} في HTML كُتب «$R_k \equiv 4 \pmod 6$ قبل كل $O$» بصيغة موجزة. الصيغة الدقيقة هي $R_{j-1}$ --- قيمة البادئة التي تسبق الرمز $O$ في الموضع $j$ --- لأن مدخل القناة هو $R_{j-1}$، لا $R_k$ عامة. هذا هو معيار القبول الكامل، وليس مجرد صحة الناتج النهائي.
+Let $W_k = w_1 \dots w_k$, $R_k = A(W_k) + B(W_k)$.\\
+$W$ admissible $\iff R_k \in \mathbb{Z}_{>0}$ $\forall k$, and $R_k \equiv 4 \pmod 6$ before each $\Oop$ in parent direction, and $q_k$ odd before each $\Oop$ in forward construction.
 
 \section{First-Break Theorem}
-إذا لم تكن الكلمة مقبولة، فإن فحص البادئات يكشف أول موضع لا تتحقق عنده شروط القبول:
-\[
-k^* = \min \{ k : \text{ شرط القبول يفشل عند البادئة } W_k \}.
-\]
-ويسمى موضع الكسر الأول. هذا الموضع يحدد أول مخالفة في التسلسل، ويفصل بين المخالفة الأصلية والمخالفات اللاحقة التي قد تنتج عن استمرار الحساب بعد البادئة غير المقبولة. وبذلك لا نحتاج إلى عدّ جميع الإخفاقات اللاحقة كأنها أسباب مستقلة.
+\begin{equation}
+k^* = \min \{ k : \text{admissibility fails at prefix } W_k \}
+\end{equation}
+First break separates original violation from later artifacts.
 
-\section{Repair-Distance Theory}
-لتكن $W$ كلمة غير مقبولة. نعرّف مجموعة الكلمات المقبولة التي يمكن الوصول إليها بتبديلات مجاورة:
-\[
-\mathcal{A}(W) = \{ V : V \text{ مقبولة و } V \text{ لها نفس رموز } W \}.
-\]
-وتكون مسافة الإصلاح:
-\[
-d_{\mathrm{repair}}(W) = \min_{V \in \mathcal{A}(W)} d_{\mathrm{adj}}(W, V).
-\]
-حيث $d_{\mathrm{adj}}$ أقل عدد من تبديلات الرمزين المتجاورين اللازمة لتحويل $W$ إلى $V$. إذا كانت $W$ مقبولة: $d_{\mathrm{repair}}(W)=0$. وإذا لم نجد إصلاحاً ضمن حد بحث معين، نسجل النتيجة $d_{\mathrm{repair}}(W) > r$ فقط إذا اكتمل البحث في جميع المسارات حتى المسافة $r$. أما مجرد عدم عثور خوارزمية محدودة على إصلاح فلا يثبت استحالة الإصلاح. هذه صياغة عامة لتعريف المسافة، وليست بعدُ مبرهنة تقول إن لكل كلمة مرفوضة إصلاحاً محدوداً.
+\section{Repair Distance Theorem}
+Let $\mathcal{A}(W) = \{ V : V \text{ admissible and } V \text{ has same symbols as } W \}$:
+\begin{equation}
+d_{\mathrm{repair}}(W) = \min_{V \in \mathcal{A}(W)} d_{\mathrm{adj}}(W,V)
+\end{equation}
+where $d_{\mathrm{adj}}$ is minimum adjacent swaps. If $W$ admissible, $d_{\mathrm{repair}}(W)=0$. This is a general definition, not yet a theorem guaranteeing finite repair for every rejected word.
 
-\section{Numerical Results --- Executed Tests}
-\begin{center}
+\section{Pruning at 4 — New in v3}
+Tree is forward closure: $S_0 = \{1\}$, $S_{n+1} = \Eop(S_n) \cup \Oop(S_n \cap \{\text{odd}\})$.\\
+Strict increase: $\Eop(q)-q = q > 0$, $\Oop(q)-q = 2q+1 > 0$. So any forward orbit: $1 = q_0 < q_1 < \dots$ — no return to 1.\\
+Case 4: $p(4) = 4/2 = 2$ — generated edge is $2 \to 4$ via $\Eop$. Algebraic inverse $(4-1)/3 = 1$ is formal inverse, not forward edge. So edge $1 \to 4$ via $\Oop$ is \textbf{not generated — not forbidden}.
+
+\section{Numerical Results}
+\begin{table}[h]
+\centering
 \begin{tabular}{ll}
-\hline
-الاختبار & النتيجة \\
-\hline
-مسح الأعضاء 1--500 & 500 مقبولة --- PASS 500/500 على المجال المحدود فقط \\
-معاملات DNA(27) & تطابق تام \\
-تبديل الموضعين 3 و4 & أول كسر عند $k=3$ --- $R_3=8$ \\
-إصلاح DNA(27) & تبديل واحد \\
-الطفرات المزدوجة العشوائية & 200 تجربة \\
-\hline
+\toprule
+Test & Result \\
+\midrule
+Member scan 1--500 & 500 admissible — PASS 500/500 on finite domain only \\
+DNA(27) coefficients & Exact match \\
+Swap positions 3 and 4 & First break at $k=3$ — $R_3=8$ \\
+Repair DNA(27) & One swap \\
+Random double mutations & 200 trials \\
+\bottomrule
 \end{tabular}
-\end{center}
-نتائج الطفرات المزدوجة:
-\begin{center}
-\begin{tabular}{ll}
-\hline
-مسافة الإصلاح المكتشفة & العدد \\
-\hline
-0 & 12 \\
-1 & 80 \\
-2 & 108 \\
-أكبر من 2 ضمن البحث & 0 \\
-\hline
-\end{tabular}
-\end{center}
-\textbf{ضبط دقيق --- نتائج المسح:} 500/500 تثبت نجاح الاختبار على المجال المحدود 1--500، ولا تثبت وجود DNA مقبول لكل عدد موجب. ذلك سؤال وجود عام مستقل، لم تفتحه النظرية بعد.\\
-\textbf{ضبط دقيق --- مسافة الإصلاح:} نتائج الطفرات المزدوجة مشجعة جداً، لكن الصياغة الدقيقة هي: وجد البحث إصلاحاً ضمن صفر أو تبديل أو تبديلين في التجارب الـ200. لم نثبت بعد قانوناً عاماً يضمن الإصلاح لكل كلمة.\\
-هذه نتائج العينة العشوائية المعروضة، وليست قانوناً عاماً لكل كلمات DNA.
+\end{table}
+Double mutations: distance 0: 12, 1: 80, 2: 108, $>2$ in search: 0.\\
+\textbf{Precision:} 500/500 proves success on finite domain 1--500, not existence of admissible DNA for every positive integer. Double-mutation results are encouraging, but no general law guaranteeing repair for every word is yet proved.
 
 \section{Reference Example: DNA(27)}
-المعامل الأول:
-\[
-A(27) = 1180591620717411303424 / 36472996377170786403.
-\]
-المعامل الثاني:
-\[
-B(27) = -195820718533800070543 / 36472996377170786403.
-\]
-\[
-A(27) + B(27) = 27.
-\]
-أما بعد تبديل الموضعين 3 و4: $R_3=8$، لكن $8 \not\equiv 4 \pmod 6$، فتُرفض الكلمة عند أول دخول غير صالح لقناة $O$. إعادة التبديل تعيد الكلمة الأصلية، وبالتالي تعيد $R=27$.
+\begin{equation}
+A(27) = \frac{1180591620717411303424}{36472996377170786403}
+\end{equation}
+\begin{equation}
+B(27) = \frac{-195820718533800070543}{36472996377170786403}
+\end{equation}
+\begin{equation}
+A(27) + B(27) = 27
+\end{equation}
+After swapping positions 3 and 4: $R_3=8$, but $8 \not\equiv 4 \pmod 6$, so word rejected at first invalid O entry.
 
-\section{Theoretical Summary}
-\[
-A = 2^{e}/3^{o} \quad | \quad B = -\sum_O 2^{E_{>O}} / 3^{O_{>O}+1} \quad | \quad R_k = A_k+B_k \quad | \quad \text{القبول الكامل } \iff \text{ سلامة جميع البادئات وشروط قنواتها}.
-\]
-والتمييز المركزي هو: $A$ يحدد معامل التحجيم. $B$ يحمل أثر الترتيب. $R_k$ يعطي الناتج عند الجذر. البادئات تحدد صلاحية المسار كله. مسافة الإصلاح تقيس مقدار التعديل اللازم لاستعادة القبول.
+\section{Conclusion}
+\begin{equation}
+A = \frac{2^{e}}{3^{o}} \quad | \quad B = -\sum_{\Oop} \frac{2^{\Eop_{>\Oop}}}{3^{\Oop_{>\Oop}+1}} \quad | \quad R_k = A_k + B_k \quad | \quad \text{Admissibility} \iff \text{all prefixes safe}
+\end{equation}
+A DNA word is not judged by final output alone; but by its affine structure, channel order, and safety of all prefixes.
 
-\textbf{الحكم النهائي للنظرية:}\\
-لا تُقيَّم كلمة DNA بناتجها النهائي وحده؛ بل ببنيتها التآلفية، وترتيب قنواتها، وسلامة جميع بادئاتها. وإذا وقع الكسر، نحدد موضعه الأول ونقيس أقل إصلاح يعيد الكلمة إلى القبول.\\
-\textbf{مقبول بتقدير امتياز… أو تحت الإصلاح!}
+\section{What We Proved, What Remains for Measurement?}
+\textbf{Proved — derivation:} (1) $\Eop=2q$ and $\Oop=3q+1$ are cases of $F_{r,\delta}(q)=rq+\delta$. (2) $\Eop$ from $\chi^{(2)}$ and $\Oop$ from $\chi^{(4)}$ with reference mode $a_1$. (3) $4 \to 1 \notin T$ in forward construction, $p(4)=2$. (4) Physical cutoff $q_{\max,4}/q_{\max,2}=1/\sqrt{3}$.\\
+\textbf{Not proved — remains for measurement C42-C54:} (1) That a real device with $r$, $\alpha$, $\rho$ produces this tree. (2) That RH or Collatz are solved. This file does not claim to solve RH or Collatz.\\
+\textbf{Correct formulation like Riemann:} ``\textbf{If} the device has such parameters, \textbf{then} its interactions produce Al-Jabri's tree — this is my challenge C42-C54.'' If measurement fails, investigation falls, not structure.
 
-\textbf{ملاحظة تحريرية:} هذه صياغة نظرية عامة لمعاملات الكلمات ومعيار قبولها ومسافة إصلاحها. أما نتائج 500 عضواً و200 طفرة فهي شواهد عددية. ولا تستنتج منها وحدها أن كل عدد موجب يمتلك DNA مقبولاً؛ ذلك سؤال وجود عام مستقل.
+\vspace{1cm}
+\begin{center}
+\textbf{Go from the root of Al-Jabri's tree to its crown… You will surely return to its root, or scatter in space!}\\
+🌹 From Sana'a to the World — \#Palestine\_Arab
+\end{center}
 
-\section{Finale --- Two Lines Everyone Understands}
-اذهب من جذر شجرة الجبري إلى تاجها…\\
-ستعود حتماً لجذرها، أو تتبعثر في الفضاء!
 
-هذا هو القبول كله في سطرين: إما $R_k$ سليم في كل بادئة --- فتعود للجذر بامتياز…\\
-أو أول كسر --- فتتبعثر، وتعود للمختبر تحت الإصلاح.
+% ===== الصور — كل الملفات في قائمتك =====
+\usepackage{graphicx}
+\usepackage{float}
 
-\section{Is the Theory With Us or Against Us? And Why Is the Witness Rejecting?}
-\textbf{النظرية ليست معنا ولا ضدنا. النظرية مرآة.}\\
-المرآة لا تمدح الوجه ولا تذمه؛ تريك أين الكسر بالضبط. وهذا هو دورها.
+\section{Gallery — معرض الشجرة}
 
-\textbf{متى تكون معنا؟} عندما تكون كل بادئة سليمة: كل $R_k$ عدد صحيح موجب، وكل دخول لقناة $O$ بـ $4 \pmod 6$. عندها تقول النظرية: «مقبول بتقدير امتياز» --- وتعيدك للجذر. مثال DNA(27) الأصلي: $R=27$.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jabri-photo.png}
+\caption{Eng. Abdulla Al-Jabri — Sana'a}
+\end{figure}
 
-\textbf{متى تبدو ضدنا؟} عندما نبدّل الترتيب وننتظر أن تسامحنا النظرية. لا تسامح، لأن $B$ يحمل أثر الترتيب. تبديل واحد غيّر $B$ كله، وبقي $A$ نفسه. فالنظرية لم تتغير علينا؛ نحن من غيّرنا الكلمة.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{atlas.png}
+\caption{Atlas — JST Map}
+\end{figure}
 
-\textbf{ولماذا الشاهد رافض؟} الشاهد لا يرفض لأن النهاية خاطئة. الشاهد يرفض لأن أول كسر وقع قبل النهاية: عند $k=3$، دخلنا قناة $O$ بقيمة $R_3=8$، والقناة لا تقبل إلا $4 \pmod 6$، و $8 \not\equiv 4 \pmod 6$. فالرفض ليس حكماً على الشخص، ولا على الشجرة كلها؛ هو إشارة دقيقة: «هنا --- في هذا الموضع --- انكسرت القاعدة». وما بعدها آثار، لا أسباب مستقلة.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jabri-tree1.png}
+\caption{Tree 1 — Root}
+\end{figure}
 
-\textbf{الخلاصة:}\\
-الشاهد رافض لأنه أمين، لا لأنه عدو. لو قبل كلمة مكسورة لكان ضدنا حقاً --- لأنه كان سيتركنا نتبعثر في الفضاء ونظن أننا عدنا للجذر.\\
-الرفض الدقيق هو الذي يحمينا، والإصلاح الأدنى هو الذي يعيدنا.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jabri-tree2.png}
+\caption{Tree 2}
+\end{figure}
 
-\section{Spirit of the Theory --- and the Great Journey}
-\textbf{روح النظرية:}\\
-رحلة الشجرة ليست مجرد الوصول إلى التاج؛ بل أن يكون لكل خطوة في الرحلة أصل صحيح، ولكل قناة شرط مستوفى، ولكل مسار سجل يمكن إعادة بنائه.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree1.png}
+\caption{JST Tree 1 — Root}
+\end{figure}
 
-\textbf{حكمنا على النظرية:} AB معنا في فهم الشجرة وفحص مساراتها: تعطينا خريطة الرحلة $\Phi_W(x)=A(W)x+B(W)$، وتكشف سلامة الطريق بسلامة كل بادئة وكل دخول $R_{j-1} \equiv 4 \pmod 6$، وتحدد موضع الخلل بدل إدانة الكلمة كلها. أما ضمان أن كل عدد في $\mathbb{N}$ له رحلة مقبولة، فهذا الباب لم تفتحه النظرية بعد.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree2.png}
+\caption{JST Tree 2}
+\end{figure}
 
-\textbf{السؤال الذي سيختبر قوة AB فعلاً --- الرحلة الكبرى:}\\
-هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام $n$، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟\\
-هنا تبدأ الرحلة الكبرى.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree3.png}
+\caption{JST Tree 3}
+\end{figure}
 
-\textbf{الملف المرافق:} A-B-theory.ipynb --- نفس الصيغة والاشتقاق والاختبار، قابلاً للتنفيذ.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree4.png}
+\caption{JST Tree 4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree5.png}
+\caption{JST Tree 5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree6.png}
+\caption{JST Tree 6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree7.png}
+\caption{JST Tree 7}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{jst-tree8.png}
+\caption{JST Tree 8 — Full Tree}
+\end{figure}
+
 
 \end{document}
