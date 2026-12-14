@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JST-SAMPLE | النموذج الفيزيائي لشجرة الجبري</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#2b3b55;--txt:#edf3ff;--muted:#aab8ce;--cyan:#67d7e8;--gold:#f3c969;--green:#80d6a5;--red:#ff8d8d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+main{max-width:1120px;margin:auto;padding:24px 16px 60px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 6px;color:var(--cyan)}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px;color:var(--gold)}
+p{margin:7px 0;color:var(--muted)}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;background:#0b1423;color:var(--txt);border:1px solid #3a4c68;border-radius:9px;padding:10px;font:inherit}
+button{background:#176477;color:white;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+button.secondary{background:#34445d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.kpi b{display:block;font-size:22px;color:var(--cyan);direction:ltr;text-align:right}
+.kpi span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px;text-align:right}
+th{color:var(--gold);font-weight:bold}
+.math{direction:ltr;text-align:center;background:#0a1422;border:1px solid var(--line);padding:12px;border-radius:10px;font-family:Consolas,monospace;overflow-wrap:anywhere;margin:10px 0;color:#d9f7ff}
+.note{border-right:4px solid var(--gold);padding:9px 12px;background:#182337;border-radius:8px;color:#e6edf8}
+.good{color:var(--green)} .warn{color:var(--gold)} .bad{color:var(--red)}
+svg{width:100%;height:auto;background:#0a1422;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;color:var(--muted);font-size:13px}
+code{color:#b9edff}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="muted">Jabri Structural Tree · JST Physical Model</div>
+  <h1>JST-SAMPLE — النموذج الفيزيائي لشجرة الجبري</h1>
+  <p>عينة محاكاة بصرية قابلة لتغيير المعاملات واختبار التفرع والكفاءة والعدّ عند الكواشف.</p>
+</header>
+
+<section class="card">
+  <h2>1. سؤال النموذج</h2>
+  <p>هل يمكن تمثيل انتقال عقدة الشجرة إلى قنواتها الأبناء في شبكة ضوئية، ثم قياس توزيع أحداث الكشف وفواقد المسارات ومقارنتها بما تتنبأ به بنية الشجرة؟</p>
+  <div class="note">هذا نموذج فيزيائي/عددي مقترح للاختبار. لا يعرض قياسات مختبرية فعلية، ولا يثبت أن الطبيعة تحقق قانون الشجرة. طوبولوجيا القنوات مأخوذة من قاعدة الشجرة، أما معاملات المقسّم والفقد فهي معاملات تجريبية قابلة للمعايرة.</div>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>2. إعداد العينة</h2>
+    <label for="root">العقدة الداخلة n</label>
+    <input id="root" type="number" min="1" step="1" value="16">
+    <label for="photons">عدد الفوتونات/التجارب N₀</label>
+    <input id="photons" type="number" min="1" step="1" value="100000">
+    <label for="p">احتمال التوجيه إلى القناة الأولى p</label>
+    <input id="p" type="number" min="0" max="1" step="0.01" value="0.5">
+    <label for="eta">كفاءة المسار لكل مرحلة η</label>
+    <input id="eta" type="number" min="0" max="1" step="0.01" value="0.92">
+    <label for="depth">عدد المراحل D</label>
+    <input id="depth" type="number" min="1" max="8" step="1" value="1">
+    <button onclick="runModel()">تشغيل العينة</button>
+    <button class="secondary" onclick="resetModel()">إعادة الضبط</button>
+    <p class="muted">تفسير p: حصة القدرة/احتمال الكشف الموجّه إلى قناة الابن الأول قبل الفقد. لا يُفترض أن p=1/2 قانون طبيعي.</p>
+  </div>
+  <div class="card">
+    <h2>3. قاعدة التفرع الرياضية</h2>
+    <div class="math">P_cut(n) = {2n} ∪ {(n−1)/3 if n ≡ 4 (mod 6)}</div>
+    <p>مع الاستثناء البنيوي <code>P_cut(4)={8}</code> لإزالة الحافة إلى 1 في الشجرة المقطوعة.</p>
+    <div class="math">16 → {32, 5}</div>
+    <p>في هذه العينة، العقدة 16 تفتح قناتين: الابن 32 والابن 5. إذا لم يتحقق شرط التفرع، يوجد ابن واحد فقط وفق القاعدة.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. مخطط القنوات</h2>
+  <svg id="treeSvg" viewBox="0 0 760 230" role="img" aria-label="رسم تخطيطي لقنوات التفرع">
+    <line x1="380" y1="45" x2="220" y2="155" stroke="#67d7e8" stroke-width="3"/>
+    <line x1="380" y1="45" x2="540" y2="155" stroke="#f3c969" stroke-width="3"/>
+    <circle cx="380" cy="42" r="27" fill="#176477" stroke="#67d7e8" stroke-width="2"/>
+    <circle cx="220" cy="158" r="25" fill="#203b55" stroke="#67d7e8" stroke-width="2"/>
+    <circle cx="540" cy="158" r="25" fill="#493c22" stroke="#f3c969" stroke-width="2"/>
+    <g fill="#edf3ff" font-size="17" text-anchor="middle"><text x="380" y="48">16</text><text x="220" y="164">32</text><text x="540" y="164">5</text></g>
+    <g fill="#aab8ce" font-size="13" text-anchor="middle"><text x="280" y="90">قناة 1</text><text x="480" y="90">قناة 2</text></g>
+  </svg>
+  <p id="topologyText" class="muted">الطوبولوجيا المعروضة تتحدث وفق العقدة المدخلة.</p>
+</section>
+
+<section class="card">
+  <h2>5. المعادلة الضوئية</h2>
+  <p>للمقسّم ثنائي المدخل/المخرج المثالي، يمكن تمثيل اقتران القناتين بمصفوفة وحدوية. عند إدخال فوتون في أحد المدخلين تكون سعة الخرجين:</p>
+  <div class="math">U = [ √p      i√(1−p) ; i√(1−p)      √p ]</div>
+  <p>ولمدخل أحادي في المنفذ الأول:</p>
+  <div class="math">|ψ_out⟩ = √p |a⟩ + i√(1−p) |b⟩</div>
+  <p>وبالتالي:</p>
+  <div class="math">P(a)=p ,   P(b)=1−p ,   P(a)+P(b)=1</div>
+  <div class="note">الفوتون لا يتضاعف إلى فوتونين؛ إنه ينتشر في تراكب مسارين. أما العدّ المتراكم في الكواشف فيأتي من تكرار التجربة أو من نبضات/أزواج مستقلة. لا يجوز تفسير التفرع على أنه استنساخ للفوتون.</div>
+</section>
+
+<section class="card">
+  <h2>6. نتائج العينة</h2>
+  <div class="kpis">
+    <div class="kpi"><span>العقدة الداخلة</span><b id="outRoot">16</b></div>
+    <div class="kpi"><span>عدد القنوات</span><b id="outBranches">2</b></div>
+    <div class="kpi"><span>الإجمالي المتوقع قبل الفقد</span><b id="outBefore">100,000</b></div>
+    <div class="kpi"><span>الإجمالي المتوقع بعد الفقد</span><b id="outAfter">92,000</b></div>
+  </div>
+  <table>
+    <thead><tr><th>القناة</th><th>العقدة الابنة</th><th>الاحتمال</th><th>العدّ المتوقع قبل الفقد</th><th>العدّ المتوقع بعد الفقد</th></tr></thead>
+    <tbody id="resultRows"><tr><td>1</td><td>32</td><td>0.5000</td><td>50,000</td><td>46,000</td></tr><tr><td>2</td><td>5</td><td>0.5000</td><td>50,000</td><td>46,000</td></tr></tbody>
+  </table>
+  <p id="balance" class="good">ميزان الاحتمال محفوظ قبل الفقد؛ والفقد الكلي محسوب منفصلاً.</p>
+</section>
+
+<section class="card">
+  <h2>7. التوسع إلى عدة مراحل</h2>
+  <p>يُطبّق النموذج قاعدة الأبناء على كل عقدة في الجبهة الحالية، مع منع تكرار العقدة داخل الجبهة. ويعرض عدد العقد النظرية وعدد الأحداث المتوقع بعد كفاءة مراحل متساوية.</p>
+  <div class="kpis">
+    <div class="kpi"><span>عدد العقد في الجبهة الأخيرة</span><b id="frontierCount">2</b></div>
+    <div class="kpi"><span>مجموع العقد المتميزة</span><b id="allCount">3</b></div>
+    <div class="kpi"><span>كفاءة D مراحل ηᴰ</span><b id="effD">0.9200</b></div>
+    <div class="kpi"><span>الأحداث المتوقعة عند العمق D</span><b id="countsD">92,000</b></div>
+  </div>
+  <table>
+    <thead><tr><th>العمق d</th><th>عدد العقد في الجبهة |Lᵈ|</th><th>العقد المتميزة تراكمياً</th><th>الأحداث المتوقعة الكلية N₀ηᵈ</th></tr></thead>
+    <tbody id="layerRows"><tr><td>0</td><td>1</td><td>1</td><td>100,000</td></tr><tr><td>1</td><td>2</td><td>3</td><td>92,000</td></tr></tbody>
+  </table>
+  <p class="muted">تُحسب أعداد العقد من قاعدة JST على نحو حتمي. أما N₀ηᵈ فهو نموذج كفاءة متجانسة مفترض؛ عند اختلاف الفقد بين المسارات يجب حساب كل مسار بمعامل كفاءته الخاص.</p>
+</section>
+
+<section class="card">
+  <h2>8. ما الذي يمكن فحصه بالعينة؟</h2>
+  <ol>
+    <li>مطابقة عدد المخارج الفعلية لعدد الأبناء الذي تحدده قاعدة الشجرة.</li>
+    <li>قياس احتمال/قدرة كل قناة ومعايرة p بدلاً من افتراض تساوي القناتين.</li>
+    <li>قياس كفاءة كل مسار على حدة، ومقارنة مجموع العدّ المصحح مع عدد التجارب.</li>
+    <li>اختبار تكرارية النتائج عبر تغيير N₀ وp وη وعمق الشبكة.</li>
+    <li>اختبار التداخل فقط عندما تُعاد القنوات إلى مخرج مشترك مع ضبط فرق الطور؛ لا يوجد تداخل قابل للقياس لمجرد وجود مسارين منفصلين.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>9. سجل الادعاءات وحدود النموذج</h2>
+  <table>
+    <thead><tr><th>البند</th><th>الحالة في هذه العينة</th></tr></thead>
+    <tbody>
+      <tr><td>قاعدة تحديد الأبناء</td><td class="good">تعريف رياضي مدخل للنموذج</td></tr>
+      <tr><td>توزيع السعة √p و√(1−p)</td><td>تمثيل مقسّم ضوئي مثالي؛ p معامل قابل للقياس</td></tr>
+      <tr><td>حفظ مجموع الاحتمالات</td><td class="good">نتيجة رياضية من تطبيع الحالة قبل الفقد</td></tr>
+      <tr><td>قانون الفقد ηᴰ</td><td class="warn">مشروط بكفاءة متجانسة مستقلة لكل مرحلة</td></tr>
+      <tr><td>تساوي العدّ بين الأبناء</td><td class="warn">ليس نتيجة عامة؛ يحدث فقط عند p=1/2 ومع تماثل الفقد</td></tr>
+      <tr><td>مطابقة الطبيعة لشجرة الجبري</td><td class="bad">غير مثبتة؛ تحتاج جهازاً وقياسات مستقلة</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>10. بروتوكول اختبار مختبري مقترح</h2>
+  <p>مصدر فوتونات مفردة أو أزواج فوتونية، مقسّم/مقارن موجي قابل للمعايرة، مسارات موجّهة تمثل قنوات الأبناء، وكواشف أحادية الفوتون أو قياس تزامن بحسب تصميم المصدر. تُسجّل أعداد النبضات، ومعدلات الكشف، والتزامنات، والفقد الخلفي، وكفاءة كل كاشف ومسار.</p>
+  <p class="note">لا تُسجّل نتائج مختبرية في هذا الملف. الحقول والحسابات هنا عينة محاكاة أولية لتحديد ما ينبغي قياسه، وليست بديلاً عن القياس.</p>
+</section>
+
+<footer>
+  <strong>JST-SAMPLE-AR</strong> · نموذج فيزيائي أولي قابل للفحص والتطوير.<br>
+  الحسابات في الصفحة تعمل محلياً داخل المتصفح ولا ترسل بيانات إلى خادم.
+</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = x => Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+function children(n){
+  n = Number(n);
+  if(!Number.isInteger(n)||n<1) return [];
+  if(n===4) return [8];
+  const out=[2*n];
+  if(n%6===4) out.push((n-1)/3);
+  return out;
+}
+function renderTopology(n, kids){
+  const svg=$('treeSvg');
+  const has2=kids.length===2;
+  const x2=has2?540:380;
+  let lines=`<line x1="380" y1="55" x2="${has2?220:380}" y2="155" stroke="#67d7e8" stroke-width="3"/>`;
+  if(has2) lines+=`<line x1="380" y1="55" x2="540" y2="155" stroke="#f3c969" stroke-width="3"/>`;
+  lines+=`<circle cx="380" cy="42" r="27" fill="#176477" stroke="#67d7e8" stroke-width="2"/><circle cx="${has2?220:380}" cy="158" r="25" fill="#203b55" stroke="#67d7e8" stroke-width="2"/>`;
+  if(has2) lines+=`<circle cx="540" cy="158" r="25" fill="#493c22" stroke="#f3c969" stroke-width="2"/>`;
+  lines+=`<g fill="#edf3ff" font-size="17" text-anchor="middle"><text x="380" y="48">${n}</text><text x="${has2?220:380}" y="164">${kids[0]}</text>`;
+  if(has2) lines+=`<text x="540" y="164">${kids[1]}</text>`;
+  lines+=`</g><g fill="#aab8ce" font-size="13" text-anchor="middle"><text x="${has2?280:380}" y="100">قناة 1</text>`;
+  if(has2) lines+=`<text x="480" y="100">قناة 2</text>`;
+  lines+='</g>';
+  svg.innerHTML=lines;
+}
+function runModel(){
+  const n=Number($('root').value), N=Number($('photons').value), p=Number($('p').value), eta=Number($('eta').value), D=Number($('depth').value);
+  if(!Number.isInteger(n)||n<1||!Number.isFinite(N)||N<1||!Number.isInteger(N)||p<0||p>1||eta<0||eta>1||!Number.isInteger(D)||D<1||D>8){alert('تحقق من المدخلات: n وN أعداد صحيحة موجبة، وp وη بين 0 و1، والعمق من 1 إلى 8.');return;}
+  const kids=children(n), probs=kids.length===1?[1]:[p,1-p];
+  renderTopology(n,kids);
+  $('topologyText').textContent=`العقدة ${n} لها ${kids.length} قناة/قنوات وفق قاعدة P_cut: ${kids.join(' ، ')}.`;
+  $('outRoot').textContent=n; $('outBranches').textContent=kids.length;
+  $('outBefore').textContent=fmt(N); $('outAfter').textContent=fmt(N*eta);
+  $('resultRows').innerHTML=kids.map((k,i)=>`<tr><td>${i+1}</td><td>${k}</td><td>${probs[i].toFixed(4)}</td><td>${fmt(N*probs[i])}</td><td>${fmt(N*probs[i]*eta)}</td></tr>`).join('');
+  $('balance').textContent=kids.length===1?'قناة واحدة: احتمالها 1. مجموع الاحتمالات محفوظ قبل الفقد.':`مجموع احتمالي القناتين = ${(probs[0]+probs[1]).toFixed(4)}. مجموع العدّ المتوقع بعد الفقد = ${fmt(N*eta)}.`;
+  let frontier=[n], seen=new Set([n]), rows=[{d:0,front:1,total:1,counts:N}], allCount=1;
+  for(let d=1;d<=D;d++){
+    const next=[];
+    for(const x of frontier) for(const y of children(x)) if(!seen.has(y)){seen.add(y);next.push(y);}
+    frontier=next; allCount=seen.size;
+    rows.push({d,front:frontier.length,total:allCount,counts:N*Math.pow(eta,d)});
+    if(frontier.length===0) break;
+  }
+  const eff=Math.pow(eta,D);
+  $('frontierCount').textContent=frontier.length;
+  $('allCount').textContent=allCount;
+  $('effD').textContent=eff.toFixed(4);
+  $('countsD').textContent=fmt(N*eff);
+  $('layerRows').innerHTML=rows.map(r=>`<tr><td>${r.d}</td><td>${r.front}</td><td>${r.total}</td><td>${fmt(r.counts)}</td></tr>`).join('');
+}
+function resetModel(){
+  $('root').value=16;$('photons').value=100000;$('p').value=.5;$('eta').value=.92;$('depth').value=1;runModel();
+}
+runModel();
+</script>
+</body>
+</html>
