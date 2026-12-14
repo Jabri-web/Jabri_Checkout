@@ -1,135 +1,229 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage{polyglossia}
-\setdefaultlanguage{english}
-\setotherlanguage[numerals=maghrib]{arabic}
-\newfontfamily\arabicfont[Script=Arabic]{Amiri}
-\newfontfamily\englishfont{Latin Modern Roman}
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{geometry}
-\usepackage{xcolor}
-\usepackage{listings}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
 \geometry{margin=2.2cm}
-\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small What-Story AB --- JST-17 Unified}
-\fancyhead[R]{\small V9.4.1}
-\fancyfoot[C]{\small \textcopyright\ Eng.\ Abdulla Mohammed Nasser Al-Jabri --- Sana'a, Yemen --- From Sanaa to the World --- what-story-en.tex}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\definecolor{lightgray}{RGB}{244,244,244}
-\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single, backgroundcolor=\color{lightgray}, language=Python, showstringspaces=false}
+\fancyhead[L]{\small Al-Jabri Tree Journey AB}
+\fancyhead[R]{\small JST-17 AB · Tree v9.9.1}
+\fancyfoot[C]{\thepage}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{\textbf{Al-Jabri Tree Journey AB}\\[4pt]
+\large JST-17 AB · Tree v9.9.1\\[6pt]
+\normalsize A Structural-Algebraic Theory of the Inverse Tree}
+\author{Eng. Abdulla Al-Jabri\\[2pt]
+\small Independent Researcher — Sana'a, Republic of Yemen\\
+\small ORCID: 0009-0003-3319-3822\\
+\small \texttt{jabri62018@gmail.com}}
+\date{14 December 2026 (Monday)}
+
 \begin{document}
-\begin{center}
-{\Large\bfseries The Journey of Al-Jabri Tree AB}\\[2mm]
-{\large JST-17 Unified --- The Whole Story in One File}\\[2mm]
-{\small JST --- Jabri Structural Theory $\cdot$ V9.4.1 (مصحح وموحّد) $\cdot$ 10 December 2026}
-\end{center}
-\noindent\textbf{المؤلف:} م. عبدالله محمد ناصر الجبري | \textenglish{Eng. Abdulla Mohammed Nasser Al-Jabri}\\
-\textbf{المبدأ:} الحساب شيء، والتفسير شيء آخر، والبرهان شيء ثالث.\\
-\textbf{ملاحظة النسخة الورقية:} المحاكاة التفاعلية (§9) تعيش في ملف HTML فقط. هذه النسخة الورقية توثّق التعاريف والبراهين وسجل الحالة، وتُحيل إلى HTML للتشغيل التفاعلي.
+\maketitle
 
-\section{رحلة AB --- التعريف}
-كلمة DNA: $W = w_1 \dots w_L$، $w_i \in \{E,O\}$، تُقرأ من الجذر إلى العضو:
+\begin{abstract}
+\noindent
+We present the \textbf{AB} theory for analysing the inverse tree of the Collatz map. A journey from root to node is read as a DNA word over the alphabet $\{E,O\}$, with $E(x)=2x$ and $O(x)=(x-1)/3$. We derive the affine composition coefficients $A(W)$ and $B(W)$, state the full prefix-acceptance conditions, and define the first break and the repair distance. The final status table is presented honestly: what is proved, what remains conditional, and what is an open conjecture. We do not claim a proof of the Collatz conjecture, nor tree completeness.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Definition}
+
+\begin{definition}[DNA word]
+Let $W = w_1 w_2 \cdots w_L$, with $w_i \in \{E, O\}$. The word is read from root to node through the two channels:
 \[
-E(x) = 2x, \qquad O(x) = (x-1)/3.
+E(x) = 2x, \qquad O(x) = \frac{x-1}{3}.
 \]
-قناة $O$ مقبولة فقط إذا كان $x \in \mathbb{Z}_{>0}$ و $x \equiv 4 \pmod 6$.
+\end{definition}
+
+\begin{definition}[Acceptance of channel $O$]
+Channel $O$ is accepted at $x$ if and only if $x \in \mathbb{Z}_{>0}$ and $x \equiv 4 \pmod 6$.
+\end{definition}
+
+\begin{definition}[Affine composition]
+For each word $W$, the composition is defined as:
 \[
-\Phi_W(x) = A(W)\cdot x + B(W).
+\Phi_W(x) = A(W)\,x + B(W).
 \]
+\end{definition}
 
-\section{A --- معامل النمو}
+\section{The growth coefficient $A$}
+
+\begin{theorem}[Formula for $A$]
+For a word $W$ with $e$ copies of $E$ and $o$ copies of $O$:
 \[
-A(W) = 2^{e} / 3^{o}
+A(W) = \frac{2^{e}}{3^{o}}.
 \]
---- يعتمد على عدد القنوات، لا على ترتيبها.
+$A$ depends on the channel counts, not on their order.
+\end{theorem}
 
-\section{B --- معامل الترتيب}
+\begin{proof}
+Each $E$ channel multiplies by $2$; each $O$ channel divides by $3$ (after subtracting $1$, which is handled by $B$). Since multiplication and division commute on the coefficient of $x$, $A$ is independent of order. \qedhere
+\end{proof}
+
+\section{The order coefficient $B$}
+
+\begin{theorem}[Formula for $B$]
+For a word $W$:
 \[
-B(W) = -\sum_{j:\, w_j=O} 2^{E_{>j}} / 3^{O_{>j}+1}, \qquad R(W) = A(W) + B(W).
+B(W) = -\sum_{\substack{j=1 \\ w_j = O}}^{L} \frac{2^{E_{>j}}}{3^{O_{>j}+1}},
 \]
-\textbf{ضبط دقيق:} $A$ وحده أو $B$ وحده لا يمثلان بالضرورة عدداً صحيحاً منفرداً. الذي يعطي العضو النهائي هو $R = A+B$. مثال EEEEO $\to$ $A=16/3$، $B=-1/3$، $A+B=5$.
+where $E_{>j}$ and $O_{>j}$ are the numbers of $E$ and $O$ channels, respectively, in positions after $j$.
+\end{theorem}
 
-\section{القبول الكامل --- البادئات (تصحيح المؤشر)}
-إذا كانت البادئة تنتهي عند $R_k$، فإن مدخل القناة التالية هو $R_k$. إذا كان الرمز التالي $O$، فالشرط: $R_k \equiv 4 \pmod 6$. وبصيغة عامة، إذا كان $w_j = O$، فالشرط: $R_{j-1} \equiv 4 \pmod 6$.
+\begin{proof}
+Induct on word length. An $E$ channel doubles both $A$ and $B$. An $O$ channel maps $\Phi_W(x) = Ax+B$ to:
 \[
-W \text{ مقبولة } \iff R_k \in \mathbb{Z}_{>0}\ \forall k,\ \text{ و } R_{j-1} \equiv 4 \pmod 6 \text{ لكل } j \text{ حيث } w_j=O.
+\Phi_{WO}(x) = \frac{\Phi_W(x)-1}{3} = \frac{A}{3}x + \frac{B-1}{3}.
 \]
+Summing these contributions yields the formula. \qedhere
+\end{proof}
 
-\section{أول كسر}
+\begin{remark}[Precision]
+$A, B \in \mathbb{Q}$ — rational coefficients, not necessarily integers. The value $R(W) := A(W)+B(W)$ is a positive integer when the word is accepted and starts from root $1$. Example $EEEEO$:
 \[
-k^* = \min \{ k : \text{ شرط القبول يفشل عند البادئة } W_k \}.
+A = \frac{16}{3}, \quad B = -\frac{1}{3}, \quad A+B = 5.
 \]
-مثال DNA(27) بعد تبديل 3-4: أول كسر عند $k=3$، $R_3=8$، و $8 \not\equiv 4 \pmod 6$.
+\end{remark}
 
-\section{مسافة الإصلاح}
+\section{Full acceptance — prefixes}
+
+\begin{definition}[Prefix value]
+For a word $W$, define $R_k := A(W_k)+B(W_k)$ where $W_k$ is the prefix of length $k$.
+\end{definition}
+
+\begin{theorem}[Acceptance condition]
+$W$ is accepted if and only if:
+\begin{enumerate}[label=(\roman*)]
+  \item $R_k \in \mathbb{Z}_{>0}$ for all $k \in \{1,\dots,L\}$.
+  \item For every $j$ with $w_j = O$: $\;R_{j-1} \equiv 4 \pmod 6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Checking only $R_L$ is insufficient. Condition (ii) requires that every entry into an $O$ channel satisfies the alphabet condition at that specific moment.
+\end{remark}
+
+\section{First break}
+
+\begin{definition}[First break]
 \[
-d_{\mathrm{repair}}(W) = \min_{V \in \mathcal{A}(W)} d_{\mathrm{adj}}(W, V).
+k^{*}(W) = \min\{k \in \{1,\dots,L\} : \text{acceptance fails at } W_k\}.
 \]
-\textbf{ضبط دقيق:} وُجد إصلاح ضمن 0 أو 1 أو 2 في التجارب الـ200 (0: 12، 1: 80، 2: 108). لم يُثبت بعد قانون عام يضمن الإصلاح لكل كلمة.
+\end{definition}
 
-\section{نتائج عددية --- ضبط دقيق}
-\textbf{مسح 1--500:} PASS 500/500 على المجال المحدود فقط --- لا يثبت وجود DNA مقبول لكل عدد موجب.\\
-\textbf{مثال مرجعي:} $A(27)=1180591620717411303424 / 36472996377170786403$، $B(27)=-195820718533800070543 / 36472996377170786403$، $A+B=27$.
+\begin{remark}
+If no such $k^{*}$ exists, the word is accepted. The first break is the first position where prefix conditions collapse — we do not judge the word as a whole only.
+\end{remark}
 
-\section{JST-17 --- سجل الحالة النهائي}
-\begin{center}
-\begin{tabular}{lll}
-\hline
-البند & الحالة & الحكم \\
-\hline
-تعريف $P_{\mathrm{full}}$ & PROVED & معكوس دقيق لـ $T$ \\
-منع إعادة إدراج الجذر بـ \texttt{seen} & PROVED & الحافة باقية في $P_{\mathrm{full}}(4)=\{8,1\}$ \\
-M1 --- توصيف السوابق & PROVED & PROVED \\
-M2 --- حد التفرع $|L_d| \le 2^d$ & PROVED & PROVED \\
-\textbf{M3 --- رتابة $|L_d|$} & \textbf{CONDITIONAL} & \textbf{الحقن $u \mapsto 2u$ وحده لا يكفي؛ يلزم $2u \notin \cup_{j\le d} L_j$} \\
-M4 --- $h(v)=d$ على $L_d$ & PROVED & PROVED \\
-Lemma 2 --- التكافؤ الأمامي والعكسي & PROVED & للواصلين إلى 1 \\
-مبرهنة الفصل & PROVED & تكافؤ، لا تثبت أي طرف \\
-JST-22-A / 23/24 / 25-A & NUMERICAL & ضمن النطاق المختبر \\
-JST-35/36/37 --- سلامة الرسم & NUMERICAL & شهادة شجرة حتى D=16 \\
-النموذج الفيزيائي v5 & THEORETICAL & قابل للاختبار، بلا قياسات \\
-وصول كل $n \in \mathbb{N}^+$ إلى 1 & OPEN & حدسية كولاتز \\
-$\bigcup L_d = \mathbb{N}^+$ & OPEN & اكتمال الشجرة \\
-\hline
+\section{Repair distance}
+
+\begin{definition}[Repair distance]
+\[
+d_{\mathrm{repair}}(W) = \min_{V \in \mathcal{A}(W)} d_{\mathrm{adj}}(W, V),
+\]
+where:
+\begin{itemize}
+  \item $\mathcal{A}(W)$: the set of accepted words (satisfying §4) of the same length as $W$.
+  \item $d_{\mathrm{adj}}$: Hamming distance on symbols — the number of positions where the two words differ.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Experimental scope]
+On $200$ words, lengths $1$ to $8$, integers $1$ to $500$:
+\[
+d_{\mathrm{repair}} = 0\ (12), \quad 1\ (80), \quad 2\ (108).
+\]
+\textbf{No general law} is proved guaranteeing $d_{\mathrm{repair}}(W) \le 2$ for every word. The figures above are descriptive of the tested range only.
+\end{remark}
+
+\section{Final status table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{4.5cm}p{1.8cm}p{4.5cm}p{1.5cm}@{}}
+\toprule
+\textbf{Item} & \textbf{Status} & \textbf{Verdict} & \textbf{Ref.} \\
+\midrule
+Definition of $P_{\mathrm{full}}$ & proved & exact inverse of $T$ & §8a \\
+Preventing root re-insertion via \texttt{seen} & proved & edge preserved in $P_{\mathrm{full}}(4)=\{8,1\}$ & §8a \\
+M1 — preimage characterization & proved & — & §8a \\
+M2 — branching bound $|L_d| \le 2^d$ & proved & — & §8b \\
+M3 — monotonicity of $|L_d|$ & \textbf{conditional} & missing step declared & §8c \\
+M4 — $h(v)=d$ on $L_d$ & proved & structural induction & §8d \\
+Lemma 2 — forward/backward equivalence & proved & for those reaching 1, both directions & §8e \\
+Separation theorem & proved & equivalence, proves neither side & §8f \\
+JST-22-A / 23 / 24 / 25-A & numerical & within tested range & — \\
+JST-35 / 36 / 37 & numerical & tree certificate up to $D=16$ & — \\
+Physical model v5 & theoretical & testable, no measurements & — \\
+\midrule
+Reachability of every $n \in \mathbb{N}^{+}$ & \textbf{open} & Collatz conjecture & — \\
+$\bigcup_d L_d = \mathbb{N}^{+}$ & \textbf{open} & tree completeness & — \\
+\bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-\section{ملخصات اشتقاق براهين JST-17}
-\textbf{M1:} القناة الزوجية تعطي سلفاً واحداً $2n$، والفردية تضيف سلفاً بالضبط عندما $n \equiv 4 \pmod 6$.\\
-\textbf{M2:} لكل عقدة ابنان على الأكثر، فإن عدد عقد الطبقة لا يتجاوز $2^d$.\\
-\textbf{M3 --- CONDITIONAL:} الحقن $u \mapsto 2u$ يحفظ التميّز، لكنه لا يثبت وحده أن $2u$ في $L_{d+1}$ وليس في طبقة أسبق. الرتابة تثبت فقط إذا أُثبت: لكل $u \in L_d$، $2u \notin \cup_{j\le d} L_j$. هذه الخطوة مفقودة.\\
-\textbf{M4:} الطبقات معرّفة بالوصول الأول، فإن $h(v)=d$ على $L_d$.\\
-\textbf{Lemma 2:} التحويل الأمامي دالة وحيدة؛ وكل مسار عكسي صحيح يقابله مسار أمامي بالعكس --- للواصلين إلى 1.\\
-\textbf{مبرهنة الفصل:} اكتمال اتحاد الطبقات مكافئ لوصول كل عدد أمامياً إلى 1. تكافؤ --- لا تثبت أي طرف.
+\begin{tcolorbox}[colback=yellow!10,colframe=orange!70!black,title=Essential warning]
+Success of the tests on $27$, $84$, $160$, or $500$ \textbf{does not mean} tree completeness. Tree completeness is an open conjecture. The tests check internal consistency of AB theory on specific cases; they do not prove the general conjecture.
+\end{tcolorbox}
 
-\section{الدورة --- ليست حافة محذوفة، ولا شجرة ناقصة}
-الكود يعرض السوابق الكاملة: $P_{\mathrm{full}}(4) = \{8, 1\}$. بناء الطبقات بـ \texttt{seen} يمنع إدراج الجذر مرة أخرى. فصل بين وظيفتين: (1) عرض القواعد العكسية الكاملة بما فيها الدورة، (2) بناء طبقات الشجرة دون تكرار العقدة.
+\section{Proof summaries}
 
-\section{الشجرة --- صعوداً وهبوطاً (تفاعلي في HTML)}
-الرسم المحدود افتراضياً D=8. مسار 27 طوله 111 --- شهادة حسابية، والرسم المحدود لا يحتويه كاملاً. «لم يظهر ضمن العمق المحدد» $\neq$ «لم يوجد في الشجرة».\\
-الشهادات الثلاث: (1) هبوط $T$: كل خطوة $T(y_i)=y_{i+1}$. (2) صعود $P_{\mathrm{full}}$: كل خطوة $y_{i+1} \in P_{\mathrm{full}}(y_i)$ بما فيها الدورة. (3) AB: كلمة DNA من الصعود، وحساب $A$ و $B$ لكل بادئة، ومقارنة $R_{\mathrm{direct}} = A+B$.
+\subsection*{§8a — M1: preimage characterization}
+From the definition of preimages, the even channel yields one preimage $2n$, and the odd channel adds a preimage exactly when $n \equiv 4 \pmod 6$:
+\[
+P_{\mathrm{full}}(n) = \{2n\} \cup \begin{cases} \left\{\tfrac{n-1}{3}\right\} & n \equiv 4 \pmod 6, \\ \varnothing & \text{otherwise}. \end{cases}
+\]
 
-\section{روح النظرية --- والرحلة الكبرى}
-رحلة الشجرة ليست مجرد الوصول إلى التاج؛ بل أن يكون لكل خطوة أصل صحيح، ولكل قناة شرط مستوفى، ولكل مسار سجل يمكن إعادة بنائه.\\
-السؤال الذي سيختبر قوة AB فعلاً: هل نستطيع استخراج شروط وجود DNA مقبول لعدد عام $n$، دون أن نبدأ أولاً بتشغيل كولاتز عليه؟
+\subsection*{§8b — M2: branching bound}
+Each node has at most two children. Hence $|L_{d+1}| \le 2|L_d|$, and by induction $|L_d| \le 2^d$.
 
-\section{الكود الأساسي (مقتطف)}
-\begin{lstlisting}
-def T(n):
-    return n // 2 if n % 2 == 0 else 3*n + 1
+\subsection*{§8c — M3: monotonicity of $|L_d|$ (conditional)}
+The injection $u \mapsto 2u$ preserves distinctness, but alone it does not prove that $2u \in L_{d+1}$ rather than an earlier layer. Monotonicity holds only if one proves: for every $u \in L_d$, $2u \notin \bigcup_{j \le d} L_j$. \textbf{This step is missing — hence M3 is conditional.}
 
-def P_full(n):
-    s = {2*n}
-    if n % 6 == 4:
-        s.add((n-1)//3)
-    return s
-# E(x)=2x ; O(x)=(x-1)/3  -- O only if x = 4 mod 6
-# A(W)=2^e/3^o ; B(W)=-sum 2^{E>j}/3^{O>j+1} ; R=A+B
-\end{lstlisting}
-الكود التفاعلي الكامل (JavaScript + BigInt) في ملف HTML المرافق \texttt{what-story-ar.html}.
+\subsection*{§8d — M4: $h(v)=d$ on $L_d$}
+Layers are defined by first arrival. Hence node depth equals first-arrival time, by structural induction on $d$.
+
+\subsection*{§8e — Lemma 2}
+The forward map is a function; every correct reverse path corresponds to a forward path traversed backwards — for those reaching $1$, in both directions.
+
+\subsection*{§8f — Separation theorem}
+Completeness of the layer union $\iff$ every $n$ has a reverse path from the root $\iff$ every $n$ reaches $1$ forward. Equivalence — proves neither side.
+
+\section{The open research question}
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue!50!black,title=Central question]
+Can we derive the existence conditions of an accepted DNA word for a general $n$, \textbf{without} first running Collatz on it?
+\end{tcolorbox}
+
+This is the heart of the AB project. The nine tests and four certificates are inspection tools, not an answer to this question.
+
+\section*{References}
+\begin{itemize}
+  \item Al-Jabri, A. (2026). \textit{JST-17 AB · Tree v9.9.1}. \texttt{jabri-com.vercel.app}.
+  \item Lagarias, J. C. (Ed.) (2010). \textit{The Ultimate Challenge: The $3x+1$ Problem}. AMS.
+\end{itemize}
 
 \end{document}
